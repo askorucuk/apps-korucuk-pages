@@ -15,7 +15,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-10-30",
+      "effectiveDate": "2026-11-16",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Swipe Todos is a simple task management app for creating, organizing, and completing personal to-do items.",
       "category": "ProductivityApplication",
@@ -222,6 +222,7 @@
         "App preferences: language, dark mode, notification and display options, avatar colour or initials, and the deck sorting rules you configure",
         "Feedback you choose to send us from inside the app",
         "Usage timestamps, such as when your account and settings were created and when the app was last used",
+        "Email request counters: to limit abuse of the verification and password-reset emails, we keep a request count and time per account and per network address. These counters store only a one-way hash (a scrambled value), not your readable email address or IP address",
         "Diagnostic data for crash and error reporting (Sentry): app version, device model, operating system version, error details and your user ID. Task titles, descriptions, names and email addresses are removed or masked before this data is sent",
         "Unfinished new-task drafts, kept only on your device for up to 24 hours and never sent to our servers"
       ],
@@ -235,6 +236,8 @@
       ],
       "thirdParties": [
         "Google Firebase Authentication for email, guest (anonymous) and Google sign-in",
+        "Google Cloud Functions and Firebase Hosting, which run the service that sends your account emails and the web pages opened from the links in those emails (Google may keep standard server logs, such as IP address and request time, for these)",
+        "Resend (resend.com) for delivering account emails (email verification and password reset): it receives your email address and the content of the email, which includes the one-time link",
         "Google Cloud Firestore for storing your tasks, settings, rules and feedback",
         "Google Firebase Storage for an optional profile photo, if that option is available in your version",
         "Google Sign-In, if you choose to sign in with your Google account",
@@ -249,13 +252,14 @@
       "dataUsage": [
         "To create, sync, display, update, complete, skip, restore, and delete your Swipe Todos tasks",
         "To provide account sign-in, account management, and optional profile features",
+        "To send account emails (email verification and password reset) and to limit repeated email requests so the service cannot be abused",
         "To save app preferences, rules and reminder settings",
         "To send local task reminders when you enable notifications",
         "To detect, diagnose and fix crashes and errors",
         "To maintain app security and prevent abuse",
         "To receive and review feedback you send, and to respond to support and privacy requests"
       ],
-      "retention": "We keep your account information, tasks, preferences, rules and feedback while your account remains active or as needed to provide Swipe Todos. Tasks you delete move to the trash and are permanently deleted automatically after 10 days. If you turn on the optional skipped-task clean-up setting, tasks skipped for more than 1 day move to the trash. Unfinished drafts stay on your device for up to 24 hours. Crash and error diagnostics are kept by Sentry for a limited period. If you delete your account, the app attempts to delete your tasks, rules, settings and any profile photo associated with that account, unless retention is required by law or needed for legitimate security purposes.",
+      "retention": "We keep your account information, tasks, preferences, rules and feedback while your account remains active or as needed to provide Swipe Todos. Tasks you delete move to the trash and are permanently deleted automatically after 10 days. If you turn on the optional skipped-task clean-up setting, tasks skipped for more than 1 day move to the trash. Unfinished drafts stay on your device for up to 24 hours. Email request counters (one-way hashes and counts, no readable email or IP) are kept only as long as needed to enforce the limits and are not tied to your tasks. Our email provider processes an account email only to deliver it. Crash and error diagnostics are kept by Sentry for a limited period. If you delete your account, the app attempts to delete your tasks, rules, settings and any profile photo associated with that account, unless retention is required by law or needed for legitimate security purposes.",
       "choices": "You can update your profile information in the app where available, delete tasks, and delete your account from the app (Profile > Delete Account). You may also request access, correction, deletion or restriction of your personal information, or object to its processing, by contacting us at apps-support@korucuk.com. See Your Rights below.",
       "accountDeletion": {
         "inApp": "You can request deletion of your Swipe Todos account from inside the app by opening Profile and choosing Delete Account. When account deletion is completed, Swipe Todos attempts to delete the account and associated app data, including tasks, rules, settings, and optional profile photo.",
@@ -266,7 +270,7 @@
           "Optional profile photo uploaded through the app"
         ]
       },
-      "termsEffectiveDate": "2026-10-30",
+      "termsEffectiveDate": "2026-11-16",
       "termsIntro": "These Terms of Use (\"Terms\") govern your use of Swipe Todos (the \"App\"), provided by Ahmet Said Korucuk (\"we\", \"us\"). By creating an account or using the App you agree to these Terms. If you do not agree, please do not create an account or use the App.",
       "termsFull": [
         {
@@ -320,7 +324,7 @@
         {
           "heading": "9. Third-party services",
           "paragraphs": [
-            "The App relies on third-party services such as Firebase (authentication and data storage), Google Sign-In and Sentry (crash reporting). Their own terms and privacy policies apply to their services. You also acquire the App through the Apple App Store or Google Play, whose terms apply to your download; Apple and Google are not responsible for the App, its maintenance or support."
+            "The App relies on third-party services such as Firebase (authentication, data storage, hosting and the service that sends account emails), Resend (email delivery), Google Sign-In and Sentry (crash reporting). Their own terms and privacy policies apply to their services. You also acquire the App through the Apple App Store or Google Play, whose terms apply to your download; Apple and Google are not responsible for the App, its maintenance or support."
           ]
         },
         {
@@ -382,7 +386,15 @@
         {
           "heading": "Where Your Data Is Processed",
           "paragraphs": [
-            "Firebase and Sentry are operated by companies that run servers in several countries, so your information may be processed outside Türkiye or outside the country where you live. When this happens we rely on the safeguards the applicable law provides, such as the rules for international transfers in Türkiye's Personal Data Protection Law (KVKK, Article 9) and, where it applies, the GDPR. Contact us if you would like more detail."
+            "Firebase, Resend and Sentry are operated by companies that run servers in several countries, so your information may be processed outside Türkiye or outside the country where you live. When this happens we rely on the safeguards the applicable law provides, such as the rules for international transfers in Türkiye's Personal Data Protection Law (KVKK, Article 9) and, where it applies, the GDPR. Contact us if you would like more detail."
+          ]
+        },
+        {
+          "heading": "Account Emails and Link Pages",
+          "paragraphs": [
+            "When you register with email and password, or ask to reset your password, Swipe Todos sends you an email from noreply@mail.korucuk.com. A Google Cloud Function sends it through Resend, which receives your email address and the email content so it can deliver the message. For a password reset, we answer in the same way whether or not an account exists for that address, so the answer does not reveal who has an account.",
+            "The link in the email opens a page of ours on swipe-todos.web.app (Firebase Hosting). The page uses the one-time code in the link to confirm your email or let you choose a new password, sends it only to Google's authentication service, and removes the code from the address bar. It uses no cookies, no analytics and no advertising. When it finishes, it tries to open the Swipe Todos app on your phone.",
+            "To prevent abuse we limit how often these emails can be requested, per account, per network address, and overall per day. If you reach a limit, the app tells you to try again later."
           ]
         },
         {
@@ -427,7 +439,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Swipe Todos under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-10-30",
+        "effectiveDate": "2026-11-16",
         "intro": "This notice explains how your personal data is processed when you use Swipe Todos, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and the Communiqué on the Procedures and Principles to be Followed in Fulfilling the Disclosure Obligation. The Turkish version is the authoritative text; this English version is provided for convenience.",
         "sections": [
           {
@@ -443,6 +455,7 @@
               "<strong>Contact:</strong> email address",
               "<strong>App content:</strong> the title, description, priority, tags, keywords, dates, reminders, status and history of your todos; your sorting rules and preferences (language, theme, avatar color or initials)",
               "<strong>Transaction security:</strong> user ID, sign-in method (email, Google or guest), account creation and last-use time, error and crash logs (app version, device model, OS version; todo titles, descriptions, names and email addresses are masked)",
+              "<strong>Email delivery:</strong> your email address and the content of verification and password-reset emails (processed by Resend to deliver them); one-way hashed counters of email and IP address used only to limit repeated email requests",
               "<strong>Visual data (optional):</strong> a link to your profile photo if you sign in with Google",
               "<strong>Other:</strong> the feedback text you send us from within the app"
             ]
@@ -452,6 +465,7 @@
             "items": [
               "Providing the app; creating, syncing and storing your todos",
               "Account creation, sign-in and account management",
+              "Sending account emails (verification and password reset) and limiting repeated email requests",
               "Showing reminders on your device",
               "Ensuring information security and preventing abuse",
               "Detecting and fixing errors and crashes",
@@ -476,7 +490,8 @@
               "Your personal data is not sold or shared for advertising. It is processed by or shared with the following service providers only as needed to run the app:"
             ],
             "items": [
-              "Google (Firebase Authentication, Cloud Firestore, Firebase Storage, Sign in with Google): authentication, data storage and sync",
+              "Google (Firebase Authentication, Cloud Firestore, Firebase Storage, Cloud Functions, Firebase Hosting, Sign in with Google): authentication, data storage and sync",
+              "Resend (Resend, Inc.): delivery of account emails (email verification and password reset); receives your email address and the email content",
               "Sentry (Functional Software, Inc.): crash and error reporting",
               "Apple App Store and Google Play: distribution of the app",
               "Competent public authorities: only where required by law"
@@ -486,7 +501,7 @@
           {
             "heading": "6. Retention Period",
             "paragraphs": [
-              "Your data is kept while your account remains active or as long as needed to provide the service. Todos you delete move to the trash and are permanently deleted after 10 days. If you turn on the optional \"Clear skipped\" setting, todos skipped for more than 1 day move to the trash. Unfinished drafts are kept only on your device for at most 24 hours. When you delete your account, we attempt to delete your todos, rules, settings and, if any, your profile photo; exceptions apply where a legal retention obligation or a legitimate security need exists."
+              "Your data is kept while your account remains active or as long as needed to provide the service. Todos you delete move to the trash and are permanently deleted after 10 days. If you turn on the optional \"Clear skipped\" setting, todos skipped for more than 1 day move to the trash. Unfinished drafts are kept only on your device for at most 24 hours. When you delete your account, we attempt to delete your todos, rules, settings and, if any, your profile photo; exceptions apply where a legal retention obligation or a legitimate security need exists. Email request counters (one-way hashes and counts, no readable email or IP address) are kept only as long as needed to enforce the limits."
             ]
           },
           {
@@ -523,7 +538,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Swipe Todos için aydınlatma metni.",
-        "effectiveDate": "2026-10-30",
+        "effectiveDate": "2026-11-16",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Swipe Todos uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -539,6 +554,7 @@
               "<strong>İletişim:</strong> e-posta adresi",
               "<strong>Uygulama içeriği:</strong> oluşturduğunuz görevlerin başlığı, açıklaması, önceliği, etiketleri, anahtar kelimeleri, tarihleri, hatırlatıcıları, durumu ve geçmişi; sıralama kuralları ve tercihleriniz (dil, tema, avatar rengi veya baş harfleri)",
               "<strong>İşlem güvenliği:</strong> kullanıcı kimliği, giriş yöntemi (e-posta, Google veya misafir), hesap oluşturma ve son kullanım zamanı, hata ve çökme kayıtları (uygulama sürümü, cihaz modeli, işletim sistemi sürümü; görev başlığı, açıklama, ad ve e-posta bilgisi maskelenerek)",
+              "<strong>E-posta gönderimi:</strong> e-posta adresiniz ve doğrulama ile şifre sıfırlama e-postalarının içeriği (iletilmeleri için Resend tarafından işlenir); yalnızca tekrarlanan e-posta isteklerini sınırlamak için kullanılan, e-posta ve IP adresinin tek yönlü özet (hash) sayaçları",
               "<strong>Görsel veri (isteğe bağlı):</strong> Google ile giriş yaparsanız profil fotoğrafı bağlantısı",
               "<strong>Diğer:</strong> uygulama içinden bize gönderdiğiniz geri bildirim metni"
             ]
@@ -548,6 +564,7 @@
             "items": [
               "Uygulamanın sunulması; görevlerinizin oluşturulması, senkronize edilmesi ve saklanması",
               "Hesap oluşturma, giriş ve hesap yönetimi",
+              "Hesap e-postalarının (doğrulama ve şifre sıfırlama) gönderilmesi ve tekrarlanan e-posta isteklerinin sınırlandırılması",
               "Hatırlatıcıların cihazınızda gösterilmesi",
               "Bilgi güvenliğinin sağlanması ve kötüye kullanımın önlenmesi",
               "Hata ve çökmelerin tespit edilip giderilmesi",
@@ -572,7 +589,8 @@
               "Kişisel verileriniz satılmaz ve reklam amacıyla paylaşılmaz. Uygulamanın çalışması için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır:"
             ],
             "items": [
-              "Google (Firebase Authentication, Cloud Firestore, Firebase Storage, Google ile Giriş): kimlik doğrulama, veri saklama ve senkronizasyon",
+              "Google (Firebase Authentication, Cloud Firestore, Firebase Storage, Cloud Functions, Firebase Hosting, Google ile Giriş): kimlik doğrulama, veri saklama ve senkronizasyon",
+              "Resend (Resend, Inc.): hesap e-postalarının (e-posta doğrulama ve şifre sıfırlama) iletilmesi; e-posta adresinizi ve e-posta içeriğini alır",
               "Sentry (Functional Software, Inc.): çökme ve hata raporlama",
               "Apple App Store ve Google Play: uygulamanın dağıtımı",
               "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
@@ -582,7 +600,7 @@
           {
             "heading": "6. Saklama Süresi",
             "paragraphs": [
-              "Verileriniz, hesabınız aktif kaldığı veya hizmetin sunulması için gerekli olduğu sürece saklanır. Sildiğiniz görevler çöp kutusuna taşınır ve 10 gün sonra kalıcı olarak silinir. İsteğe bağlı \"Atlananları temizle\" ayarını açarsanız 1 günden uzun süre atlanmış görevler çöp kutusuna taşınır. Tamamlanmamış taslaklar yalnızca cihazınızda ve en fazla 24 saat tutulur. Hesabınızı sildiğinizde görevleriniz, kurallarınız, ayarlarınız ve varsa profil fotoğrafınız silinmeye çalışılır; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır."
+              "Verileriniz, hesabınız aktif kaldığı veya hizmetin sunulması için gerekli olduğu sürece saklanır. Sildiğiniz görevler çöp kutusuna taşınır ve 10 gün sonra kalıcı olarak silinir. İsteğe bağlı \"Atlananları temizle\" ayarını açarsanız 1 günden uzun süre atlanmış görevler çöp kutusuna taşınır. Tamamlanmamış taslaklar yalnızca cihazınızda ve en fazla 24 saat tutulur. Hesabınızı sildiğinizde görevleriniz, kurallarınız, ayarlarınız ve varsa profil fotoğrafınız silinmeye çalışılır; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. E-posta isteği sayaçları (tek yönlü özet ve sayı; okunabilir e-posta veya IP adresi içermez) yalnızca sınırların uygulanması için gereken süre boyunca saklanır."
             ]
           },
           {
@@ -624,7 +642,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-10-11",
+      "effectiveDate": "2026-11-16",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Mirror Art is a mobile drawing game for practicing symmetry through free play, levels, daily challenges, leaderboards, and community challenges.",
       "category": "GameApplication",
@@ -951,6 +969,7 @@
         "Local-only app state stored on your device, such as guest play counts, cached settings and authentication flow state. Your Coink balance, level progress and subscription status are stored on our servers with your account.",
         "Purchase and subscription information, such as the products you buy (Coink packs, Mirror Art Plus), purchase dates, subscription status and period end, whether it renews, and your Coink balance and purchase history",
         "Diagnostic information, such as crash reports and performance data (processed by Sentry), and product-usage events used to understand how the app is used",
+        "Feedback you choose to send from the app (Settings or the occasional prompt after a game), such as a 1 to 5 rating, a category, an optional message of up to 500 characters, where in the app you sent it, and your app version, platform and language. It is stored with a random install ID that is not tied to your hardware or account and, if you are signed in, with your user ID. You can send feedback without an account",
         "Limited technical data processed by Supabase, RevenueCat, Sentry, Expo, Apple, and Google platform services to operate authentication, database, purchases, diagnostics, push notification, security, and app distribution features"
       ],
       "dataNotCollected": [
@@ -982,9 +1001,10 @@
         "To show and moderate community challenge submissions, votes, and related gameplay activity",
         "To send daily challenge notifications when you enable notifications",
         "To process purchases, grant Coink and Mirror Art Plus, confirm subscription status, prevent duplicate or fraudulent credits and support you",
+        "To read and act on the feedback you send, fix problems and improve the app, and limit feedback spam",
         "To maintain app security, prevent abuse, troubleshoot service issues, and respond to support or privacy requests"
       ],
-      "retention": "We keep account, profile, settings, scores, challenge, vote, and notification records while your account remains active or as needed to provide Mirror Art. Ordinary free-play drawing strokes are processed in the app for gameplay and are not described here as a permanent backup of every drawing. Community challenge drawings you submit may be stored because they become playable challenge content. If you delete your account in Settings, Mirror Art calls its account deletion service to delete your Supabase authentication account; app records tied to that account are deleted through database relationships where technically available. Some limited records may be retained if required by law or needed for legitimate security, integrity, dispute, or operational purposes. Purchase and subscription records may be kept for as long as needed for tax, fraud-prevention and refund-dispute purposes, even after you delete your account.",
+      "retention": "We keep account, profile, settings, scores, challenge, vote, and notification records while your account remains active or as needed to provide Mirror Art. Ordinary free-play drawing strokes are processed in the app for gameplay and are not described here as a permanent backup of every drawing. Community challenge drawings you submit may be stored because they become playable challenge content. If you delete your account in Settings, Mirror Art calls its account deletion service to delete your Supabase authentication account; app records tied to that account are deleted through database relationships where technically available. Some limited records may be retained if required by law or needed for legitimate security, integrity, dispute, or operational purposes. Feedback you send is kept for as long as it is useful for improving the app. If you delete your account, your feedback is not deleted: it is disconnected from your account and stays as anonymous product feedback (it may still carry the random install ID, which is not linked to your identity). Purchase and subscription records may be kept for as long as needed for tax, fraud-prevention and refund-dispute purposes, even after you delete your account.",
       "choices": "You can update your display name in the app where available, sign out, disable notifications in the app or system settings, delete your account from Settings when signed in, manage or cancel a subscription in your store account settings, and restore purchases in Settings. If you cannot access the app, you can request account or data deletion by contacting us at apps-support@korucuk.com. You may also request access, correction, or deletion of your personal information by email.",
       "termsSpecific": [
         "Mirror Art is provided for entertainment, practice, and casual competition. Scores, leaderboards, streaks, XP, and challenge availability may change as the app evolves.",
@@ -1015,7 +1035,7 @@
           "Local sign-in state on the device after the deletion request succeeds"
         ],
         "notice": "Deleting your account does <strong>not</strong> cancel an App Store or Google Play subscription. Cancel it in Apple ID subscriptions or Google Play &rarr; Payments &amp; subscriptions first, otherwise the store may keep charging you.",
-        "retention": "Most associated app data is deleted when the deletion request is processed. Some limited records may be retained if required by law, for security, fraud prevention, dispute resolution, legitimate operational needs, or as purchase records needed for tax, fraud-prevention or refund-dispute purposes."
+        "retention": "Most associated app data is deleted when the deletion request is processed. Some limited records may be retained if required by law, for security, fraud prevention, dispute resolution, legitimate operational needs, or as purchase records needed for tax, fraud-prevention or refund-dispute purposes. Feedback messages you sent are kept but disconnected from your account, so they become anonymous."
       },
       "policySections": [
         {
@@ -1039,7 +1059,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Mirror Art için aydınlatma metni.",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-11-16",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Mirror Art uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -1058,6 +1078,7 @@
               "<strong>Topluluk içeriği:</strong> yayınladığınız çizimler, başlık ve açıklamaları, verdiğiniz oylar ve yaptığınız şikâyetler",
               "<strong>Satın alma ve abonelik:</strong> satın aldığınız ürünler (Coink paketleri, Mirror Art Plus), satın alma tarihi, abonelik durumu ve bitiş tarihi, Coink bakiyesi ve hareket geçmişi. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
               "<strong>İşlem güvenliği ve kullanım:</strong> uygulama kurulumuna özgü rastgele cihaz kimliği, uygulama sürümü, platform, ürün kullanım olayları, hata ve çökme kayıtları (kullanıcı kimliği ile; e-posta ve IP adresi hata raporlamaya gönderilmez)",
+              "<strong>Geri bildirim:</strong> uygulamadan (Ayarlar veya oyun sonrası ara sıra çıkan kart) gönderdiğiniz 1-5 puan, kategori (sorun, fikir, diğer), en fazla 500 karakterlik isteğe bağlı mesaj, nereden gönderdiğiniz, uygulama sürümü, platform ve dil. Rastgele cihaz kimliğiyle, giriş yaptıysanız kullanıcı kimliğinizle birlikte saklanır. Hesap açmadan da gönderebilirsiniz.",
               "<strong>Bildirim:</strong> anlık bildirim jetonu, platform ve saat dilimi (yalnızca bildirimleri açarsanız)",
               "Konum, rehber, fotoğraf veya kamera, sağlık verisi ve reklam kimliği işlenmez."
             ]
@@ -1071,7 +1092,8 @@
               "Topluluk içeriğinin denetlenmesi ve şikâyetlerin ele alınması",
               "Günlük görev bildirimlerinin gönderilmesi (yalnızca bildirimleri açarsanız)",
               "Bilgi güvenliğinin sağlanması, kötüye kullanımın önlenmesi, hata ve çökmelerin tespit edilip giderilmesi, uygulamanın iyileştirilmesi",
-              "Destek, geri bildirim ve başvuruların yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi"
+              "Gönderdiğiniz geri bildirimin okunması, sorunların giderilmesi ve uygulamanın iyileştirilmesi; geri bildirim istismarının (spam) sınırlanması",
+              "Destek ve başvuruların yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi"
             ]
           },
           {
@@ -1104,7 +1126,7 @@
           {
             "heading": "6. Saklama Süresi",
             "paragraphs": [
-              "Hesap verileriniz hesabınız aktif kaldığı sürece saklanır. Hesabınızı uygulamadan sildiğinizde (Ayarlar → Hesabı sil) hesabınız ve bağlı uygulama verileriniz silinir; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. Satın alma ve abonelik kayıtları vergi, dolandırıcılık önleme ve uyuşmazlık süreleri için gerektiği kadar saklanabilir. Ürün kullanım olayları 60 gün sonra silinir.",
+              "Hesap verileriniz hesabınız aktif kaldığı sürece saklanır. Hesabınızı uygulamadan sildiğinizde (Ayarlar → Hesabı sil) hesabınız ve bağlı uygulama verileriniz silinir; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. Satın alma ve abonelik kayıtları vergi, dolandırıcılık önleme ve uyuşmazlık süreleri için gerektiği kadar saklanabilir. Ürün kullanım olayları 60 gün sonra silinir. Gönderdiğiniz geri bildirim, uygulamayı iyileştirmeye yaradığı sürece saklanır. Hesabınızı sildiğinizde geri bildirimleriniz silinmez; hesabınızla bağlantısı koparılarak anonim ürün geri bildirimi olarak kalır (rastgele cihaz kimliği taşıyabilir, bu kimlik kimliğinize bağlı değildir).",
               "Hesabınızı silmek, App Store veya Google Play üzerindeki aboneliğinizi iptal etmez; aboneliği mağazadan ayrıca iptal etmeniz gerekir."
             ]
           },
@@ -1142,7 +1164,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Mirror Art under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-11-16",
         "intro": "This notice explains how your personal data is processed when you use Mirror Art, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
         "sections": [
           {
@@ -1161,6 +1183,7 @@
               "<strong>Community content:</strong> drawings you publish, their titles and descriptions, the votes you cast and the reports you make",
               "<strong>Purchases and subscription:</strong> products you buy (Coink packs, Mirror Art Plus), purchase date, subscription status and end date, Coink balance and history. Card or bank details are not processed; Apple or Google takes the payment.",
               "<strong>Security and usage:</strong> a random per-install device ID, app version, platform, product usage events, error and crash reports (with a user ID; email and IP address are not sent to error reporting)",
+              "<strong>Feedback:</strong> the 1-5 rating, category (problem, idea, other), optional message of up to 500 characters, where you sent it from, app version, platform and language, when you send feedback from the app (Settings or the occasional prompt after a game). It is stored with a random device ID and, if you are signed in, your user ID. You can send feedback without an account.",
               "<strong>Notifications:</strong> push token, platform and time zone (only if you turn notifications on)",
               "Location, contacts, photos or camera, health data and advertising identifiers are not processed."
             ]
@@ -1174,6 +1197,7 @@
               "Moderating community content and handling reports",
               "Sending daily challenge notifications (only if you turn them on)",
               "Keeping the service secure, preventing abuse, finding and fixing errors and crashes, improving the app",
+              "Reading the feedback you send, fixing problems and improving the app, and limiting feedback spam",
               "Answering support requests and complying with legal obligations"
             ]
           },
@@ -1207,7 +1231,7 @@
           {
             "heading": "6. Retention",
             "paragraphs": [
-              "Your account data is kept while your account is active. When you delete your account in the app (Settings → Delete account), your account and the app data linked to it are deleted, except where a legal retention duty or a legitimate security need applies. Purchase and subscription records may be kept as long as needed for tax, fraud prevention and dispute purposes. Product usage events are deleted after 60 days.",
+              "Your account data is kept while your account is active. When you delete your account in the app (Settings → Delete account), your account and the app data linked to it are deleted, except where a legal retention duty or a legitimate security need applies. Purchase and subscription records may be kept as long as needed for tax, fraud prevention and dispute purposes. Product usage events are deleted after 60 days. Feedback you send is kept for as long as it is useful for improving the app. If you delete your account, your feedback is not deleted: it is disconnected from your account and stays as anonymous product feedback (it may still carry the random device ID, which is not linked to your identity).",
               "Deleting your account does not cancel an App Store or Google Play subscription; cancel it in the store separately."
             ]
           },
@@ -1261,7 +1285,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-11-13",
+      "effectiveDate": "2026-11-16",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Dailoopy is a daily routine tracker for water, medicine, sleep, steps, meals, stool, urine, mood and menstrual cycle, with a private book for your own plans. Free to use, with an optional Dailoopy Plus subscription.",
       "category": "HealthApplication",
@@ -1434,6 +1458,8 @@
         "Records you make: water amounts, sleep, steps, calories, meals, a daily mood (1 to 5), and items you write in your book",
         "Health records (special category data), only for the routines you choose to add: stool color and consistency, urine color and amount, period, flow, symptoms and discharge records, and medicine name, dose, schedule and taken status. You confirm in the app, before adding such a routine, that you understand how this data is handled",
         "Purchase and subscription status, if you buy Dailoopy Plus: whether Plus is active, the product (monthly or yearly), purchase and renewal dates, tied to your account ID. The payment itself is taken by Apple or Google; we never see your card or bank details",
+        "Notification settings in your profile: which kinds of notifications you turned on, the reminder time and quiet hours, and, if you turned on optional tips or offers, the time you agreed to them. If you allow notifications, also a push token for your phone (a code that lets Apple, Google and Expo's notification service reach your device) and its platform (iOS or Android). The token is removed when you sign out or delete your account",
+        "E-mail and abuse-protection data: when you ask for a confirmation or password-reset e-mail, your e-mail address and the message go to our e-mail provider. To limit abuse we keep short-lived request counters under one-way hashed versions of your account ID, e-mail address and network (IP) address, plus a daily total of e-mails sent. These counters are not linked to your routines or records and are deleted automatically within a few days",
         "Technical error reports (crash and error type, app version, device model and operating system) that contain no user ID, e-mail, message text or record contents"
       ],
       "dataNotCollected": [
@@ -1445,19 +1471,24 @@
         "Browsing activity outside the app"
       ],
       "thirdParties": [
-        "Google Firebase Authentication for email sign-up, email confirmation, sign-in and password reset",
+        "Google Firebase Authentication for email sign-up, email confirmation, sign-in and password reset (the confirmation and password-reset e-mails themselves are sent through Resend, below)",
         "Google Cloud Firestore (EU region, Frankfurt) for storing your routines, records, moods, book items and profile",
+        "Google Cloud Functions (EU, Belgium) to run the sending of confirmation and password-reset e-mails and the abuse checks that go with it",
+        "Resend (Resend, Inc., United States) to deliver the confirmation and password-reset e-mails from noreply@mail.korucuk.com. It receives your e-mail address and the content of that message, which contains a single-use link. It does not receive your routines, records or health data",
+        "Expo (650 Industries, Inc., United States), together with Apple's and Google's push services, to deliver push notifications to your phone, only if you allow notifications. They receive your push token and the notification text, never your routines, records or health data",
         "Sentry (Functional Software, Inc.) for crash and error reports without user identity or record contents",
         "RevenueCat, Inc. to verify store purchases and manage your Dailoopy Plus subscription status (receives your account ID, the product, purchase dates and the store receipt)",
         "Apple App Store and Google Play for distributing the app and processing payments and subscriptions"
       ],
       "permissions": [
-        "Notifications permission, used only to show reminders that are scheduled on your device when you turn reminders on. Reminders for stool, urine, cycle and medicine never show the routine name on the lock screen"
+        "Notifications permission, used to show reminders that are scheduled on your device when you turn reminders on, and, if you allow it, to receive push notifications from us (service notices and, only if you turn them on, optional tips or offers). Reminders and notifications for stool, urine, cycle and medicine never show the routine name or any record detail on the lock screen"
       ],
       "dataUsage": [
         "To create, display, update and delete your routines, records, moods and book items",
         "To provide sign-up, email confirmation, sign-in and account features",
         "To schedule reminders on your device",
+        "To send you the e-mails you ask for (confirmation and password reset) and to limit repeated requests and abuse of that service",
+        "To send push notifications you have allowed. Optional tips and offers are sent only if you turned them on, and you can turn them off at any time in Profile > Notifications",
         "To compute statistics and your cycle estimate from your own records",
         "To verify your Dailoopy Plus subscription and unlock Plus features",
         "To keep the app secure, prevent abuse, and find and fix errors"
@@ -1479,6 +1510,14 @@
           "heading": "What Stays on Your Device",
           "paragraphs": [
             "The app keeps a queue of changes that have not been sent yet, your language choice, and a small copy of your routines, the last 30 days of done or skipped marks, your moods, book items and profile so it can show something when you are offline. The contents of health records are never written to the device. This copy is removed when you sign out or delete your account."
+          ]
+        },
+        {
+          "heading": "E-mails and Notifications",
+          "paragraphs": [
+            "Confirmation and password-reset e-mails are sent from noreply@mail.korucuk.com through our e-mail provider Resend. They contain a single-use link to a page on dailoopy.web.app that opens the app on your phone. We never put your routines, records or health data in an e-mail. We only send the e-mails you ask for, plus these two kinds; we do not send newsletters.",
+            "To stop abuse, the service that sends these e-mails keeps short-lived counters (hashed account ID, e-mail address and IP address, and a daily total). They are not linked to your records and are deleted automatically within a few days.",
+            "If you allow notifications, the app saves a push token for your phone in your account so that we can send you notices. Optional tips and offers are off by default and are sent only if you turn them on. You can turn each kind off in Profile > Notifications, or turn notifications off in your phone settings. Signing out removes the token for that phone, and deleting your account removes all of them. The notification history shown in the app is kept only on your phone."
           ]
         },
         {
@@ -1520,6 +1559,7 @@
       ],
       "supportTopics": [
         "Confirmation email did not arrive (check your spam folder, then tap Send again in the app)",
+        "Confirmation and password-reset e-mails come from noreply@mail.korucuk.com. Check your spam folder; you can ask for a new one after a short wait. If you ask many times in a row you may be asked to try again later",
         "Sign-in, password reset and account questions",
         "Routines, reminders and cycle estimate questions",
         "Data access, correction or deletion requests",
@@ -1558,7 +1598,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Dailoopy için aydınlatma metni.",
-        "effectiveDate": "2026-11-13",
+        "effectiveDate": "2026-11-16",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Dailoopy uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -1577,6 +1617,8 @@
               "<strong>Sağlık verisi (özel nitelikli kişisel veri):</strong> yalnızca eklemeyi seçtiğiniz rutinler için dışkı rengi ve kıvamı, idrar rengi ve miktarı, adet, akış, belirti ve akıntı kayıtları ile ilaç adı, dozu, saatleri ve alındı bilgisi",
               "<strong>İşlem güvenliği ve hata:</strong> uygulama sürümü, cihaz modeli ve işletim sistemi, hata ve çökme türü (kullanıcı kimliği, e-posta, ileti metni veya kayıt içeriği hata raporlamaya gönderilmez)",
               "<strong>Satın alma ve abonelik:</strong> Dailoopy Plus satın alırsanız ürün (aylık veya yıllık), satın alma ve yenileme tarihleri ile abonelik durumu, hesap kimliğinize bağlı olarak. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
+              "<strong>Bildirim:</strong> profilinizdeki bildirim tercihleri (hangi türleri açtığınız, hatırlatma saati, sessiz saatler ve isteğe bağlı öneri veya tekliflere ne zaman onay verdiğiniz); bildirimlere izin verirseniz telefonunuzun anlık bildirim jetonu (Apple, Google ve Expo bildirim hizmetinin cihazınıza ulaşmasını sağlayan kod) ve platformu. Jeton çıkış yaptığınızda ve hesabı sildiğinizde silinir",
+              "<strong>E-posta ve kötüye kullanım koruması:</strong> onay veya şifre sıfırlama e-postası istediğinizde e-posta adresiniz ve ileti, e-posta hizmet sağlayıcımıza gider. Kötüye kullanımı sınırlamak için hesap kimliğinizin, e-posta adresinizin ve IP adresinizin tek yönlü özetlenmiş (hash) hâlleri ile günlük toplam gönderim sayısı üzerinden kısa ömürlü sayaçlar tutulur; bunlar kayıtlarınızla ilişkilendirilmez ve birkaç gün içinde otomatik silinir",
               "Konum, rehber, fotoğraf veya kamera ve reklam kimliği işlenmez."
             ]
           },
@@ -1586,6 +1628,8 @@
               "Uygulamanın sunulması; hesap oluşturma, e-posta onayı, giriş ve profil yönetimi",
               "Rutinlerinizin, kayıtlarınızın, ruh halinizin ve ajandanızın saklanması ve gösterilmesi; istatistiklerin ve döngü tahmininin sizin kayıtlarınızdan hesaplanması",
               "Hatırlatmaların cihazınızda kurulması (yalnızca hatırlatmaları açarsanız)",
+              "İstediğiniz e-postaların (onay, şifre sıfırlama) gönderilmesi ve bu hizmetin kötüye kullanımının sınırlanması",
+              "İzin verdiğiniz anlık bildirimlerin gönderilmesi; isteğe bağlı öneri ve teklifler yalnızca bunları açarsanız gönderilir",
               "Bilgi güvenliğinin sağlanması, kötüye kullanımın önlenmesi, hata ve çökmelerin tespit edilip giderilmesi",
               "Dailoopy Plus aboneliğinin doğrulanması ve Plus özelliklerinin açılması (yalnızca satın aldıysanız)",
               "Destek, geri bildirim ve başvuruların yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi"
@@ -1600,6 +1644,7 @@
               "Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c): hesabınızın ve takip özelliklerinin sunulması",
               "Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç): satın alma ve abonelik kayıtları için vergi ve muhasebe yükümlülükleri",
               "İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için zorunlu olması (m.5/2-f): güvenlik, kötüye kullanımın önlenmesi, hata tespiti ve giderilmesi",
+              "<strong>Açık rıza (m.5/1):</strong> isteğe bağlı öneri ve teklif bildirimleri varsayılan olarak kapalıdır ve yalnızca uygulama içinde açıp onay verirseniz gönderilir; onay zamanı profilinizle birlikte saklanır ve Profil > Bildirimler'den istediğiniz zaman geri alabilirsiniz",
               "Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç) ve bir hakkın tesisi, kullanılması veya korunması (m.5/2-e)",
               "<strong>Açık rıza (m.6/2 ve m.5/1):</strong> sağlık verileri özel nitelikli kişisel veridir ve yalnızca açık rızanızla işlenir. İlk dışkı, idrar, döngü veya ilaç rutininizi eklemeden önce uygulama içinde bu bilgilendirmeyi okuyup onaylarsınız; onay zamanı profilinizle birlikte saklanır. Rızanızı istediğiniz zaman hesabınızı silerek geri alabilirsiniz. Hatırlatma bildirimleri de tercihinize bağlıdır."
             ]
@@ -1607,10 +1652,13 @@
           {
             "heading": "5. Kişisel Verilerin Aktarılması",
             "paragraphs": [
-              "Kişisel verileriniz satılmaz, reklam amacıyla veya pazarlama için paylaşılmaz. Uygulamanın çalışması için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır. Google'ın sunucuları Avrupa Birliği'nde (Almanya, Frankfurt) bulunduğundan veriler yurt dışında saklanır; bu aktarım, uygulama içinde verdiğiniz açık rızaya ve hizmetin ifasına dayanır:"
+              "Kişisel verileriniz satılmaz, reklam amacıyla veya pazarlama için paylaşılmaz. Uygulamanın çalışması için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır. Google'ın sunucuları Avrupa Birliği'nde (Almanya, Frankfurt; fonksiyonlar Belçika) bulunur. Resend, Expo, Sentry ve RevenueCat Amerika Birleşik Devletleri merkezli olabilir ve verileri orada işleyebilir; bu nedenle veriler yurt dışına aktarılır. Bu aktarım, uygulama içinde verdiğiniz açık rızaya ve hizmetin ifasına dayanır:"
             ],
             "items": [
               "Google (Firebase Authentication ve Cloud Firestore): kimlik doğrulama ve veritabanı (hesap, rutin, kayıt, ruh hali, ajanda ve sağlık verilerinin saklanması)",
+              "Google Cloud Functions: onay ve şifre sıfırlama e-postalarının gönderilmesi ve kötüye kullanım kontrolü (e-posta adresi yalnızca bu işlem sırasında işlenir)",
+              "Resend, Inc.: onay ve şifre sıfırlama e-postalarının noreply@mail.korucuk.com adresinden iletilmesi (e-posta adresiniz ve tek kullanımlık bağlantı içeren ileti; rutin, kayıt veya sağlık verisi gönderilmez)",
+              "Expo (650 Industries, Inc.) ile Apple ve Google anlık bildirim hizmetleri: izin verirseniz bildirimlerin cihazınıza ulaştırılması (bildirim jetonu ve bildirim metni; rutin, kayıt veya sağlık verisi gönderilmez)",
               "Sentry (Functional Software, Inc.): çökme ve hata raporlama (kullanıcı kimliği ve kayıt içeriği olmadan)",
               "RevenueCat, Inc.: mağaza satın alımlarının ve Plus aboneliğinin doğrulanması (hesap kimliği, ürün, satın alma tarihleri, mağaza makbuzu; sağlık verisi veya kayıt içeriği gönderilmez)",
               "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri",
@@ -1620,7 +1668,7 @@
           {
             "heading": "6. Saklama Süresi",
             "paragraphs": [
-              "Verileriniz hesabınız aktif kaldığı sürece saklanır. Hesabınızı uygulamadan sildiğinizde (Profil → Ayarlar → Hesabımı sil) hesabınız ve tüm verileriniz sunucudan silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre içinde silinir. Yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. İnternet olmadan açılış için cihazda tutulan kopya (sağlık kayıtlarının içeriği olmadan) çıkış yaptığınızda ve hesabı sildiğinizde silinir.",
+              "Verileriniz hesabınız aktif kaldığı sürece saklanır. Hesabınızı uygulamadan sildiğinizde (Profil → Ayarlar → Hesabımı sil) hesabınız ve tüm verileriniz sunucudan silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre içinde silinir. Yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. İnternet olmadan açılış için cihazda tutulan kopya (sağlık kayıtlarının içeriği olmadan) çıkış yaptığınızda ve hesabı sildiğinizde silinir. Kötüye kullanım sayaçları birkaç gün içinde otomatik silinir. Bildirim jetonu çıkış yaptığınızda ve hesabı sildiğinizde silinir; uygulamadaki bildirim geçmişi yalnızca telefonunuzda tutulur.",
               "Hesabınızı silmek, App Store veya Google Play üzerindeki aboneliğinizi iptal etmez; aboneliği mağazadan ayrıca iptal etmeniz gerekir. Satın alma ve abonelik kayıtları vergi, dolandırıcılık önleme ve uyuşmazlık süreleri için gerektiği kadar saklanabilir."
             ]
           },
@@ -1658,7 +1706,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Dailoopy under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-11-13",
+        "effectiveDate": "2026-11-16",
         "intro": "This notice explains how your personal data is processed when you use Dailoopy, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
         "sections": [
           {
@@ -1677,6 +1725,8 @@
               "<strong>Health data (special category):</strong> only for the routines you choose to add: stool color and consistency, urine color and amount, period, flow, symptom and discharge records, and medicine name, dose, times and taken status",
               "<strong>Security and errors:</strong> app version, device model and operating system, type of error or crash (no user ID, email, message text or record contents are sent to error reporting)",
               "<strong>Purchases and subscription:</strong> if you buy Dailoopy Plus, the product (monthly or yearly), purchase and renewal dates and subscription status, tied to your account ID. Your card or bank details are not processed; Apple or Google takes the payment.",
+              "<strong>Notifications:</strong> notification preferences in your profile (which kinds you turned on, reminder time, quiet hours and when you agreed to optional tips or offers); if you allow notifications, your phone's push token (a code that lets Apple, Google and Expo's notification service reach your device) and platform. The token is deleted when you sign out and when you delete your account",
+              "<strong>E-mail and abuse protection:</strong> when you ask for a confirmation or password-reset e-mail, your e-mail address and the message go to our e-mail provider. To limit abuse, short-lived counters are kept under one-way hashed versions of your account ID, e-mail address and IP address and a daily total of e-mails sent; they are not linked to your records and are deleted automatically within a few days",
               "Location, contacts, photos or camera and advertising identifiers are not processed."
             ]
           },
@@ -1686,6 +1736,8 @@
               "Providing the app: sign-up, email confirmation, sign-in and profile management",
               "Storing and showing your routines, records, mood and book; computing statistics and the cycle estimate from your own records",
               "Scheduling reminders on your device (only if you turn reminders on)",
+              "Sending the e-mails you ask for (confirmation, password reset) and limiting abuse of that service",
+              "Sending push notifications you have allowed; optional tips and offers are sent only if you turn them on",
               "Information security, abuse prevention, detecting and fixing errors and crashes",
               "Verifying your Dailoopy Plus subscription and unlocking Plus features (only if you bought it)",
               "Answering support requests and complying with legal obligations"
@@ -1700,6 +1752,7 @@
               "Necessary for the performance of a contract (Art. 5/2-c): providing your account and tracking features",
               "Compliance with a legal obligation (Art. 5/2-ç): tax and accounting duties for purchase and subscription records",
               "Legitimate interests of the controller, without harming your fundamental rights (Art. 5/2-f): security, abuse prevention, error fixing",
+              "<strong>Explicit consent (Art. 5/1):</strong> optional tips and offers notifications are off by default and are sent only if you turn them on and agree in the app; the time of your agreement is stored with your profile and you can withdraw it at any time in Profile > Notifications",
               "Compliance with a legal obligation (Art. 5/2-ç) and establishment, exercise or protection of a right (Art. 5/2-e)",
               "<strong>Explicit consent (Art. 6/2 and 5/1):</strong> health data is special category data and is processed only with your explicit consent. Before you add your first stool, urine, cycle or medicine routine, the app shows this information and asks you to confirm; the time of your confirmation is stored with your profile. You can withdraw consent at any time by deleting your account. Reminder notifications also depend on your choice."
             ]
@@ -1707,10 +1760,13 @@
           {
             "heading": "5. Transfer of Personal Data",
             "paragraphs": [
-              "Your data is not sold or shared for advertising or marketing. It is processed or shared only with the service providers below. Google's servers are in the European Union (Germany, Frankfurt), so data is stored abroad; this transfer relies on your explicit consent given in the app and on performance of the service:"
+              "Your data is not sold or shared for advertising or marketing. It is processed or shared only with the service providers below. Google's servers are in the European Union (Germany, Frankfurt; functions in Belgium). Resend, Expo, Sentry and RevenueCat are based in the United States and may process data there, so data is transferred abroad. This transfer relies on your explicit consent given in the app and on performance of the service:"
             ],
             "items": [
               "Google (Firebase Authentication and Cloud Firestore): authentication and database (storing account, routine, record, mood, book and health data)",
+              "Google Cloud Functions: sending confirmation and password-reset e-mails and the abuse check (your e-mail address is processed only for this)",
+              "Resend, Inc.: delivering confirmation and password-reset e-mails from noreply@mail.korucuk.com (your e-mail address and a message with a single-use link; no routines, records or health data are sent)",
+              "Expo (650 Industries, Inc.) with Apple and Google push services: if you allow notifications, delivering them to your device (push token and notification text; no routines, records or health data are sent)",
               "Sentry (Functional Software, Inc.): crash and error reporting (without user identity or record contents)",
               "RevenueCat, Inc.: verifying store purchases and the Plus subscription (account ID, product, purchase dates, store receipt; no health data or record contents are sent)",
               "Apple App Store and Google Play: distribution of the app, payments and subscriptions",
@@ -1720,7 +1776,7 @@
           {
             "heading": "6. Retention",
             "paragraphs": [
-              "Your data is kept while your account is active. When you delete your account in the app (Profile → Settings → Delete my account) your account and all your data are deleted from the server; copies in service providers' backups are deleted on their own schedules shortly afterwards, except where a legal retention duty or a legitimate security need applies. The offline copy kept on your device (without the contents of health records) is removed when you sign out or delete your account.",
+              "Your data is kept while your account is active. When you delete your account in the app (Profile → Settings → Delete my account) your account and all your data are deleted from the server; copies in service providers' backups are deleted on their own schedules shortly afterwards, except where a legal retention duty or a legitimate security need applies. The offline copy kept on your device (without the contents of health records) is removed when you sign out or delete your account. Abuse-protection counters are deleted automatically within a few days. The push token is removed when you sign out and when you delete your account; the notification history shown in the app is kept only on your phone.",
               "Deleting your account does not cancel a subscription on the App Store or Google Play; cancel it in the store as well. Purchase and subscription records may be kept as long as needed for tax, fraud-prevention and dispute periods."
             ]
           },
