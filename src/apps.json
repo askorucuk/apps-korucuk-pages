@@ -15,7 +15,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-11-16",
+      "effectiveDate": "2026-11-28",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Swipe Todos is a simple task management app for creating, organizing, and completing personal to-do items.",
       "category": "ProductivityApplication",
@@ -174,6 +174,10 @@
                 "body": "A traditional list view sits alongside the swipe view, with Active, Completed, Skipped and Deleted filters, search, and multi-select with bulk “move to folder”."
               },
               {
+                "title": "Calendar import (version 2.5)",
+                "body": "Pick events from the calendars on your phone and turn them into cards, next to your other tasks. Read-only: nothing in your calendar is changed, and active imported cards follow later changes to the event."
+              },
+              {
                 "title": "Profile & stats",
                 "body": "Active card count and success rate, priority breakdown, upcoming deadlines, and total estimated time for active tasks."
               },
@@ -219,12 +223,14 @@
       "dataCollected": [
         "Account information: email address, display name, sign-in method (email, Google or guest) and a unique user ID. If you sign in with Google, your Google profile name and profile photo link",
         "Task content you create: title, description, priority, tags, keywords, category, due date, reminder time and repeat, schedule days, estimated time, status, and completion or skip history",
+        "Calendar events you choose to import (from version 2.5.0): event title, start and end time, whether it lasts all day, which occurrence of a repeating event it is, event and calendar identifiers, calendar name (for some accounts this is the account's email address) and, only if you switch it on, the event notes. A random identifier created by the app for your installation is saved with them so that updates come from the same phone. Events you do not pick are not sent to our servers",
         "App preferences: language, dark mode, notification and display options, avatar colour or initials, and the deck sorting rules you configure",
         "Feedback you choose to send us from inside the app",
         "Usage timestamps, such as when your account and settings were created and when the app was last used",
         "Email request counters: to limit abuse of the verification and password-reset emails, we keep a request count and time per account and per network address. These counters store only a one-way hash (a scrambled value), not your readable email address or IP address",
         "Diagnostic data for crash and error reporting (Sentry): app version, device model, operating system version, error details and your user ID. Task titles, descriptions, names and email addresses are removed or masked before this data is sent",
-        "Unfinished new-task drafts, kept only on your device for up to 24 hours and never sent to our servers"
+        "Unfinished new-task drafts, kept only on your device for up to 24 hours and never sent to our servers",
+        "Your choice of which calendars to show in the import screen, kept only on your device"
       ],
       "dataNotCollected": [
         "Precise or approximate location",
@@ -232,7 +238,8 @@
         "Payment information",
         "Health or fitness information",
         "Advertising identifiers or profiles for targeted advertising",
-        "Browsing activity outside the app"
+        "Browsing activity outside the app",
+        "Event attendee lists, event locations and event links from your calendar (text you or an organiser typed into a title or imported notes is saved as written)"
       ],
       "thirdParties": [
         "Google Firebase Authentication for email, guest (anonymous) and Google sign-in",
@@ -247,10 +254,12 @@
       ],
       "permissions": [
         "Notifications permission, used only to show task reminders when you enable reminders",
+        "Calendar permission (optional), used only when you use calendar import. Swipe Todos only reads your calendar and never creates, changes or deletes anything in it. On Android it asks for read access only. On iOS the system offers this as full calendar access because there is no read-only option. You can withdraw it at any time in your device settings; tasks you already imported stay until you delete them",
         "Photo library permission, used only if you choose to upload a profile photo and that option is available in your version"
       ],
       "dataUsage": [
         "To create, sync, display, update, complete, skip, restore, and delete your Swipe Todos tasks",
+        "If you use calendar import: to turn the events you pick into tasks, to avoid adding the same event twice, and to update an active imported task when you change the event in your calendar",
         "To provide account sign-in, account management, and optional profile features",
         "To send account emails (email verification and password reset) and to limit repeated email requests so the service cannot be abused",
         "To save app preferences, rules and reminder settings",
@@ -259,13 +268,13 @@
         "To maintain app security and prevent abuse",
         "To receive and review feedback you send, and to respond to support and privacy requests"
       ],
-      "retention": "We keep your account information, tasks, preferences, rules and feedback while your account remains active or as needed to provide Swipe Todos. Tasks you delete move to the trash and are permanently deleted automatically after 10 days. If you turn on the optional skipped-task clean-up setting, tasks skipped for more than 1 day move to the trash. Unfinished drafts stay on your device for up to 24 hours. Email request counters (one-way hashes and counts, no readable email or IP) are kept only as long as needed to enforce the limits and are not tied to your tasks. Our email provider processes an account email only to deliver it. Crash and error diagnostics are kept by Sentry for a limited period. If you delete your account, the app attempts to delete your tasks, rules, settings and any profile photo associated with that account, unless retention is required by law or needed for legitimate security purposes.",
+      "retention": "We keep your account information, tasks, preferences, rules and feedback while your account remains active or as needed to provide Swipe Todos. Tasks you delete move to the trash and are permanently deleted automatically after 10 days. If you turn on the optional skipped-task clean-up setting, tasks skipped for more than 1 day move to the trash. Unfinished drafts stay on your device for up to 24 hours. Calendar details saved with an imported task are kept as part of that task and are deleted with it or with your account. Email request counters (one-way hashes and counts, no readable email or IP) are kept only as long as needed to enforce the limits and are not tied to your tasks. Our email provider processes an account email only to deliver it. Crash and error diagnostics are kept by Sentry for a limited period. If you delete your account, the app attempts to delete your tasks, rules, settings and any profile photo associated with that account, unless retention is required by law or needed for legitimate security purposes.",
       "choices": "You can update your profile information in the app where available, delete tasks, and delete your account from the app (Profile > Delete Account). You may also request access, correction, deletion or restriction of your personal information, or object to its processing, by contacting us at apps-support@korucuk.com. See Your Rights below.",
       "accountDeletion": {
         "inApp": "You can request deletion of your Swipe Todos account from inside the app by opening Profile and choosing Delete Account. When account deletion is completed, Swipe Todos attempts to delete the account and associated app data, including tasks, rules, settings, and optional profile photo.",
         "dataDeleted": [
           "Your app account identifier and account profile data controlled by the app",
-          "Tasks and task history stored for your account",
+          "Tasks and task history stored for your account, including calendar event details saved with imported tasks",
           "Rules, settings, and preferences stored for your account",
           "Optional profile photo uploaded through the app"
         ]
@@ -378,9 +387,18 @@
       ],
       "policySections": [
         {
+          "heading": "Calendar Import",
+          "paragraphs": [
+            "Calendar import is optional and available from version 2.5.0. It reads the calendars already set up on your phone, which can include accounts such as Google or iCloud that you added in your device settings. Swipe Todos does not sign in to your calendar provider and does not receive your password for it.",
+            "The events for the period you choose are read and listed on your phone. Only the events you select are saved as tasks in your account, together with the details listed under Information We Collect. Event notes are left out unless you switch them on, because they often contain meeting links or access codes.",
+            "The import is one-way. When you open or return to the app, it reads your calendar again on the phone that imported the events and updates your active imported tasks if the title, time or imported notes changed. Deleting an event in your calendar does not delete the task.",
+            "Calendar information is not used for advertising or profiling, is not sold and is not shared with other users. Events can contain information about other people, so import only what you are allowed to keep."
+          ]
+        },
+        {
           "heading": "Legal Bases for Processing",
           "paragraphs": [
-            "We process your information to provide the app you asked for (performance of our agreement with you), to keep it secure and fix errors (our legitimate interests, which do not override your rights), to answer your requests, and where the law requires us to. We do not ask for consent to process the data above, because it is not needed to provide the app; reminders depend only on the notification permission you control on your device."
+            "We process your information to provide the app you asked for (performance of our agreement with you), to keep it secure and fix errors (our legitimate interests, which do not override your rights), to answer your requests, and where the law requires us to. We do not ask for consent to process the data above, because it is not needed to provide the app; reminders depend only on the notification permission you control on your device. Calendar import happens only if you start it and grant the calendar permission on your device."
           ]
         },
         {
@@ -439,7 +457,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Swipe Todos under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-11-28",
         "intro": "This notice explains how your personal data is processed when you use Swipe Todos, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\") and the Communiqué on the Procedures and Principles to be Followed in Fulfilling the Disclosure Obligation. The Turkish version is the authoritative text; this English version is provided for convenience.",
         "sections": [
           {
@@ -454,6 +472,7 @@
               "<strong>Identity:</strong> display name (your Google profile name if you sign in with Google)",
               "<strong>Contact:</strong> email address",
               "<strong>App content:</strong> the title, description, priority, tags, keywords, dates, reminders, status and history of your todos; your sorting rules and preferences (language, theme, avatar color or initials)",
+              "<strong>Calendar data (optional, from version 2.5.0):</strong> for the events you choose to import, the title, start and end time, all-day and repeat information, event and calendar identifiers, calendar name (which may be an email address), the notes only if you switch them on, and a random identifier of your app installation. Events you do not select are not transferred to our servers",
               "<strong>Transaction security:</strong> user ID, sign-in method (email, Google or guest), account creation and last-use time, error and crash logs (app version, device model, OS version; todo titles, descriptions, names and email addresses are masked)",
               "<strong>Email delivery:</strong> your email address and the content of verification and password-reset emails (processed by Resend to deliver them); one-way hashed counters of email and IP address used only to limit repeated email requests",
               "<strong>Visual data (optional):</strong> a link to your profile photo if you sign in with Google",
@@ -464,6 +483,7 @@
             "heading": "3. Purposes of Processing",
             "items": [
               "Providing the app; creating, syncing and storing your todos",
+              "Turning the calendar events you select into tasks, preventing duplicates and updating active imported tasks",
               "Account creation, sign-in and account management",
               "Sending account emails (verification and password reset) and limiting repeated email requests",
               "Showing reminders on your device",
@@ -476,10 +496,10 @@
           {
             "heading": "4. Collection Method and Legal Bases",
             "paragraphs": [
-              "Your data is collected electronically while you use the app, from the information you enter and from technical logs the app generates automatically. Processing relies on the following legal bases in Article 5(2) of KVKK:"
+              "Your data is collected electronically while you use the app, from the information you enter and from technical logs the app generates automatically. If you use calendar import, the selected events are also read from the calendar on your device after you grant the calendar permission. Processing relies on the following legal bases in Article 5(2) of KVKK:"
             ],
             "items": [
-              "Processing is directly related to the establishment or performance of a contract (Art. 5/2-c): providing the app and your account",
+              "Processing is directly related to the establishment or performance of a contract (Art. 5/2-c): providing the app, your account and, if you use it, calendar import",
               "Processing is necessary for the legitimate interests of the data controller, provided it does not harm your fundamental rights and freedoms (Art. 5/2-f): security, error detection and fixing",
               "Compliance with a legal obligation (Art. 5/2-ç) and establishment, exercise or protection of a right (Art. 5/2-e)"
             ]
@@ -501,7 +521,7 @@
           {
             "heading": "6. Retention Period",
             "paragraphs": [
-              "Your data is kept while your account remains active or as long as needed to provide the service. Todos you delete move to the trash and are permanently deleted after 10 days. If you turn on the optional \"Clear skipped\" setting, todos skipped for more than 1 day move to the trash. Unfinished drafts are kept only on your device for at most 24 hours. When you delete your account, we attempt to delete your todos, rules, settings and, if any, your profile photo; exceptions apply where a legal retention obligation or a legitimate security need exists. Email request counters (one-way hashes and counts, no readable email or IP address) are kept only as long as needed to enforce the limits."
+              "Your data is kept while your account remains active or as long as needed to provide the service. Todos you delete move to the trash and are permanently deleted after 10 days. If you turn on the optional \"Clear skipped\" setting, todos skipped for more than 1 day move to the trash. Unfinished drafts are kept only on your device for at most 24 hours. Calendar details saved with an imported task are kept as long as that task. When you delete your account, we attempt to delete your todos, rules, settings and, if any, your profile photo; exceptions apply where a legal retention obligation or a legitimate security need exists. Email request counters (one-way hashes and counts, no readable email or IP address) are kept only as long as needed to enforce the limits."
             ]
           },
           {
@@ -538,7 +558,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Swipe Todos için aydınlatma metni.",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-11-28",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Swipe Todos uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -553,6 +573,7 @@
               "<strong>Kimlik:</strong> görünen ad (Google ile giriş yaparsanız Google profil adı)",
               "<strong>İletişim:</strong> e-posta adresi",
               "<strong>Uygulama içeriği:</strong> oluşturduğunuz görevlerin başlığı, açıklaması, önceliği, etiketleri, anahtar kelimeleri, tarihleri, hatırlatıcıları, durumu ve geçmişi; sıralama kuralları ve tercihleriniz (dil, tema, avatar rengi veya baş harfleri)",
+              "<strong>Takvim verisi (isteğe bağlı, 2.5.0 sürümünden itibaren):</strong> içe aktarmayı seçtiğiniz etkinliklerin başlığı, başlangıç ve bitiş zamanı, tüm gün ve tekrar bilgisi, etkinlik ve takvim kimlikleri, takvim adı (bir e-posta adresi olabilir), yalnızca siz açarsanız etkinlik notları ve uygulama kurulumunuza ait rastgele bir kimlik. Seçmediğiniz etkinlikler sunucularımıza aktarılmaz",
               "<strong>İşlem güvenliği:</strong> kullanıcı kimliği, giriş yöntemi (e-posta, Google veya misafir), hesap oluşturma ve son kullanım zamanı, hata ve çökme kayıtları (uygulama sürümü, cihaz modeli, işletim sistemi sürümü; görev başlığı, açıklama, ad ve e-posta bilgisi maskelenerek)",
               "<strong>E-posta gönderimi:</strong> e-posta adresiniz ve doğrulama ile şifre sıfırlama e-postalarının içeriği (iletilmeleri için Resend tarafından işlenir); yalnızca tekrarlanan e-posta isteklerini sınırlamak için kullanılan, e-posta ve IP adresinin tek yönlü özet (hash) sayaçları",
               "<strong>Görsel veri (isteğe bağlı):</strong> Google ile giriş yaparsanız profil fotoğrafı bağlantısı",
@@ -563,6 +584,7 @@
             "heading": "3. Kişisel Verilerin İşlenme Amaçları",
             "items": [
               "Uygulamanın sunulması; görevlerinizin oluşturulması, senkronize edilmesi ve saklanması",
+              "Seçtiğiniz takvim etkinliklerinin göreve dönüştürülmesi, aynı etkinliğin iki kez eklenmesinin önlenmesi ve içe aktarılan aktif görevlerin güncellenmesi",
               "Hesap oluşturma, giriş ve hesap yönetimi",
               "Hesap e-postalarının (doğrulama ve şifre sıfırlama) gönderilmesi ve tekrarlanan e-posta isteklerinin sınırlandırılması",
               "Hatırlatıcıların cihazınızda gösterilmesi",
@@ -575,10 +597,10 @@
           {
             "heading": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri",
             "paragraphs": [
-              "Verileriniz, uygulamayı kullanmanız sırasında elektronik ortamda, sizin girdiğiniz bilgiler ve uygulamanın otomatik olarak ürettiği teknik kayıtlar yoluyla toplanır. İşleme faaliyetleri KVKK'nın 5. maddesinin 2. fıkrasındaki şu hukuki sebeplere dayanır:"
+              "Verileriniz, uygulamayı kullanmanız sırasında elektronik ortamda, sizin girdiğiniz bilgiler ve uygulamanın otomatik olarak ürettiği teknik kayıtlar yoluyla toplanır. Takvimden içe aktarmayı kullanırsanız, seçtiğiniz etkinlikler takvim iznini vermenizin ardından cihazınızdaki takvimden de okunur. İşleme faaliyetleri KVKK'nın 5. maddesinin 2. fıkrasındaki şu hukuki sebeplere dayanır:"
             ],
             "items": [
-              "Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c): uygulamanın ve hesabınızın sunulması",
+              "Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c): uygulamanın, hesabınızın ve kullanmanız halinde takvimden içe aktarmanın sunulması",
               "İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için zorunlu olması (m.5/2-f): güvenlik, hata tespiti ve giderilmesi",
               "Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç) ve bir hakkın tesisi, kullanılması veya korunması (m.5/2-e)"
             ]
@@ -600,7 +622,7 @@
           {
             "heading": "6. Saklama Süresi",
             "paragraphs": [
-              "Verileriniz, hesabınız aktif kaldığı veya hizmetin sunulması için gerekli olduğu sürece saklanır. Sildiğiniz görevler çöp kutusuna taşınır ve 10 gün sonra kalıcı olarak silinir. İsteğe bağlı \"Atlananları temizle\" ayarını açarsanız 1 günden uzun süre atlanmış görevler çöp kutusuna taşınır. Tamamlanmamış taslaklar yalnızca cihazınızda ve en fazla 24 saat tutulur. Hesabınızı sildiğinizde görevleriniz, kurallarınız, ayarlarınız ve varsa profil fotoğrafınız silinmeye çalışılır; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. E-posta isteği sayaçları (tek yönlü özet ve sayı; okunabilir e-posta veya IP adresi içermez) yalnızca sınırların uygulanması için gereken süre boyunca saklanır."
+              "Verileriniz, hesabınız aktif kaldığı veya hizmetin sunulması için gerekli olduğu sürece saklanır. Sildiğiniz görevler çöp kutusuna taşınır ve 10 gün sonra kalıcı olarak silinir. İsteğe bağlı \"Atlananları temizle\" ayarını açarsanız 1 günden uzun süre atlanmış görevler çöp kutusuna taşınır. Tamamlanmamış taslaklar yalnızca cihazınızda ve en fazla 24 saat tutulur. İçe aktarılan bir görevle birlikte kaydedilen takvim bilgileri, o görev saklandığı sürece saklanır. Hesabınızı sildiğinizde görevleriniz, kurallarınız, ayarlarınız ve varsa profil fotoğrafınız silinmeye çalışılır; yasal bir saklama yükümlülüğü veya meşru güvenlik ihtiyacı bunun istisnasıdır. E-posta isteği sayaçları (tek yönlü özet ve sayı; okunabilir e-posta veya IP adresi içermez) yalnızca sınırların uygulanması için gereken süre boyunca saklanır."
             ]
           },
           {
