@@ -664,7 +664,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-11-16",
+      "effectiveDate": "2026-12-03",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Mirror Art is a mobile drawing game for practicing symmetry through free play, levels, daily challenges, leaderboards, and community challenges.",
       "category": "GameApplication",
@@ -686,15 +686,15 @@
       "marketing": {
         "tagline": "Draw. Mirror. Reflect. — A meditative drawing game where every stroke you make becomes half of a symmetric composition.",
         "ribbon": [
-          "Free play",
+          "Classic",
           "Ink colors",
           "Pinch to zoom",
-          "Series",
+          "Challenge",
           "Daily Challenge",
-          "Campaign",
           "Community",
           "Create your own",
           "Leaderboards",
+          "My Progress",
           "Auto-Flip Canvas"
         ],
         "chapters": [
@@ -745,7 +745,7 @@
               "streak-marketing-promotion.png"
             ],
             "side": "left",
-            "html": "<p>One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield has your back.</p>"
+            "html": "<p>One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield has your back. Your first try each day draws free.</p>"
           },
           {
             "id": "watch",
@@ -797,7 +797,7 @@
               },
               {
                 "title": "Accessible",
-                "body": "Built with accessibility in mind: screen-reader labels, large-text support, high-contrast colours, Reduce Motion support and 44-point touch targets."
+                "body": "Built with accessibility in mind: screen-reader labels, high-contrast colours, Reduce Motion support and 44-point touch targets."
               }
             ],
             "outro": "<p><em>Suitable for ages 13 and up. No violence, no chat, no ads.</em></p>"
@@ -805,23 +805,19 @@
           {
             "id": "modes",
             "eyebrow": "Modes",
-            "heading": "Six ways to play",
+            "heading": "Five ways to play",
             "cards": [
               {
-                "title": "Free",
-                "body": "Pick a difficulty — Easy, Medium, or Hard — and draw a fresh shape. New shape every game. No pressure, no time limit on Easy/Medium. Great for warming up."
-              },
-              {
-                "title": "Series",
-                "body": "Five rounds back-to-back — Easy, Medium, or a Mixed series that ramps difficulty as you go. Your scores across the run are tracked, and completing a full series feels like completing a small ceremony."
+                "title": "Classic",
+                "body": "Five rounds at the level you pick: Easy, Medium, Hard or a Mix that gets tougher each round. No score gates. Great for warming up."
               },
               {
                 "title": "Daily Challenge",
-                "body": "One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day, lose your streak."
+                "body": "One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield covers it."
               },
               {
-                "title": "Campaign — Challenge worlds",
-                "body": "Three Challenge worlds with ten hand-tuned levels each, target scores and stroke limits. First Reflection is easy. Master Reflection is not. Earn stars to open the next world."
+                "title": "Challenge worlds",
+                "body": "Three Challenge worlds with ten hand-tuned levels each. Beat the target score to unlock the next level. Earn stars to open the next world."
               },
               {
                 "title": "Community",
@@ -856,7 +852,7 @@
                 "body": "Polygons, spirals, curves, patterns."
               }
             ],
-            "outro": "<p>Each category spans all three difficulties. The pool grows over time.</p><p>Every shape you'll ever meet in Free and Daily comes from this library — deterministic when Daily needs to be the same worldwide, random when Free lets you explore.</p>"
+            "outro": "<p>Each category spans all three difficulties. The pool grows over time.</p><p>Every shape you'll ever meet in Classic and Daily comes from this library — deterministic when Daily needs to be the same worldwide, random when Classic lets you explore.</p>"
           },
           {
             "id": "progress",
@@ -880,7 +876,7 @@
                 "body": "Every play gets an F–S grade. Chasing a first S in Hard mode is its own reward."
               }
             ],
-            "outro": "<p>Your profile shows recent games, your streak, and lets you share Mirror Art with a friend.</p>"
+            "outro": "<p>Your profile shows recent games and your streak. <strong>My Progress</strong> shows how your drawing is doing, with charts and your weakest shapes for Plus members.</p>"
           },
           {
             "id": "settings",
@@ -920,15 +916,15 @@
           {
             "id": "extras",
             "eyebrow": "Coink & Mirror Art Plus",
-            "heading": "Optional extras, never pay-to-win",
+            "heading": "Coink and Mirror Art Plus",
             "cards": [
               {
                 "title": "Coink",
-                "body": "Coink buys assists such as extra strokes and streak shields. Collect it free with daily visits and streaks, or get a pack in the store. Your first pack pays double."
+                "body": "Every stroke you draw costs 1 Coink; undone and cleared strokes are refunded, and your first Daily try each day is free. Coink also pays for assists and streak shields. Collect it with daily visits (3 Coink a day) and streaks, or get an optional pack in the store."
               },
               {
                 "title": "Mirror Art Plus",
-                "body": "Mirror Art Plus unlocks every Challenge world from day one, gives 60 Coink and 2 shields every month, extra colours and a Plus badge. Yearly includes a 7-day free trial. Cancel any time in your store settings."
+                "body": "Unlimited drawing with no Coink per stroke, progress statistics, 8 extra avatar moods, every Challenge world open from day one, 60 Coink and 2 shields every month, extra colours and a Plus badge. Yearly includes a 7-day free trial. Cancel any time in your store settings."
               }
             ],
             "outro": "<p><small>Prices are shown in the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. See <a href=\"/mirror-art/terms/\">Terms</a> and <a href=\"/mirror-art/privacy/\">Privacy</a>.</small></p>"
@@ -978,12 +974,12 @@
         }
       },
       "storeLinks": {
-        "appStore": "#",
+        "appStore": "https://apps.apple.com/app/id6812086964",
         "playStore": "#"
       },
       "dataCollected": [
         "Account information, such as email address, display name, authentication provider data, user ID, and session identifiers",
-        "Profile and gameplay information, such as best score, total games, XP, streaks, score, grade, symmetry percentage, difficulty, elapsed time, and leaderboard entries",
+        "Profile and gameplay information, such as best score, total games, XP, streaks, score, grade, symmetry percentage, difficulty, elapsed time, the shape played, number of strokes, your avatar choice, references to the Coink payments for the strokes in a submitted score, and leaderboard entries",
         "Daily challenge participation, including challenge ID, score, grade, and play history for leaderboard and streak features",
         "Community challenge information you choose to submit, such as title, description, drawing stroke data, difficulty, complexity score, vote counts, play counts, and related scores",
         "App preferences, such as layout mode, stroke color, haptic setting, sound and music settings, volume levels, notification setting, grid setting, and anti-cheat setting",
@@ -1007,7 +1003,7 @@
         "Supabase Database (hosted in Tokyo, Japan) for profiles, gameplay scores, Coink balance, purchase and subscription records, daily challenges, community challenges, votes, settings, and push notification records",
         "Expo SecureStore for secure local storage of authentication tokens on your device",
         "Expo Notifications for optional daily challenge push notifications",
-        "Apple App Store, Google Play Store, and related platform services for app distribution, payments and subscriptions, platform security, and app review",
+        "Apple App Store, Google Play Store, and related platform services for app distribution, payments and subscriptions, platform security, and app review. The app also asks the store whether a newer version is available; the store receives an ordinary web request from your device",
         "RevenueCat, Inc. to confirm store purchases and subscriptions and tell our servers what you are entitled to. RevenueCat receives your account identifier, the products you bought, purchase dates and the store receipt.",
         "Sentry to receive error and performance diagnostics. Sentry receives only your Mirror Art user ID, not your email address or IP address."
       ],
@@ -1019,7 +1015,7 @@
         "To run free play, levels, daily challenges, leaderboards, streaks, and community challenges",
         "To save and sync your app preferences and selected settings",
         "To process scores, grades, symmetry results, XP, streaks, and leaderboard placement",
-        "To manage your Coink balance, level progress, and assist features such as extra strokes, streak shields, or Draw For Me",
+        "To manage your Coink balance, charge and refund strokes, check that a submitted score matches paid strokes, show progress statistics, and run level progress and assist features such as streak shields or Draw For Me",
         "To show and moderate community challenge submissions, votes, and related gameplay activity",
         "To send daily challenge notifications when you enable notifications",
         "To process purchases, grant Coink and Mirror Art Plus, confirm subscription status, prevent duplicate or fraudulent credits and support you",
@@ -1030,7 +1026,7 @@
       "choices": "You can update your display name in the app where available, sign out, disable notifications in the app or system settings, delete your account from Settings when signed in, manage or cancel a subscription in your store account settings, and restore purchases in Settings. If you cannot access the app, you can request account or data deletion by contacting us at apps-support@korucuk.com. You may also request access, correction, or deletion of your personal information by email.",
       "termsSpecific": [
         "Mirror Art is provided for entertainment, practice, and casual competition. Scores, leaderboards, streaks, XP, and challenge availability may change as the app evolves.",
-        "Coink is a virtual in-app currency used for assists such as extra strokes, streak shields and unlocking content. It has no cash value, cannot be transferred, sold or exchanged for money, and purchased Coink are non-refundable except where the law or the store requires otherwise.",
+        "Coink is a virtual in-app currency used to draw (each stroke costs Coink unless you have Plus or the stroke is free) and for assists, streak shields and unlocking content. Coink spent on a stroke you undo or clear is returned. It has no cash value, cannot be transferred, sold or exchanged for money, and purchased Coink are non-refundable except where the law or the store requires otherwise.",
         "If you submit community challenges, you are responsible for the title, description, and drawing data you submit. Do not submit unlawful, harmful, abusive, hateful, infringing, misleading, or otherwise inappropriate content.",
         "We may remove, reject, hide, or limit community challenge content or leaderboard activity when needed for safety, abuse prevention, app integrity, legal compliance, or platform review requirements.",
         "Mirror Art is not intended to be a permanent archive or backup service for every drawing you create during gameplay."
@@ -1073,7 +1069,7 @@
           "heading": "Mirror Art Plus",
           "paragraphs": [
             "Mirror Art Plus is an auto-renewing subscription (monthly or yearly). The yearly plan may begin with a free trial of 7 days; a trial is available once per Apple ID or Google account. Unless you cancel at least 24 hours before the end of the current period, the subscription renews automatically and your store account is charged the price shown at purchase. Manage or cancel in your Apple ID or Google Play settings; cancelling stops future renewals and Plus stays active until the paid period ends. Refunds are handled by Apple or Google under their policies.",
-            "Plus includes access to every Challenge world from the start, a monthly gift of 60 Coink and 2 streak shields, extra drawing colours and a Plus badge. Perks may change as the app evolves, but we will not remove what you have already received."
+            "Plus includes unlimited drawing (strokes cost no Coink), progress statistics, additional avatar moods, access to every Challenge world from the start, a monthly gift of 60 Coink and 2 streak shields, extra drawing colours and a Plus badge. Perks may change as the app evolves, but we will not remove what you have already received."
           ]
         }
       ],
@@ -1081,7 +1077,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Mirror Art için aydınlatma metni.",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-12-03",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Mirror Art uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -1096,9 +1092,9 @@
               "<strong>Kimlik:</strong> görünen ad",
               "<strong>İletişim:</strong> e-posta adresi",
               "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları",
-              "<strong>Oyun verisi:</strong> skorlar, notlar, simetri yüzdesi, süre, zorluk, günlük görev katılımı, seri, XP, seviye ilerlemesi, sıralama kayıtları ve ayarlarınız (düzen, renk, ses, dil gibi)",
+              "<strong>Oyun verisi:</strong> skorlar, notlar, simetri yüzdesi, süre, zorluk, çizilen şekil, çizgi sayısı, avatar seçimi, günlük görev katılımı, seri, XP, seviye ilerlemesi, sıralama kayıtları ve ayarlarınız (düzen, renk, ses, dil gibi)",
               "<strong>Topluluk içeriği:</strong> yayınladığınız çizimler, başlık ve açıklamaları, verdiğiniz oylar ve yaptığınız şikâyetler",
-              "<strong>Satın alma ve abonelik:</strong> satın aldığınız ürünler (Coink paketleri, Mirror Art Plus), satın alma tarihi, abonelik durumu ve bitiş tarihi, Coink bakiyesi ve hareket geçmişi. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
+              "<strong>Satın alma ve abonelik:</strong> satın aldığınız ürünler (Coink paketleri, Mirror Art Plus), satın alma tarihi, abonelik durumu ve bitiş tarihi, Coink bakiyesi ve hareket geçmişi, skorla birlikte gönderilen çizgi ödeme referansları. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
               "<strong>İşlem güvenliği ve kullanım:</strong> uygulama kurulumuna özgü rastgele cihaz kimliği, uygulama sürümü, platform, ürün kullanım olayları, hata ve çökme kayıtları (kullanıcı kimliği ile; e-posta ve IP adresi hata raporlamaya gönderilmez)",
               "<strong>Geri bildirim:</strong> uygulamadan (Ayarlar veya oyun sonrası ara sıra çıkan kart) gönderdiğiniz 1-5 puan, kategori (sorun, fikir, diğer), en fazla 500 karakterlik isteğe bağlı mesaj, nereden gönderdiğiniz, uygulama sürümü, platform ve dil. Rastgele cihaz kimliğiyle, giriş yaptıysanız kullanıcı kimliğinizle birlikte saklanır. Hesap açmadan da gönderebilirsiniz.",
               "<strong>Bildirim:</strong> anlık bildirim jetonu, platform ve saat dilimi (yalnızca bildirimleri açarsanız)",
@@ -1140,7 +1136,7 @@
               "RevenueCat, Inc.: mağaza satın alımlarının ve aboneliğin doğrulanması (kullanıcı kimliği, ürün, tarih, mağaza makbuzu)",
               "Sentry (Functional Software, Inc.): çökme ve hata raporlama",
               "Expo: anlık bildirimlerin iletilmesi (yalnızca bildirimleri açarsanız)",
-              "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri",
+              "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri, yeni sürüm olup olmadığının sorulması",
               "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
             ],
             "after": "Bu hizmet sağlayıcıların sunucuları Türkiye dışındaki ülkelerde bulunabilir. Yurt dışına aktarım, KVKK'nın 9. maddesinde öngörülen şartlara (yeterlilik kararı, uygun güvenceler, standart sözleşme vb.) uygun olarak yapılır."
@@ -1186,7 +1182,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Mirror Art under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-12-03",
         "intro": "This notice explains how your personal data is processed when you use Mirror Art, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
         "sections": [
           {
@@ -1201,9 +1197,9 @@
               "<strong>Identity:</strong> display name",
               "<strong>Contact:</strong> email address",
               "<strong>Account and session:</strong> user ID, session information, authentication records",
-              "<strong>Game data:</strong> scores, grades, symmetry percentage, time, difficulty, Daily Challenge participation, streak, XP, level progress, leaderboard records and your settings (layout, colour, sound, language)",
+              "<strong>Game data:</strong> scores, grades, symmetry percentage, time, difficulty, shape played, number of strokes, avatar choice, Daily Challenge participation, streak, XP, level progress, leaderboard records and your settings (layout, colour, sound, language)",
               "<strong>Community content:</strong> drawings you publish, their titles and descriptions, the votes you cast and the reports you make",
-              "<strong>Purchases and subscription:</strong> products you buy (Coink packs, Mirror Art Plus), purchase date, subscription status and end date, Coink balance and history. Card or bank details are not processed; Apple or Google takes the payment.",
+              "<strong>Purchases and subscription:</strong> products you buy (Coink packs, Mirror Art Plus), purchase date, subscription status and end date, Coink balance and history, and the stroke payment references sent with a score. Card or bank details are not processed; Apple or Google takes the payment.",
               "<strong>Security and usage:</strong> a random per-install device ID, app version, platform, product usage events, error and crash reports (with a user ID; email and IP address are not sent to error reporting)",
               "<strong>Feedback:</strong> the 1-5 rating, category (problem, idea, other), optional message of up to 500 characters, where you sent it from, app version, platform and language, when you send feedback from the app (Settings or the occasional prompt after a game). It is stored with a random device ID and, if you are signed in, your user ID. You can send feedback without an account.",
               "<strong>Notifications:</strong> push token, platform and time zone (only if you turn notifications on)",
@@ -1245,7 +1241,7 @@
               "RevenueCat, Inc.: verifying store purchases and subscriptions (user ID, product, date, store receipt)",
               "Sentry (Functional Software, Inc.): crash and error reporting",
               "Expo: delivering push notifications (only if you turn them on)",
-              "Apple App Store and Google Play: app distribution, payments and subscriptions",
+              "Apple App Store and Google Play: app distribution, payments and subscriptions, and checking whether a newer version is available",
               "Authorised public bodies: only where there is a legal obligation"
             ],
             "after": "The servers of these providers may be located outside Türkiye. Transfers abroad are made in line with the conditions in Article 9 of KVKK (adequacy decision, appropriate safeguards, standard contract, etc.)."
@@ -1307,7 +1303,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-11-16",
+      "effectiveDate": "2026-12-03",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Dailoopy is a daily routine tracker for water, medicine, sleep, steps, meals, stool, urine, mood and menstrual cycle, with a private book for your own plans. Free to use, with an optional Dailoopy Plus subscription.",
       "category": "HealthApplication",
@@ -1399,11 +1395,11 @@
             "cards": [
               {
                 "title": "Free",
-                "body": "Up to 8 routines, statistics for 30 days, reminders, medicine alerts and daily logging. Always free."
+                "body": "Up to 3 routines, statistics for 7 days, reminders, medicine alerts and daily logging. Always free."
               },
               {
                 "title": "Dailoopy Plus",
-                "body": "Unlimited routines, 90-day and one-year statistics, cycle insights and predictions, and the Book. Monthly or yearly, cancel any time in the store."
+                "body": "Unlimited routines, 30-day, 90-day and one-year statistics, cycle insights and predictions, and the Book. Monthly or yearly, cancel any time in the store."
               }
             ]
           },
@@ -1476,6 +1472,7 @@
       },
       "dataCollected": [
         "Account information: email address, display name, chosen avatar, language and theme preference, and a unique user ID. The email address must be confirmed before the app can be used",
+        "Sex (female, male or prefer not to say), asked only when you add a cycle routine and saved in your profile with that routine. You can choose not to say",
         "Routine content you create: routine names, schedules, goals, reminder settings and notes",
         "Records you make: water amounts, sleep, steps, calories, meals, a daily mood (1 to 5), and items you write in your book",
         "Health records (special category data), only for the routines you choose to add: stool color and consistency, urine color and amount, period, flow, symptoms and discharge records, and medicine name, dose, schedule and taken status. You confirm in the app, before adding such a routine, that you understand how this data is handled",
@@ -1500,7 +1497,7 @@
         "Expo (650 Industries, Inc., United States), together with Apple's and Google's push services, to deliver push notifications to your phone, only if you allow notifications. They receive your push token and the notification text, never your routines, records or health data",
         "Sentry (Functional Software, Inc.) for crash and error reports without user identity or record contents",
         "RevenueCat, Inc. to verify store purchases and manage your Dailoopy Plus subscription status (receives your account ID, the product, purchase dates and the store receipt)",
-        "Apple App Store and Google Play for distributing the app and processing payments and subscriptions"
+        "Apple App Store and Google Play for distributing the app and processing payments and subscriptions. The app also asks the store whether a newer version is available; the store receives an ordinary network request (such as your IP address), never your account data, routines or records"
       ],
       "permissions": [
         "Notifications permission, used to show reminders that are scheduled on your device when you turn reminders on, and, if you allow it, to receive push notifications from us (service notices and, only if you turn them on, optional tips or offers). Reminders and notifications for stool, urine, cycle and medicine never show the routine name or any record detail on the lock screen"
@@ -1512,6 +1509,7 @@
         "To send you the e-mails you ask for (confirmation and password reset) and to limit repeated requests and abuse of that service",
         "To send push notifications you have allowed. Optional tips and offers are sent only if you turned them on, and you can turn them off at any time in Profile > Notifications",
         "To compute statistics and your cycle estimate from your own records",
+        "To check, when you add a cycle routine, whether that routine is meant for you, and to keep your answer about your sex in your profile",
         "To verify your Dailoopy Plus subscription and unlock Plus features",
         "To keep the app secure, prevent abuse, and find and fix errors"
       ],
@@ -1562,6 +1560,7 @@
       "termsSpecific": [
         "Dailoopy is a personal tracking app. It is not a medical device or a health service, and its records and estimates are for information only. In an emergency or for health decisions, consult a health professional.",
         "You must be at least 16 years old and confirm your email address to use Dailoopy. You are responsible for keeping your password safe.",
+        "If you keep a cycle routine for someone close to you, those are their health records: do it only with their knowledge and consent.",
         "Dailoopy is free to use. Some features are part of the optional Dailoopy Plus subscription, described below."
       ],
       "termsSections": [
@@ -1569,7 +1568,7 @@
           "heading": "Dailoopy Plus",
           "paragraphs": [
             "Dailoopy Plus is an auto-renewing subscription (monthly or yearly). A free trial may be offered; if so, it is shown in the app before you subscribe and is available once per Apple ID or Google account. Unless you cancel at least 24 hours before the end of the current period, the subscription renews automatically and your store account is charged the price shown at purchase. Manage or cancel in your Apple ID or Google Play settings; cancelling stops future renewals and Plus stays active until the paid period ends. Refunds are handled by Apple or Google under their policies.",
-            "Free accounts can keep up to 8 active routines and see statistics for up to 30 days. Plus adds unlimited routines, statistics for 90 days and a year, cycle insights and predictions, and the Book. Reminders, medicine alerts and daily logging always stay free. Features and limits may change as the app evolves, and we will say so in the app."
+            "Free accounts can keep up to 3 active routines and see statistics for up to 7 days. Plus adds unlimited routines, statistics for 30 days, 90 days and a year, cycle insights and predictions, and the Book. Reminders, medicine alerts and daily logging always stay free. Features and limits may change as the app evolves, and we will say so in the app."
           ]
         },
         {
@@ -1620,7 +1619,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Dailoopy için aydınlatma metni.",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-12-03",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Dailoopy uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -1633,6 +1632,7 @@
             "heading": "2. İşlenen Kişisel Veriler",
             "items": [
               "<strong>Kimlik:</strong> görünen ad, seçtiğiniz avatar",
+              "<strong>Cinsiyet:</strong> yalnızca döngü rutini eklerken sorulur (kadın, erkek veya belirtmek istemiyorum) ve rutini kaydettiğinizde profilinize yazılır",
               "<strong>İletişim:</strong> e-posta adresi (onaylanması gerekir)",
               "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları, dil ve tema tercihi",
               "<strong>Rutinler ve kayıtlar:</strong> oluşturduğunuz rutinler, saatler, hedefler, hatırlatma ayarları ve notlar; su, uyku, adım, kalori ve öğün kayıtları; günlük ruh haliniz; ajandanıza yazdığınız öğeler",
@@ -1647,7 +1647,7 @@
           {
             "heading": "3. Kişisel Verilerin İşlenme Amaçları",
             "items": [
-              "Uygulamanın sunulması; hesap oluşturma, e-posta onayı, giriş ve profil yönetimi",
+              "Uygulamanın sunulması; hesap oluşturma, e-posta onayı, giriş ve profil yönetimi; döngü rutini eklerken rutinin size uygun olup olmadığının sorulması ve cinsiyet yanıtınızın profilinizde saklanması",
               "Rutinlerinizin, kayıtlarınızın, ruh halinizin ve ajandanızın saklanması ve gösterilmesi; istatistiklerin ve döngü tahmininin sizin kayıtlarınızdan hesaplanması",
               "Hatırlatmaların cihazınızda kurulması (yalnızca hatırlatmaları açarsanız)",
               "İstediğiniz e-postaların (onay, şifre sıfırlama) gönderilmesi ve bu hizmetin kötüye kullanımının sınırlanması",
@@ -1683,7 +1683,7 @@
               "Expo (650 Industries, Inc.) ile Apple ve Google anlık bildirim hizmetleri: izin verirseniz bildirimlerin cihazınıza ulaştırılması (bildirim jetonu ve bildirim metni; rutin, kayıt veya sağlık verisi gönderilmez)",
               "Sentry (Functional Software, Inc.): çökme ve hata raporlama (kullanıcı kimliği ve kayıt içeriği olmadan)",
               "RevenueCat, Inc.: mağaza satın alımlarının ve Plus aboneliğinin doğrulanması (hesap kimliği, ürün, satın alma tarihleri, mağaza makbuzu; sağlık verisi veya kayıt içeriği gönderilmez)",
-              "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri",
+              "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri; ayrıca uygulama, yeni sürüm olup olmadığını mağazaya sorar (mağazaya olağan ağ isteği, örneğin IP adresiniz, ulaşır; hesap, rutin veya kayıt verisi gönderilmez)",
               "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
             ]
           },
@@ -1728,7 +1728,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Dailoopy under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-11-16",
+        "effectiveDate": "2026-12-03",
         "intro": "This notice explains how your personal data is processed when you use Dailoopy, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
         "sections": [
           {
@@ -1741,6 +1741,7 @@
             "heading": "2. Personal Data Processed",
             "items": [
               "<strong>Identity:</strong> display name, chosen avatar",
+              "<strong>Sex:</strong> asked only when you add a cycle routine (female, male or prefer not to say) and written to your profile when you save the routine",
               "<strong>Contact:</strong> email address (must be confirmed)",
               "<strong>Account and session:</strong> user ID, session information, authentication records, language and theme preference",
               "<strong>Routines and records:</strong> routines, schedules, goals, reminder settings and notes you create; water, sleep, steps, calories and meal records; your daily mood; items you write in your book",
@@ -1755,7 +1756,7 @@
           {
             "heading": "3. Purposes of Processing",
             "items": [
-              "Providing the app: sign-up, email confirmation, sign-in and profile management",
+              "Providing the app: sign-up, email confirmation, sign-in and profile management; checking, when you add a cycle routine, whether it is meant for you and keeping your answer about your sex in your profile",
               "Storing and showing your routines, records, mood and book; computing statistics and the cycle estimate from your own records",
               "Scheduling reminders on your device (only if you turn reminders on)",
               "Sending the e-mails you ask for (confirmation, password reset) and limiting abuse of that service",
@@ -1791,7 +1792,7 @@
               "Expo (650 Industries, Inc.) with Apple and Google push services: if you allow notifications, delivering them to your device (push token and notification text; no routines, records or health data are sent)",
               "Sentry (Functional Software, Inc.): crash and error reporting (without user identity or record contents)",
               "RevenueCat, Inc.: verifying store purchases and the Plus subscription (account ID, product, purchase dates, store receipt; no health data or record contents are sent)",
-              "Apple App Store and Google Play: distribution of the app, payments and subscriptions",
+              "Apple App Store and Google Play: distribution of the app, payments and subscriptions; the app also asks the store whether a newer version exists (the store receives an ordinary network request, such as your IP address; no account, routine or record data is sent)",
               "Competent public authorities: only where legally required"
             ]
           },
