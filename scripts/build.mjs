@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, rm, writeFile, copyFile, readdir, cp, stat } from "node:fs/promises";
 import { dirname, join, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { qrSvg } from "./qr.mjs";
 import { createHash } from "node:crypto";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -131,6 +133,9 @@ const themeToggle = `<button class="mk-theme-toggle" type="button" aria-pressed=
 
 const iconSrc = (app) => `/icons/${app.slug}.png`;
 
+const brandMark = `<img class="mk-logo" src="/korucuk-logo.svg" alt="" width="28" height="28">`;
+const FONTS = `<link rel="stylesheet" href="/vendor/fonts/fonts.css">`;
+
 const topBar = (app, active) => {
   const items = app
     ? [
@@ -145,7 +150,7 @@ const topBar = (app, active) => {
     .map(([label, href, key]) => `<a href="${href}"${active === key ? ' aria-current="page"' : ""}>${escapeHtml(label)}</a>`)
     .join("");
 
-  const home = `<a class="mk-bar__home" href="/"><span class="mk-logo" aria-hidden="true">K</span><span>Korucuk Apps</span></a>`;
+  const home = `<a class="mk-bar__home" href="/">${brandMark}<span>Korucuk Apps</span></a>`;
   const crumb = app
     ? `${home}<span class="mk-bar__sep" aria-hidden="true">/</span><a class="mk-bar__brand" href="/${app.slug}/"><img src="${escapeHtml(iconSrc(app))}" alt="" width="28" height="28"><span>${escapeHtml(app.name)}</span></a>`
     : home;
@@ -197,26 +202,29 @@ const siteFooter = (app) => {
 
   return `<footer class="mk-footer">
     <div class="mk-wrap">
-      <div class="mk-footer__top">
-        <div>
-          <p class="mk-eyebrow">Feedback</p>
-          <h2>Got a question or an idea?</h2>
-          <p>Tell us what works, what breaks, or what you want next.</p>
+      <section class="mk-maker" aria-label="Creator">
+        <div class="mk-maker__ring" aria-hidden="true">${site.apps
+          .map((a, n) => `<img src="${escapeHtml(iconSrc(a))}" alt="" width="52" height="52" loading="lazy" style="--n:${n}">`)
+          .join("")}</div>
+        <div class="mk-maker__who">
+          <p class="mk-eyebrow">Creator</p>
+          <p class="mk-maker__name">${escapeHtml(owner.name)}</p>
+          <p>Independent maker of thoughtfully crafted apps.</p>
         </div>
-        <a class="mk-btn mk-btn--light" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>
-      </div>
+        <a class="mk-maker__link" href="${escapeHtml(creatorSite)}"><img src="/korucuk-logo.svg" alt="" width="34" height="34">${escapeHtml(creatorSite.replace(/^https?:\/\//, ""))} <span aria-hidden="true">&#8599;</span></a>
+      </section>
       <div class="mk-footer__grid">
         <div class="mk-footer__about">
-          <a class="mk-bar__home" href="/"><span class="mk-logo" aria-hidden="true">K</span><span>Korucuk Apps</span></a>
+          <a class="mk-bar__home" href="/">${brandMark}<span>Korucuk Apps</span></a>
           <p>Thoughtfully crafted apps for iOS and Android.</p>
         </div>
         <div>${appLinks}</div>
         <div>${moreApps}</div>
-        <div>
-          <h3>Creator</h3>
-          <p class="mk-footer__creator-name">${escapeHtml(owner.name)}</p>
-          <p>Independent maker of thoughtfully crafted apps.</p>
-          <a class="mk-footer__creator-link" href="${escapeHtml(creatorSite)}">${escapeHtml(creatorSite.replace(/^https?:\/\//, ""))} <span aria-hidden="true">&rarr;</span></a>
+        <div class="mk-footer__top">
+          <p class="mk-eyebrow">Feedback</p>
+          <h2>Got a question or an idea?</h2>
+          <p>Tell us what works, what breaks, or what you want next.</p>
+          <a class="mk-footer__mail" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>
         </div>
       </div>
       <div class="mk-footer__bar">
@@ -227,18 +235,7 @@ const siteFooter = (app) => {
   </footer>`;
 };
 
-const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, rail = "" }) => {
-  const theme = app ? appTheme(app) : BRAND_THEME;
-  const origin = site.owner.website || "https://apps.korucuk.com";
-  const url = `${origin}${path}`;
-  const desc = description || "Thoughtfully crafted apps for iOS and Android by Ahmet Said Korucuk.";
-  const icon = iconSrc(app || site.apps[0]);
-  const image = ogImage || `${origin}${icon}`;
-
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
+const headTags = ({ title, description: desc, theme, url, icon, image, jsonLd }) => `<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(desc)}">
@@ -259,11 +256,25 @@ const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, r
     <meta name="twitter:description" content="${escapeHtml(desc)}">
     <meta name="twitter:image" content="${escapeHtml(image)}">
     ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ""}
-    <script>document.documentElement.className+=" js";try{var t=localStorage.getItem("mk-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}try{if(sessionStorage.getItem("mk-enter")){sessionStorage.removeItem("mk-enter");document.documentElement.classList.add("mk-entering")}}catch(e){}</script>
+    <script>document.documentElement.className+=" js";try{var t=localStorage.getItem("mk-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}try{if(sessionStorage.getItem("mk-enter")){sessionStorage.removeItem("mk-enter");document.documentElement.classList.add("mk-entering")}}catch(e){}</script>`;
+
+const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, rail = "" }) => {
+  const theme = app ? appTheme(app) : BRAND_THEME;
+  const origin = site.owner.website || "https://apps.korucuk.com";
+  const url = `${origin}${path}`;
+  const desc = description || "Thoughtfully crafted apps for iOS and Android by Ahmet Said Korucuk.";
+  const icon = iconSrc(app || site.apps[0]);
+  const image = ogImage || `${origin}${icon}`;
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    ${headTags({ title, description: desc, theme, url, icon, image, jsonLd })}
+    ${FONTS}
     <link rel="stylesheet" href="/site.css?v=${assetVersion}">
     <script src="/site.js?v=${assetVersion}" defer></script>
   </head>
-  <body class="mk-body mk-themed${app ? "" : " mk-home"}" style="${themeStyle(theme)}">
+  <body class="mk-body mk-themed"${app ? ` data-app="${escapeHtml(app.slug)}"` : ""} style="${themeStyle(theme)}">
     ${themeToggle}
     ${topBar(app, active)}
     ${rail}
@@ -496,105 +507,139 @@ const legacyRedirect = (to) => `<!doctype html>
   </body>
 </html>`;
 
-const CATEGORY_LABELS = {
-  ProductivityApplication: "Productivity",
-  GameApplication: "Game",
-  LifestyleApplication: "Lifestyle",
-  HealthApplication: "Health & Fitness",
-  UtilitiesApplication: "Utilities"
+// Where the QR code lands: Android goes to Google Play, iPhone and iPad to the App Store.
+const storeRedirect = (app) => {
+  const links = JSON.stringify({ apple: app.storeLinks.appStore, google: app.storeLinks.playStore }).replaceAll("<", "\\u003c");
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get ${escapeHtml(app.name)}</title>
+    <meta name="robots" content="noindex">
+    <script>(function(l){var u=navigator.userAgent,to=/android/i.test(u)?l.google:/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?l.apple:"";if(to)location.replace(to)})(${links})</script>
+    <style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;font:600 17px/1.5 system-ui,sans-serif;background:#12121a;color:#fff}a{color:#fff}a.b{min-width:220px;padding:14px 22px;border:1px solid #fff5;border-radius:14px;text-decoration:none}img{border-radius:20px}</style>
+  </head>
+  <body>
+    <img src="${escapeHtml(iconSrc(app))}" alt="" width="84" height="84">
+    <h1>Get ${escapeHtml(app.name)}</h1>
+    <a class="b" href="${escapeHtml(app.storeLinks.appStore)}">App Store</a>
+    <a class="b" href="${escapeHtml(app.storeLinks.playStore)}">Google Play</a>
+    <a href="/${app.slug}/">About ${escapeHtml(app.name)}</a>
+  </body>
+</html>`;
 };
 
+const starred = (text) => escapeHtml(text).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+// The home page is a ring of phones (public/ring.js). Its content is plain markup, so it
+// still reads as a list without JavaScript or WebGL.
 const homePage = ({ owner, apps, media }) => {
-  const cardsHtml = apps
+  const origin = owner.website || "https://apps.korucuk.com";
+  const creatorSite = owner.personalSite || owner.website;
+  const creatorHost = creatorSite.replace(/^https?:\/\//, "");
+  const creator = `<a class="creator" href="${escapeHtml(creatorSite)}"><img src="/korucuk-logo.svg" alt="" width="24" height="24"><span>Creator</span><b>${escapeHtml(creatorHost)}</b><em aria-hidden="true">&#8599;</em></a>`;
+  const contact = `<p class="contact"><span>&copy; ${new Date().getFullYear()} Korucuk Apps</span><a href="mailto:${escapeHtml(owner.contactEmail)}">${escapeHtml(owner.contactEmail)}</a></p>`;
+
+  const articles = apps
     .map((app) => {
       const m = media[app.slug] || {};
-      const kicker = CATEGORY_LABELS[app.category] || "App";
-      const tagline = app.marketing?.tagline || app.description;
-      const headline = app.marketing?.headline || app.name;
-      const blurb = tagline.startsWith(headline) ? tagline.slice(headline.length).replace(/^[\s\u2014\-:]+/, "") || tagline : tagline;
-      let visual;
-      if (m.video) {
-        visual = `<span class="mk-tcard__screen"><video muted loop playsinline preload="metadata"${m.video.poster ? ` poster="${escapeHtml(m.video.poster)}"` : ""}><source src="${escapeHtml(m.video.src)}" type="video/mp4"></video></span><span class="mk-tcard__caption">${escapeHtml(headline)}</span>`;
-      } else if (m.card) {
-        visual = `<span class="mk-tcard__screen"><img src="${escapeHtml(m.card)}" alt="" width="1920" height="1080" loading="lazy"></span><span class="mk-tcard__caption">${escapeHtml(headline)}</span>`;
-      } else {
-        visual = `<span class="mk-tcard__headline">${escapeHtml(headline)}</span>`;
-      }
-      return `<a class="mk-tcard mk-themed" href="/${app.slug}/" style="${themeStyle(appTheme(app))}" aria-label="${escapeHtml(`${app.name}: ${tagline}`)}" data-reveal>
-        <span class="mk-tcard__splash" aria-hidden="true"><img src="${escapeHtml(iconSrc(app))}" alt="" width="200" height="200"></span>
-        <span class="mk-tcard__top">
-          <img class="mk-tcard__appicon" src="${escapeHtml(iconSrc(app))}" alt="" width="64" height="64">
-          <span class="mk-tcard__id"><span class="mk-tcard__name">${escapeHtml(app.name)}</span><span class="mk-tcard__kicker">${escapeHtml(kicker)}</span></span>
-        </span>
-        <span class="mk-tcard__visual" aria-hidden="true">${visual}</span>
-        <span class="mk-tcard__bar">
-          <span class="mk-tcard__tag">${escapeHtml(blurb)}</span>
-          <span class="mk-tcard__get">View</span>
-        </span>
-      </a>`;
+      const t = appTheme(app);
+      const r = app.ring || { accent: t.accent, slogan: app.description, lead: app.name, line: app.description, facts: [] };
+      const attrs = {
+        app: app.slug, name: app.name, accent: r.accent, line: r.line,
+        video: m.video?.src || "", poster: m.video?.poster || "", from: t.from, "from-dark": t.dark.from
+      };
+      return `<article class="ring-app" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${escapeHtml(v)}"`).join(" ")}>
+      <header><img src="${escapeHtml(iconSrc(app))}" alt="" width="72" height="72"><p class="ring-slogan">${escapeHtml(r.slogan)}</p><h2>${escapeHtml(app.name)}</h2></header>
+      <div class="ring-intro"><div class="about"><p class="lead">${starred(r.lead)}</p></div>${storeBadges(app)}</div>
+      <ul class="ring-facts">${r.facts.map((f) => `<li data-art="${escapeHtml(f.art)}"><b>${escapeHtml(f.title)}</b> <span>${escapeHtml(f.text)}</span></li>`).join("")}</ul>
+      <a href="/${app.slug}/">Explore ${escapeHtml(app.name)}</a>
+    </article>`;
     })
-    .join("");
+    .join("\n    ");
 
-  return shell({
-    title: "Korucuk Apps — thoughtfully crafted apps for iOS and Android",
-    description: `Your hub for iOS and Android apps made by ${owner.name}. Explore the collection.`,
-    app: null,
-    active: "",
-    path: "/",
-    main: `<section class="mk-home-hero mk-wrap mk-stagger">
-        <div class="mk-orbit">${apps
-          .map((a) => `<a href="/${a.slug}/" aria-label="${escapeHtml(a.name)}"><img src="${escapeHtml(iconSrc(a))}" alt="" width="96" height="96"></a>`)
-          .join("")}</div>
-        <p class="mk-eyebrow">Korucuk Apps</p>
-        <h1><canvas class="mk-forge" aria-hidden="true"></canvas>Apps <span class="mk-craft">craf<span class="mk-craft__t">t</span><span class="mk-craft__e">e</span><span class="mk-craft__gap" aria-hidden="true"><span class="mk-craft__tool"><svg viewBox="0 0 24 24"><defs><linearGradient id="mk-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset=".5" stop-color="#c58c55"/><stop offset="1" stop-color="#6e4424"/></linearGradient><linearGradient id="mk-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3d8df"/><stop offset=".45" stop-color="#7c8491"/><stop offset="1" stop-color="#3b414b"/></linearGradient></defs><path d="M21.2 2.8 10 14" stroke="url(#mk-wood)" stroke-width="2.4" stroke-linecap="round" fill="none"/><g transform="rotate(45 8 16)"><rect x="1.5" y="12.6" width="13" height="6.8" rx="1" fill="url(#mk-steel)"/><rect x="12.3" y="12.6" width="2.2" height="6.8" rx=".6" fill="#2b3038"/><rect x="2" y="13.1" width="10" height=".9" rx=".45" fill="#fff" opacity=".4"/></g></svg></span></span><span class="mk-craft__d">d</span></span> for <span class="mk-grad">your everyday.</span></h1>
-        <p class="mk-lede">Your hub for iOS and Android apps made by ${escapeHtml(owner.name)}. Explore the collection and find your next favorite.</p>
-        <a class="mk-btn" href="#apps">Explore the apps</a>
-      </section>
-      <section class="mk-today mk-wrap" id="apps" aria-label="Featured apps">
-        <div class="mk-today__head mk-stagger">
-          <div>
-            <p class="mk-eyebrow">The collection</p>
-            <h2>Featured apps</h2>
-          </div>
-          <span class="mk-today__count">${apps.length} apps &middot; iOS &amp; Android</span>
-        </div>
-        <div class="mk-today__list">
-          ${cardsHtml}
-          <div class="mk-tcard mk-tcard--soon" data-reveal>
-            <strong>More apps are on the way</strong>
-            <p>New apps join the collection as they launch. Check back soon.</p>
-          </div>
-        </div>
-      </section>`
-  });
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    ${headTags({
+      title: "Korucuk Apps — thoughtfully crafted apps for iOS and Android",
+      description: `Your hub for iOS and Android apps made by ${owner.name}. Explore the collection.`,
+      theme: BRAND_THEME,
+      url: `${origin}/`,
+      icon: "/korucuk-logo.svg",
+      image: `${origin}${iconSrc(apps[0])}`
+    })}
+    <script>document.documentElement.classList.add("ring-wait");setTimeout(function(){document.documentElement.classList.remove("ring-wait")},5000)</script>
+    ${FONTS}
+    <link rel="stylesheet" href="/ring.css?v=${assetVersion}">
+    <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+    <script type="module" src="/ring.js?v=${assetVersion}"></script>
+  </head>
+  <body>
+    <div class="air"></div>
+    <div class="brand"><img src="/korucuk-logo.svg" alt="">Korucuk Apps<h1 class="sr">Apps crafted for your everyday</h1></div>
+    <main class="ring-list">
+    ${articles}
+    <p>Your hub for iOS and Android apps made by ${escapeHtml(owner.name)}.</p>
+    ${creator}
+    ${contact}
+    </main>
+    <div class="stage">
+      <div class="rail">
+        <section class="side intro"><div class="swap" aria-live="polite"></div></section>
+        <aside class="side facts swap"></aside>
+        ${creator}
+        ${contact}
+      </div>
+      <header class="title" aria-live="polite"></header>
+      <nav aria-label="Choose an app"></nav>
+      <div class="veil" aria-hidden="true"></div>
+      <button class="theme" type="button" aria-label="Switch between light and dark">&#9680;</button>
+    </div>
+  </body>
+</html>`;
 };
+
+const STORES = [
+  { key: "appStore", name: "App Store", caption: "Download on the", label: "Download on the App Store", icon: "apple", iconClass: " store-badge__icon--apple" },
+  { key: "playStore", name: "Google Play", caption: "GET IT ON", label: "Get it on Google Play", icon: "playstore", iconClass: "" }
+];
+
+const isInReview = (app) => app.storeStatus === "in-review";
 
 const storeBadges = (app) => {
-  const appStore = app.storeLinks?.appStore || "#";
-  const playStore = app.storeLinks?.playStore || "#";
-  const pending = [appStore === "#" && "App Store", playStore === "#" && "Google Play"].filter(Boolean);
+  const link = (store) => app.storeLinks?.[store.key] || "#";
+  const pending = STORES.filter((store) => link(store) === "#").map((store) => store.name);
+  const badges = STORES.map((store) => {
+    const review = isInReview(app) && link(store) === "#";
+    const inner = `<img class="store-badge__icon${store.iconClass}" src="/badges/${store.icon}.svg" alt="" aria-hidden="true">
+      <span class="store-badge__text">
+        <span class="store-badge__caption">${review ? "In review" : store.caption}</span>
+        <span class="store-badge__title">${store.name}</span>
+      </span>`;
+    return review
+      ? `<span class="store-badge store-badge--review">
+      ${inner}
+    </span>`
+      : `<a class="store-badge" href="${escapeHtml(link(store))}" aria-label="${store.label}">
+      ${inner}
+    </a>`;
+  }).join("\n    ");
+  let note = "";
+  if (pending.length) {
+    note = isInReview(app)
+      ? `${escapeHtml(app.name)} is in review on ${pending.map((name) => (name === "App Store" ? "the App Store" : name)).join(" and ")}. Download ${pending.length > 1 ? "links appear" : "link appears"} once it is approved.`
+      : `${pending.join(" and ")} ${pending.length > 1 ? "links" : "link"} will become active once the app is launched.`;
+  }
   return `<div class="store-badges">
-    <a class="store-badge" href="${escapeHtml(appStore)}" aria-label="Download on the App Store">
-      <img class="store-badge__icon store-badge__icon--apple" src="/badges/apple.svg" alt="" aria-hidden="true">
-      <span class="store-badge__text">
-        <span class="store-badge__caption">Download on the</span>
-        <span class="store-badge__title">App Store</span>
-      </span>
-    </a>
-    <a class="store-badge" href="${escapeHtml(playStore)}" aria-label="Get it on Google Play">
-      <img class="store-badge__icon" src="/badges/playstore.svg" alt="" aria-hidden="true">
-      <span class="store-badge__text">
-        <span class="store-badge__caption">GET IT ON</span>
-        <span class="store-badge__title">Google Play</span>
-      </span>
-    </a>
+    ${badges}
   </div>
-  ${
-    pending.length
-      ? `<p class="store-note"><span aria-hidden="true">*</span> ${pending.join(" and ")} ${pending.length > 1 ? "links" : "link"} will become active once the app is launched.</p>`
-      : ""
-  }`;
+  ${note ? `<p class="store-note"><span aria-hidden="true">*</span> ${note}</p>` : ""}`;
 };
+
+const chevron = (path) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 
 const gallery = (shots, { tall = false } = {}) => {
   if (!shots.length) return "";
@@ -610,11 +655,11 @@ const gallery = (shots, { tall = false } = {}) => {
     })
     .join("");
   return `<div class="gallery gallery--coverflow${tall ? " gallery--tall" : ""}" data-count="${shots.length}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="App views">
-    <button class="gallery__nav gallery__nav--prev" type="button" aria-label="Previous view">&larr;</button>
+    <button class="gallery__nav gallery__nav--prev" type="button" aria-label="Previous view">${chevron("m14.5 5.5-6.5 6.5 6.5 6.5")}</button>
     <div class="gallery__viewport">
       <div class="gallery__track">${slides}</div>
     </div>
-    <button class="gallery__nav gallery__nav--next" type="button" aria-label="Next view">&rarr;</button>
+    <button class="gallery__nav gallery__nav--next" type="button" aria-label="Next view">${chevron("m9.5 5.5 6.5 6.5-6.5 6.5")}</button>
     <div class="gallery__counter" aria-live="polite"><span class="gallery__current">1</span> / ${shots.length}</div>
   </div>`;
 };
@@ -694,14 +739,6 @@ const resolveMedia = async (app) => {
 
 const soundIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>`;
 
-const ribbon = (items) =>
-  items?.length
-    ? `<div class="mk-ribbon"><div class="mk-ribbon__track">
-        <div class="mk-ribbon__set">${items.map((i) => `<span class="mk-ribbon__item">${escapeHtml(i)}</span>`).join("")}</div>
-        <div class="mk-ribbon__set" aria-hidden="true">${items.map((i) => `<span class="mk-ribbon__item">${escapeHtml(i)}</span>`).join("")}</div>
-      </div></div>`
-    : "";
-
 const demoMarkup = (demo, reveal = true) => {
   const rv = reveal ? " data-reveal" : "";
   if (demo.type === "mirror") {
@@ -760,67 +797,133 @@ const demoMarkup = (demo, reveal = true) => {
   return "";
 };
 
-const chapterVisual = (chapter, app, reveal = true) => {
-  if (chapter.demo) return demoMarkup(chapter.demo, reveal);
-  const rv = reveal ? " data-reveal" : "";
-  const [front, back] = chapter.srcs;
-  if (front === "@icon") {
-    return `<div class="mk-visual"${rv}><img src="${escapeHtml(iconSrc(app))}" alt="${escapeHtml(app.name)} icon" width="240" height="240"></div>`;
-  }
-  const alt = escapeHtml(chapter.heading);
-  if (back) {
-    return `<div class="mk-stack"${rv}>
-      <figure class="mk-shot mk-shot--back"><img src="${escapeHtml(back)}" width="1920" height="1080" alt="${alt} (detail)" loading="lazy"></figure>
-      <figure class="mk-shot mk-shot--front"><img src="${escapeHtml(front)}" width="1920" height="1080" alt="${alt}" loading="lazy"></figure>
-    </div>`;
-  }
-  return `<figure class="mk-shot mk-shot--single"${rv} data-tilt><img src="${escapeHtml(front)}" width="1920" height="1080" alt="${alt}" loading="lazy"></figure>`;
+/* ---------- Story: one column of short steps beside a stage that shows the app ---------- */
+const STAGE_DIRS = { screen: "screenshots", promo: "marketingcontents", image: "marketingcontents", video: "marketingcontents" };
+
+// "screen:3.png", "video:reel.mp4|Caption", "draw:leaf", "toggles:", "icon:"
+const stageItem = (spec, app, label, rows) => {
+  const [type, rest = ""] = spec.split(/:(.*)/s);
+  const [value, caption = ""] = rest.split("|");
+  const alt = escapeHtml(caption || label);
+  const src = STAGE_DIRS[type] ? `/${STAGE_DIRS[type]}/${app.slug}/${value}` : "";
+  if (src && !existsSync(join(publicPath, src))) console.warn(`[${app.slug}] stage file missing: ${src}`);
+  const figure = (inner) =>
+    `<figure class="mk-media mk-media--${type}" data-type="${type}">${inner}${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
+
+  if (type === "screen") return figure(`<img src="${src}" alt="${alt}" loading="lazy">`);
+  if (type === "promo") return figure(`<span class="mk-crop"><img src="${src}" alt="${alt}" loading="lazy"></span>`);
+  if (type === "image") return figure(`<img src="${src}" alt="${alt}" loading="lazy">`);
+  if (type === "video")
+    return figure(
+      `<span class="mk-media__frame"><video muted loop playsinline preload="metadata" aria-label="${alt}" src="${src}#t=0.1"></video><button class="mk-video__sound" type="button" aria-pressed="false">${soundIcon}<span>Sound</span></button></span>`
+    );
+  if (type === "icon") return figure(`<img src="${escapeHtml(iconSrc(app))}" alt="${escapeHtml(app.name)} icon">`);
+  if (type === "draw") return figure(drawArt(value));
+  if (type === "toggles")
+    return figure(
+      `<ul class="mk-toggles" aria-hidden="true">${rows.map((r, i) => `<li style="--i:${i}"><span>${escapeHtml(r.title)}</span><i></i></li>`).join("")}</ul>`
+    );
+  return "";
 };
 
-const renderChapter = (chapter, index, app, side) => {
-  const first = index === 0;
+// Illustration for topics without a screen: one half is drawn, its mirror follows.
+const HALVES = {
+  leaf: "M100 24C58 52 40 98 58 134c10 20 28 28 42 30",
+  heart: "M100 62C84 30 40 34 38 72c-2 36 40 62 62 90",
+  star: "M100 26 82 76 30 78l42 34-16 52 44-30",
+  key: "M100 34c-22 0-36 14-36 32s14 30 28 32v62H74m18-28H76",
+  hexagon: "M100 30 46 62v68l54 32"
+};
+const drawArt = (name) =>
+  `<svg class="mk-draw" viewBox="0 0 200 192" aria-hidden="true"><path class="mk-draw__axis" d="M100 8v176"/><path pathLength="1" d="${HALVES[name]}"/><path pathLength="1" transform="matrix(-1 0 0 1 200 0)" d="${HALVES[name]}"/></svg>`;
+
+const listRows = (html = "") =>
+  [...html.matchAll(/<li><strong>(.*?)<\/strong>\s*(?:—|-)?\s*(.*?)<\/li>/gs)].map((m) => ({ title: m[1].replaceAll("&amp;", "&"), body: m[2] }));
+
+const storyStep = (chapter, index, app) => {
   const id = chapter.id || `chapter-${index + 1}`;
   const num = String(index + 1).padStart(2, "0");
-  const eyebrow = `<p class="mk-eyebrow"><span class="mk-num">${num}</span>${escapeHtml(chapter.eyebrow || "")}</p>`;
-  const heading = `<h2>${escapeHtml(chapter.heading)}</h2>`;
-  const copy = chapter.html ? `<div class="mk-copy">${chapter.html}</div>` : "";
+  const html = chapter.html || "";
+  const rows = chapter.cards?.length ? chapter.cards.map((c) => ({ title: c.title, body: escapeHtml(c.body), shot: c.shot })) : chapter.rows || [];
 
-  if (chapter.srcs.length || chapter.demo) {
-    return `<section class="mk-chapter mk-chapter--${side}${first ? " mk-chapter--first" : ""} mk-wrap" id="${escapeHtml(id)}">
-      <div class="mk-chapter__text${first ? "" : " mk-stagger"}">${eyebrow}${heading}${copy}</div>
-      <div class="mk-chapter__media">${chapterVisual(chapter, app, !first)}</div>
-    </section>`;
-  }
+  // All of a chapter's text is on the page; a list that became rows is not repeated.
+  const text = chapter.rows ? html.match(/^\s*<p>.*?<\/p>/s)?.[0] || "" : html;
 
-  const cols = chapter.cards?.length === 4 || chapter.cards?.length === 7 ? 4 : 3;
-  const cards = chapter.cards?.length
-    ? `<div class="mk-cards" data-cols="${cols}">${chapter.cards
-        .map(
-          (c, i) => `<article class="mk-card" data-reveal style="--d:${i % 3}"><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.body)}</p></article>`
-        )
-        .join("")}</div>`
-    : "";
-  const chips = chapter.chips?.length
-    ? `<ul class="mk-chips" data-reveal>${chapter.chips.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
-    : "";
-  const reels = chapter.reelItems?.length
-    ? `<div class="mk-reels">${chapter.reelItems
+  const media = [...(chapter.stage || (chapter.srcs || []).map((src) => `image:${basename(src)}`))];
+  if (chapter.demo) media.unshift("demo:");
+  const own = media.length;
+  const rowShot = (row) => {
+    if (!row.shot) return "";
+    if (!media.includes(row.shot)) media.push(row.shot);
+    return ` data-shot="${media.indexOf(row.shot)}"`;
+  };
+  const rowHtml = rows.length
+    ? `<div class="mk-rows">${rows
         .map((r, i) => {
-          const sound = `<button class="mk-video__sound" type="button" aria-pressed="false">${soundIcon}<span>Sound</span></button>`;
-          const media =
-            r.type === "video"
-              ? `<video muted loop playsinline preload="metadata" aria-label="${escapeHtml(r.title)}"><source src="${escapeHtml(r.src)}#t=0.1" type="video/mp4"></video>${sound}`
-              : `<img src="${escapeHtml(r.src)}" width="1080" height="1920" alt="${escapeHtml(r.title)}" loading="lazy">`;
-          return `<figure class="mk-reel" data-reveal style="--d:${i % 4}"><div class="mk-reel__media">${media}</div><figcaption>${escapeHtml(r.title)}</figcaption></figure>`;
+          const panel = `${escapeHtml(id)}-row-${i}`;
+          return `<div class="mk-row${i ? "" : " is-open"}"${rowShot(r)}><h3><button type="button" class="mk-row__head" aria-expanded="${!i}" aria-controls="${panel}">${escapeHtml(r.title)}</button></h3><div class="mk-row__body" id="${panel}"><div><p>${r.body}</p></div></div></div>`;
         })
         .join("")}</div>`
     : "";
-  const outro = chapter.outro ? `<div class="mk-copy mk-copy--outro" data-reveal>${chapter.outro}</div>` : "";
 
-  return `<section class="mk-chapter mk-chapter--center mk-wrap" id="${escapeHtml(id)}">
-    <div class="mk-head${first ? "" : " mk-stagger"}">${eyebrow}${heading}${copy}</div>
-    ${cards}${reels}${chips}${outro}
-  </section>`;
+  const figures = media
+    .map((spec, i) => {
+      const item = spec === "demo:" ? `<div class="mk-media mk-media--demo" data-type="demo">${demoMarkup(chapter.demo, false)}</div>` : stageItem(spec, app, chapter.heading, rows);
+      return i < own ? item : item.replace('data-type="', 'data-extra data-type="');
+    })
+    .join("");
+
+  const pictures = figures ? `<div class="mk-step__media">${figures}</div>` : "";
+
+  return `<article class="mk-step${chapter.demo ? " mk-step--demo" : ""}${rows.length ? " mk-step--rows" : ""}" id="${escapeHtml(id)}">
+      <p class="mk-eyebrow"><span class="mk-num">${num}</span>${escapeHtml(chapter.eyebrow || "")}</p>
+      <h2>${escapeHtml(chapter.heading)}</h2>
+      ${text ? `<div class="mk-copy">${text}</div>` : ""}
+      ${rows.length ? pictures + rowHtml : ""}
+      ${chapter.chips?.length ? `<ul class="mk-chips">${chapter.chips.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
+      ${chapter.outro ? `<div class="mk-copy mk-copy--outro">${chapter.outro}</div>` : ""}
+      ${rows.length ? "" : pictures}
+    </article>`;
+};
+
+// The old "inside the app" list is the first step of the story.
+const insideStep = (inside) => {
+  if (!inside) return null;
+  const rows = listRows(inside.html).map((r, i) => ({ ...r, shot: inside.shots?.[i] }));
+  return { ...inside, id: inside.id || "inside", rows, srcs: [] };
+};
+
+const isPublished = (app) => STORES.every((s) => (app.storeLinks?.[s.key] || "#") !== "#");
+const QR_LABEL = (app) => `QR code that opens ${app.name} in your phone's app store`;
+const downloadCard = (owner, app) => {
+  const origin = owner.website || "https://apps.korucuk.com";
+  const published = isPublished(app);
+  const head = `<img class="mk-get__icon" src="${escapeHtml(iconSrc(app))}" alt="" width="76" height="76">`;
+
+  if (isInReview(app) && !published) {
+    return `<div class="mk-get mk-get--review">
+        ${head}
+        <div class="mk-get__text">
+          <h2>${escapeHtml(app.name)} is almost here</h2>
+          <p>Built for ${escapeHtml(app.platforms.join(" and "))}. It is in review on the App Store and Google Play; download links appear once it is approved.</p>
+          <ol class="mk-status" aria-label="Release status">
+            <li class="is-done">Built</li>
+            <li class="is-now" aria-current="step">In review</li>
+            <li>Live</li>
+          </ol>
+        </div>
+      </div>`;
+  }
+
+  return `<div class="mk-get">
+        ${head}
+        <div class="mk-get__text">
+          <h2>Get ${escapeHtml(app.name)}</h2>
+          <p>Built for ${escapeHtml(app.platforms.join(" and "))}.</p>
+          ${storeBadges(app)}
+        </div>
+        ${published ? `<figure class="mk-get__qr">${qrSvg(`${origin}/${app.slug}/get/`, escapeHtml(QR_LABEL(app)))}<figcaption>Scan with your phone</figcaption></figure>` : ""}
+      </div>`;
 };
 
 const marketingPage = (owner, app, shots, media) => {
@@ -858,16 +961,7 @@ const marketingPage = (owner, app, shots, media) => {
         <img class="mk-hero__bigicon" src="${escapeHtml(iconPath)}" alt="${escapeHtml(app.name)} icon" width="320" height="320">
       </div>`;
 
-  let mediaIndex = 0;
-  const chapterHtml = media.chapters.map((chapter, i) => {
-    let side = "center";
-    if (chapter.srcs.length || chapter.demo) {
-      side = chapter.side || (mediaIndex % 2 === 0 ? "right" : "left");
-      mediaIndex += 1;
-    }
-    return renderChapter(chapter, i, app, side);
-  });
-
+  const steps = [insideStep(media.inside), ...media.chapters].filter(Boolean);
   const appViews = shots.length
     ? `<section class="mk-views mk-wrap" id="app-views">
         <div class="mk-head mk-stagger" style="text-align:center;max-width:760px;margin:0 auto 32px">
@@ -878,43 +972,11 @@ const marketingPage = (owner, app, shots, media) => {
       </section>`
     : "";
 
-  const ins = media.inside;
-  const insideSection = ins
-    ? `<section class="mk-inside${ins.video ? "" : " mk-inside--novideo"}" id="${escapeHtml(ins.id || "inside")}">
-        <div class="mk-wrap">
-          <div class="mk-inside__top">
-            ${
-              ins.video
-                ? `<div class="mk-phone" data-reveal>
-                    <video muted loop playsinline preload="metadata"${ins.video.poster ? ` poster="${escapeHtml(ins.video.poster)}"` : ""} aria-label="${escapeHtml(app.name)} gameplay">
-                      <source src="${escapeHtml(ins.video.src)}" type="video/mp4">
-                    </video>
-                    <button class="mk-video__sound" type="button" aria-pressed="false">${soundIcon}<span>Play with sound</span></button>
-                  </div>`
-                : ""
-            }
-            <div class="mk-inside__copy mk-stagger">
-              <p class="mk-eyebrow">${escapeHtml(ins.eyebrow || "Inside the game")}</p>
-              <h2>${escapeHtml(ins.heading)}</h2>
-              <div class="mk-copy">${ins.html || ""}</div>
-            </div>
-          </div>
-          ${ins.screens.length ? `<div class="mk-inside__gallery" data-reveal>${gallery(ins.screens, { tall: true })}</div>` : ""}
-        </div>
-      </section>`
-    : "";
-
   const railItems = [
-    ...(ins ? [{ id: ins.id || "inside", label: ins.eyebrow || "Inside the game" }] : []),
-    ...media.chapters.map((c, i) => ({ id: c.id || `chapter-${i + 1}`, label: c.eyebrow || c.heading })),
+    ...steps.map((c, i) => ({ id: c.id || `chapter-${i + 1}`, label: c.eyebrow || c.heading })),
     ...(shots.length ? [{ id: "app-views", label: "App Views" }] : []),
     { id: "download", label: "Download" }
   ];
-  if (shots.length) {
-    const viewsAt = railItems.findIndex((r) => r.id === "app-views");
-    const [views] = railItems.splice(viewsAt, 1);
-    railItems.splice(Math.min(1 + (ins ? 1 : 0), media.chapters.length + (ins ? 1 : 0)), 0, views);
-  }
   const rail = `<nav class="mk-rail" aria-label="Page chapters">${railItems
     .map((r) => `<a href="#${escapeHtml(r.id)}" data-label="${escapeHtml(r.label)}" aria-label="${escapeHtml(r.label)}"></a>`)
     .join("")}</nav>`;
@@ -922,7 +984,7 @@ const marketingPage = (owner, app, shots, media) => {
   const main = `<section class="mk-hero mk-wrap">
       <div class="mk-hero__copy">
         ${media.video ? `<img class="mk-hero__icon" src="${escapeHtml(iconPath)}" alt="" width="84" height="84">` : ""}
-        <p class="mk-eyebrow">${escapeHtml(app.platforms.join(" · "))}</p>
+        <p class="mk-eyebrow">${escapeHtml(app.ring?.slogan || app.platforms.join(" · "))}</p>
         <h1>${escapeHtml(app.name)}</h1>
         <p class="mk-lede">${escapeHtml(tagline)}</p>
         ${storeBadges(app)}
@@ -930,20 +992,17 @@ const marketingPage = (owner, app, shots, media) => {
       ${heroMedia}
     </section>
 
-    ${ribbon(m.ribbon)}
+    <section class="mk-story mk-wrap">
+      <div class="mk-story__steps">
+        ${steps.map((c, i) => storyStep(c, i, app)).join("\n        ")}
+      </div>
+      <div class="mk-stage" data-device="phone"><div class="mk-stage__deck"></div><div class="mk-stage__dots"></div></div>
+    </section>
 
-    ${insideSection}
-
-    ${chapterHtml[0] || ""}
     ${appViews}
-    ${chapterHtml.slice(1).join("\n")}
 
     <section class="mk-wrap" id="download">
-      <div class="mk-cta" data-reveal>
-        <h2>Get ${escapeHtml(app.name)}</h2>
-        <p>Built for ${escapeHtml(app.platforms.join(" and "))}.</p>
-        ${storeBadges(app)}
-      </div>
+      ${downloadCard(owner, app)}
     </section>`;
 
   return shell({
@@ -982,11 +1041,17 @@ const build = async () => {
   await mkdir(distPath, { recursive: true });
   await copyFile(join(root, "CNAME"), join(distPath, "CNAME"));
   await copyFile(join(publicPath, "site.css"), join(distPath, "site.css"));
-  await copyFile(join(publicPath, "site.js"), join(distPath, "site.js"));
+  for (const file of ["site.js", "ring.js", "ring.css", "korucuk-logo.svg"]) {
+    await copyFile(join(publicPath, file), join(distPath, file));
+  }
+  // Third-party files are served from here, so visitors talk to no other host.
+  await cp(join(publicPath, "vendor"), join(distPath, "vendor"), { recursive: true, filter: (src) => basename(src) !== ".DS_Store" });
   site = { owner: source.owner, apps };
   assetVersion = createHash("sha1")
     .update(await readFile(join(publicPath, "site.css")))
     .update(await readFile(join(publicPath, "site.js")))
+    .update(await readFile(join(publicPath, "ring.js")))
+    .update(await readFile(join(publicPath, "ring.css")))
     .digest("hex")
     .slice(0, 10);
 
@@ -1030,6 +1095,7 @@ const build = async () => {
     const shots = await listScreenshots(app.slug);
     const media = mediaBySlug[app.slug];
     await writePage(app.slug, marketingPage(source.owner, app, shots, media));
+    if (isPublished(app)) await writePage(`${app.slug}/get`, storeRedirect(app));
     await writePage(`${app.slug}/policy`, legacyRedirect(`/${app.slug}/privacy/`));
     await writePage(`${app.slug}/privacy`, policyPage(source.owner, app));
     await writePage(`${app.slug}/terms`, termsPage(source.owner, app));

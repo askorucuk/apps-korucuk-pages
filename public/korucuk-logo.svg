@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Korucuk">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2fb7a0"/><stop offset=".52" stop-color="#4f7ff0"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs>
+  <rect width="64" height="64" rx="19" fill="url(#g)"/>
+  <rect x="16" y="13" width="9" height="38" rx="4.5" fill="#fff"/>
+  <path d="M28 31.5C28 20.500 36.500 13.500 49 13c0 11.500-8.500 18.500-21 18.500z" fill="#fff"/>
+  <path d="M28 34.500c12.500 0 21 6 21 16.500-12.500 0-21-5.500-21-16.500z" fill="#fff" fill-opacity=".78"/>
+</svg>

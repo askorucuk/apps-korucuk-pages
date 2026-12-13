@@ -1,3 +1,35 @@
 dist/
 node_modules/
 .DS_Store
+Thumbs.db
+
+# Assistant and editor folders
+.claude/
+.vscode/
+.idea/
+*.swp
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.cer
+credentials*.json
+secrets*
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Logs and temporary output
+*.log
+.tmp/
+tmp/

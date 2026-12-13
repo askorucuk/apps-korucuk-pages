@@ -34,6 +34,29 @@
           "card": "#141c32"
         }
       },
+      "ring": {
+        "accent": "#4f7ff0",
+        "slogan": "Tasks and calendar, one swipe away.",
+        "lead": "Clear your day, *one card* at a time.",
+        "line": "One task at a time. Swipe it done, or swipe it to later.",
+        "facts": [
+          {
+            "art": "swipe",
+            "title": "Swipe it done",
+            "text": "Right for done, left for later."
+          },
+          {
+            "art": "calendar",
+            "title": "Calendar inside",
+            "text": "Events become cards next to your tasks."
+          },
+          {
+            "art": "sync",
+            "title": "Start as a guest",
+            "text": "Sign in later to sync your devices."
+          }
+        ]
+      },
       "marketing": {
         "tagline": "Manage your tasks like a deck of cards. Swipe right → done, swipe left → skip for later.",
         "video": {
@@ -61,7 +84,12 @@
               "base-view-promotion-landscape.png"
             ],
             "side": "right",
-            "html": "<p>Most to-do apps drop dozens of rows in your face at once and quietly cause decision fatigue. Swipe Todos is designed to remove that weight. Instead of the endless, exhausting scroll of a classic to-do list, it puts one card in front of you at a time so you can focus and decide in a single gesture.</p><ul><li><strong>One task at a time.</strong> The next card takes the stage; the rest stays out of the way.</li><li><strong>Effortless decisions.</strong> A single swipe is enough — &ldquo;if it's done, it's done; if not, skip it.&rdquo;</li><li><strong>You define the order.</strong> Sort by priority, due date, or estimated time — in whatever order matters to you — and build your own deck flow.</li></ul><p>The goal is fast decisions, low cognitive load, and a focused daily flow.</p>"
+            "html": "<p>Most to-do apps drop dozens of rows in your face at once and quietly cause decision fatigue. Swipe Todos is designed to remove that weight. Instead of the endless, exhausting scroll of a classic to-do list, it puts one card in front of you at a time so you can focus and decide in a single gesture.</p><ul><li><strong>One task at a time.</strong> The next card takes the stage; the rest stays out of the way.</li><li><strong>Effortless decisions.</strong> A single swipe is enough — &ldquo;if it's done, it's done; if not, skip it.&rdquo;</li><li><strong>You define the order.</strong> Sort by priority, due date, or estimated time — in whatever order matters to you — and build your own deck flow.</li></ul><p>The goal is fast decisions, low cognitive load, and a focused daily flow.</p>",
+            "stage": [
+              "screen:16.png",
+              "screen:6.png",
+              "image:base-view-promotion-landscape.png"
+            ]
           },
           {
             "id": "swipe",
@@ -72,7 +100,13 @@
               "skip-promotion-landscape.png"
             ],
             "side": "left",
-            "html": "<ul><li><strong>Swipe right</strong> → mark the task complete.</li><li><strong>Swipe left</strong> → skip it (it can come back later).</li><li><strong>Undo</strong> — recover a mis-swipe with a single tap.</li><li>Haptic feedback for a tactile confirmation.</li></ul>"
+            "html": "<ul><li><strong>Swipe right</strong> → mark the task complete.</li><li><strong>Swipe left</strong> → skip it (it can come back later).</li><li><strong>Undo</strong> — recover a mis-swipe with a single tap.</li><li>Haptic feedback for a tactile confirmation.</li></ul>",
+            "stage": [
+              "screen:3.png",
+              "screen:4.png",
+              "image:done-promotion-landscape.jpg",
+              "image:skip-promotion-landscape.png"
+            ]
           },
           {
             "id": "try",
@@ -130,7 +164,14 @@
               "order-promotion-landscape.png"
             ],
             "side": "left",
-            "html": "<p>The card that comes up next is entirely under your control:</p><ul><li>Sort by Priority, Due Date, Creation Date, or Estimated Time.</li><li>Drag rules up and down to change which one wins ties.</li><li><strong>Custom Rules</strong> — save presets that combine multiple sort fields (&ldquo;Quick wins first&rdquo;, &ldquo;Deadline crunch&rdquo;, &hellip;) and apply them with one tap.</li><li>Show or hide completed / skipped cards in the deck.</li><li><strong>Auto-skip</strong> — cards that have been sitting for more than 7 days can be skipped automatically.</li></ul>"
+            "html": "<p>The card that comes up next is entirely under your control:</p><ul><li>Sort by Priority, Due Date, Creation Date, or Estimated Time.</li><li>Drag rules up and down to change which one wins ties.</li><li><strong>Custom Rules</strong> — save presets that combine multiple sort fields (&ldquo;Quick wins first&rdquo;, &ldquo;Deadline crunch&rdquo;, &hellip;) and apply them with one tap.</li><li>Show or hide completed / skipped cards in the deck.</li><li><strong>Auto-skip</strong> — cards that have been sitting for more than 7 days can be skipped automatically.</li></ul>",
+            "stage": [
+              "screen:12.png",
+              "screen:11.png",
+              "screen:5.png",
+              "image:rule-promotion-landscape.png",
+              "image:order-promotion-landscape.png"
+            ]
           },
           {
             "id": "tasks",
@@ -141,7 +182,13 @@
               "create-todo-promotion--landscape.png"
             ],
             "side": "right",
-            "html": "<p>Every card can carry:</p><ul><li>Title and details</li><li>Priority (Low / Medium / High)</li><li>Due date (date + time)</li><li>Reminder (quick presets: 15 min, 1 hour, tonight 8PM, tomorrow 9AM, &hellip;)</li><li>Estimated duration (minutes)</li><li>Category &amp; tags</li><li>Schedule: weekday / weekend recurrence</li></ul>"
+            "html": "<p>Every card can carry:</p><ul><li>Title and details</li><li>Priority (Low / Medium / High)</li><li>Due date (date + time)</li><li>Reminder (quick presets: 15 min, 1 hour, tonight 8PM, tomorrow 9AM, &hellip;)</li><li>Estimated duration (minutes)</li><li>Category &amp; tags</li><li>Schedule: weekday / weekend recurrence</li></ul>",
+            "stage": [
+              "screen:8.png",
+              "screen:7.png",
+              "image:add-task-promotion-landscape.png",
+              "image:create-todo-promotion--landscape.png"
+            ]
           },
           {
             "id": "reminders",
@@ -151,7 +198,10 @@
               "reminder-notification-promotion--landscape.jpg"
             ],
             "side": "left",
-            "html": "<p>Local push notifications with a custom sound. Complete or skip a task straight from the notification.</p>"
+            "html": "<p>Local push notifications with a custom sound. Complete or skip a task straight from the notification.</p>",
+            "stage": [
+              "image:reminder-notification-promotion--landscape.jpg"
+            ]
           },
           {
             "id": "personal",
@@ -162,7 +212,14 @@
               "light-to-dark-mode-promotion-landscape.png"
             ],
             "side": "right",
-            "html": "<ul><li><strong>Dark mode</strong></li><li><strong>Floating navbar</strong> — swap the standard tab bar for a floating pill</li><li><strong>Welcome walkthrough</strong> — a guided tour on first launch, replayable any time from Settings</li></ul>"
+            "html": "<ul><li><strong>Dark mode</strong></li><li><strong>Floating navbar</strong> — swap the standard tab bar for a floating pill</li><li><strong>Welcome walkthrough</strong> — a guided tour on first launch, replayable any time from Settings</li></ul>",
+            "stage": [
+              "screen:16.png",
+              "screen:17.png",
+              "screen:15.png",
+              "image:dark-mode-base-promotion-landscape.png",
+              "image:light-to-dark-mode-promotion-landscape.png"
+            ]
           },
           {
             "id": "more",
@@ -171,7 +228,8 @@
             "cards": [
               {
                 "title": "Deck view (My Deck)",
-                "body": "A traditional list view sits alongside the swipe view, with Active, Completed, Skipped and Deleted filters, search, and multi-select with bulk “move to folder”."
+                "body": "A traditional list view sits alongside the swipe view, with Active, Completed, Skipped and Deleted filters, search, and multi-select with bulk “move to folder”.",
+                "shot": "screen:10.png"
               },
               {
                 "title": "Calendar import (version 2.5)",
@@ -179,27 +237,37 @@
               },
               {
                 "title": "Profile & stats",
-                "body": "Active card count and success rate, priority breakdown, upcoming deadlines, and total estimated time for active tasks."
+                "body": "Active card count and success rate, priority breakdown, upcoming deadlines, and total estimated time for active tasks.",
+                "shot": "screen:13.png"
               },
               {
                 "title": "Accounts",
-                "body": "Email/password and Google Sign-In, or guest mode with no account required (limited card count, no cross-device sync). Email verification, password reset, an editable profile, and full account deletion (GDPR/KVKK-friendly hard delete)."
+                "body": "Email/password and Google Sign-In, or guest mode with no account required (limited card count, no cross-device sync). Email verification, password reset, an editable profile, and full account deletion (GDPR/KVKK-friendly hard delete).",
+                "shot": "screen:1.png"
               },
               {
                 "title": "Multilingual",
-                "body": "Fully localized in 7 languages: English, Türkçe, Deutsch, Español, Français, 日本語, 中文. Follows the device language automatically; switchable from Settings."
+                "body": "Fully localized in 7 languages: English, Türkçe, Deutsch, Español, Français, 日本語, 中文. Follows the device language automatically; switchable from Settings.",
+                "shot": "screen:15.png"
               },
               {
                 "title": "Cloud sync",
-                "body": "Real-time sync: swipe on one device, see it update on the other."
+                "body": "Real-time sync: swipe on one device, see it update on the other.",
+                "shot": "screen:14.png"
               }
+            ],
+            "stage": [
+              "screen:9.png"
             ]
           },
           {
             "id": "compare",
             "eyebrow": "Compare",
             "heading": "How it's different from a classic to-do",
-            "html": "<table><thead><tr><th>Classic to-do</th><th>Swipe Todos</th></tr></thead><tbody><tr><td>A long list, endless scrolling</td><td>One card, left/right swipe</td></tr><tr><td>&ldquo;Which one should I pick?&rdquo;</td><td>The app picks the next one for you</td></tr><tr><td>Ordering = manual drag &amp; drop</td><td>Ordering = rules (priority, deadline, estimate&hellip;)</td></tr><tr><td>Delete ↔ Complete only</td><td>Right = done, Left = later</td></tr><tr><td>Plain rows</td><td>Cards, haptics, micro-animations</td></tr></tbody></table>"
+            "html": "<table><thead><tr><th>Classic to-do</th><th>Swipe Todos</th></tr></thead><tbody><tr><td>A long list, endless scrolling</td><td>One card, left/right swipe</td></tr><tr><td>&ldquo;Which one should I pick?&rdquo;</td><td>The app picks the next one for you</td></tr><tr><td>Ordering = manual drag &amp; drop</td><td>Ordering = rules (priority, deadline, estimate&hellip;)</td></tr><tr><td>Delete ↔ Complete only</td><td>Right = done, Left = later</td></tr><tr><td>Plain rows</td><td>Cards, haptics, micro-animations</td></tr></tbody></table>",
+            "stage": [
+              "screen:9.png"
+            ]
           },
           {
             "id": "next",
@@ -211,6 +279,9 @@
               "Subtasks (checklist inside a card)",
               "Streaks and badges",
               "Voice input for creating tasks"
+            ],
+            "stage": [
+              "screen:6.png"
             ]
           }
         ],
@@ -218,7 +289,7 @@
       },
       "storeLinks": {
         "appStore": "https://apps.apple.com/tr/app/swipe-todos/id6812285250",
-        "playStore": "#"
+        "playStore": "https://play.google.com/store/apps/details?id=com.swipetodos.app"
       },
       "dataCollected": [
         "Account information: email address, display name, sign-in method (email, Google or guest) and a unique user ID. If you sign in with Google, your Google profile name and profile photo link",
@@ -683,6 +754,29 @@
           "card": "#101d1b"
         }
       },
+      "ring": {
+        "accent": "#2fb7a0",
+        "slogan": "Draw one half. Find the whole.",
+        "lead": "A calm game of *perfect symmetry.*",
+        "line": "Every stroke you draw becomes half of something symmetrical.",
+        "facts": [
+          {
+            "art": "draw",
+            "title": "Draw one half",
+            "text": "The other half draws itself."
+          },
+          {
+            "art": "score",
+            "title": "Get graded",
+            "text": "Three scores and one grade."
+          },
+          {
+            "art": "podium",
+            "title": "Play together",
+            "text": "Daily challenge and community ranks."
+          }
+        ]
+      },
       "marketing": {
         "tagline": "Draw. Mirror. Reflect. — A meditative drawing game where every stroke you make becomes half of a symmetric composition.",
         "ribbon": [
@@ -707,7 +801,12 @@
               "your-drawing-marketing-promotion.png"
             ],
             "side": "right",
-            "html": "<p>Mirror Art is a mindful drawing experience for iPhone and Android. A shape appears on one side of your screen — your job is to draw its mirror image on the other side. The closer your reflection matches the target, the higher your score.</p><p>It's part game, part art tool, part focus practice. No penalties, no rush unless you want it. Just you, your finger, and a mirror.</p>"
+            "html": "<p>Mirror Art is a mindful drawing experience for iPhone and Android. A shape appears on one side of your screen — your job is to draw its mirror image on the other side. The closer your reflection matches the target, the higher your score.</p><p>It's part game, part art tool, part focus practice. No penalties, no rush unless you want it. Just you, your finger, and a mirror.</p>",
+            "stage": [
+              "video:attractive-marketinf-reels-promotion.mp4|Can you draw its twin?",
+              "image:mirror-twin-marketing-promotion.png",
+              "image:your-drawing-marketing-promotion.png"
+            ]
           },
           {
             "id": "try",
@@ -728,13 +827,21 @@
               "stroke-count-marketing-promotion.png"
             ],
             "side": "right",
-            "html": "<p>Pick a difficulty. A shape appears on one half of the canvas as your <strong>template</strong>. On the other half, you draw its reflection. When you finish, Mirror Art scores your work on three measures, the same ones you see on the result screen:</p><ul><li><strong>Accuracy</strong> — how close your strokes land to the mirrored target</li><li><strong>Coverage</strong> — how completely you traced the shape</li><li><strong>Clean lines</strong> — how tidy the drawing is; stray marks, over-drawing and extra strokes lower it</li></ul><p>Your final score maps to a grade: <strong>F → D → C → B → A → S</strong>. Grade thresholds scale to the mode — Easy and Medium have no time bonus, so S is reachable there without racing the clock.</p>"
+            "html": "<p>Pick a difficulty. A shape appears on one half of the canvas as your <strong>template</strong>. On the other half, you draw its reflection. When you finish, Mirror Art scores your work on three measures, the same ones you see on the result screen:</p><ul><li><strong>Accuracy</strong> — how close your strokes land to the mirrored target</li><li><strong>Coverage</strong> — how completely you traced the shape</li><li><strong>Clean lines</strong> — how tidy the drawing is; stray marks, over-drawing and extra strokes lower it</li></ul><p>Your final score maps to a grade: <strong>F → D → C → B → A → S</strong>. Grade thresholds scale to the mode — Easy and Medium have no time bonus, so S is reachable there without racing the clock.</p>",
+            "stage": [
+              "promo:04-three-scores.png",
+              "image:scroes-and-grade-marketing-promotion.png",
+              "image:stroke-count-marketing-promotion.png"
+            ]
           },
           {
             "id": "axis",
             "eyebrow": "The mirror axis",
             "heading": "Left–right or top–bottom",
-            "html": "<p>The mirror line runs between the two canvas halves. You choose the layout in Settings:</p><ul><li><strong>Left–Right</strong> (default) — vertical mirror line. Perfect for most shapes; your drawing appears the &ldquo;right way up.&rdquo;</li><li><strong>Top–Bottom</strong> — horizontal mirror line. More challenging; some shapes appear upside-down when reflected.</li></ul><p>Because top–bottom flips can feel unnatural, there's an <strong>Auto-Flip Canvas</strong> setting (on by default). When enabled, your drawing area is quietly flipped along the mirror axis — so shapes always appear the natural way up while you draw, and the score still measures a true reflection.</p>"
+            "html": "<p>The mirror line runs between the two canvas halves. You choose the layout in Settings:</p><ul><li><strong>Left–Right</strong> (default) — vertical mirror line. Perfect for most shapes; your drawing appears the &ldquo;right way up.&rdquo;</li><li><strong>Top–Bottom</strong> — horizontal mirror line. More challenging; some shapes appear upside-down when reflected.</li></ul><p>Because top–bottom flips can feel unnatural, there's an <strong>Auto-Flip Canvas</strong> setting (on by default). When enabled, your drawing area is quietly flipped along the mirror axis — so shapes always appear the natural way up while you draw, and the score still measures a true reflection.</p>",
+            "stage": [
+              "promo:01-drawing-area.png"
+            ]
           },
           {
             "id": "daily",
@@ -745,33 +852,12 @@
               "streak-marketing-promotion.png"
             ],
             "side": "left",
-            "html": "<p>One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield has your back. Your first try each day draws free.</p>"
-          },
-          {
-            "id": "watch",
-            "eyebrow": "Watch",
-            "heading": "See it in motion",
-            "reels": [
-              {
-                "type": "video",
-                "file": "attractive-marketinf-reels-promotion.mp4",
-                "title": "Can you draw its twin?"
-              },
-              {
-                "type": "video",
-                "file": "emotional-marketing-promotion.mp4",
-                "title": "One shape a day"
-              },
-              {
-                "type": "image",
-                "file": "daily-challenge-marketing-vertical-promotion.png",
-                "title": "The same shape for everyone"
-              },
-              {
-                "type": "image",
-                "file": "adress-promotion.png",
-                "title": "Can you get an S?"
-              }
+            "html": "<p>One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield has your back. Your first try each day draws free.</p>",
+            "stage": [
+              "video:emotional-marketing-promotion.mp4|One shape a day",
+              "image:daily-challenge-marketing-vertical-promotion.png|The same shape for everyone",
+              "image:daily-challenge-marketing-promotion.png",
+              "image:streak-marketing-promotion.png"
             ]
           },
           {
@@ -781,26 +867,33 @@
             "cards": [
               {
                 "title": "Focus",
-                "body": "Mirror-drawing quiets the loud parts of the mind. It's a five-minute reset between meetings, or a wind-down before bed. The task is simple, the feedback immediate, and the surface never runs out of new shapes."
+                "body": "Mirror-drawing quiets the loud parts of the mind. It's a five-minute reset between meetings, or a wind-down before bed. The task is simple, the feedback immediate, and the surface never runs out of new shapes.",
+                "shot": "promo:01-drawing-area.png"
               },
               {
                 "title": "Coordination",
-                "body": "Reflecting a curve you can see through a mental axis trains hand–eye coordination the way rhythm games train timing. Get better with every play."
+                "body": "Reflecting a curve you can see through a mental axis trains hand–eye coordination the way rhythm games train timing. Get better with every play.",
+                "shot": "promo:02-finger-gestures.png"
               },
               {
                 "title": "Creativity",
-                "body": "Once you learn the mechanic, you start to see mirror lines everywhere — in nature, in architecture, in your own doodles."
+                "body": "Once you learn the mechanic, you start to see mirror lines everywhere — in nature, in architecture, in your own doodles.",
+                "shot": "promo:05-draw-your-own.png"
               },
               {
                 "title": "Art",
-                "body": "Every completed piece is genuinely symmetric. Screenshot the good ones. Some players keep a folder."
+                "body": "Every completed piece is genuinely symmetric. Screenshot the good ones. Some players keep a folder.",
+                "shot": "promo:03-ink-colors.png"
               },
               {
                 "title": "Accessible",
                 "body": "Built with accessibility in mind: screen-reader labels, high-contrast colours, Reduce Motion support and 44-point touch targets."
               }
             ],
-            "outro": "<p><em>Suitable for ages 13 and up. No violence, no chat, no ads.</em></p>"
+            "outro": "<p><em>Suitable for ages 13 and up. No violence, no chat, no ads.</em></p>",
+            "stage": [
+              "promo:01-drawing-area.png"
+            ]
           },
           {
             "id": "modes",
@@ -809,24 +902,32 @@
             "cards": [
               {
                 "title": "Classic",
-                "body": "Five rounds at the level you pick: Easy, Medium, Hard or a Mix that gets tougher each round. No score gates. Great for warming up."
+                "body": "Five rounds at the level you pick: Easy, Medium, Hard or a Mix that gets tougher each round. No score gates. Great for warming up.",
+                "shot": "promo:01-drawing-area.png"
               },
               {
                 "title": "Daily Challenge",
-                "body": "One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield covers it."
+                "body": "One shape per day, the same for every player worldwide. Your score enters the daily leaderboard. Miss a day and your streak resets, unless a streak shield covers it.",
+                "shot": "image:daily-challenge-marketing-vertical-promotion.png"
               },
               {
                 "title": "Challenge worlds",
-                "body": "Three Challenge worlds with ten hand-tuned levels each. Beat the target score to unlock the next level. Earn stars to open the next world."
+                "body": "Three Challenge worlds with ten hand-tuned levels each. Beat the target score to unlock the next level. Earn stars to open the next world.",
+                "shot": "draw:star"
               },
               {
                 "title": "Community",
-                "body": "Play shapes drawn and submitted by other players. Vote thumbs-up or thumbs-down. Great creators rise to the top of the feed. Anyone can create one."
+                "body": "Play shapes drawn and submitted by other players. Vote thumbs-up or thumbs-down. Great creators rise to the top of the feed. Anyone can create one.",
+                "shot": "image:06-community-ranks.png"
               },
               {
                 "title": "Create your own",
-                "body": "Draw a shape, name it, publish it. If enough players enjoy it, the game rewards you. There's a light moderation system — every published shape is reviewable, and any player can report content."
+                "body": "Draw a shape, name it, publish it. If enough players enjoy it, the game rewards you. There's a light moderation system — every published shape is reviewable, and any player can report content.",
+                "shot": "promo:05-draw-your-own.png"
               }
+            ],
+            "stage": [
+              "promo:01-drawing-area.png"
             ]
           },
           {
@@ -837,22 +938,29 @@
             "cards": [
               {
                 "title": "Nature",
-                "body": "Leaves, waves, hills, creatures, blossoms."
+                "body": "Leaves, waves, hills, creatures, blossoms.",
+                "shot": "draw:leaf"
               },
               {
                 "title": "Symbols",
-                "body": "Hearts, stars, arrows, crowns, notes."
+                "body": "Hearts, stars, arrows, crowns, notes.",
+                "shot": "draw:heart"
               },
               {
                 "title": "Objects",
-                "body": "Homes, keys, vessels, tools."
+                "body": "Homes, keys, vessels, tools.",
+                "shot": "draw:key"
               },
               {
                 "title": "Geometric",
-                "body": "Polygons, spirals, curves, patterns."
+                "body": "Polygons, spirals, curves, patterns.",
+                "shot": "draw:hexagon"
               }
             ],
-            "outro": "<p>Each category spans all three difficulties. The pool grows over time.</p><p>Every shape you'll ever meet in Classic and Daily comes from this library — deterministic when Daily needs to be the same worldwide, random when Classic lets you explore.</p>"
+            "outro": "<p>Each category spans all three difficulties. The pool grows over time.</p><p>Every shape you'll ever meet in Classic and Daily comes from this library — deterministic when Daily needs to be the same worldwide, random when Classic lets you explore.</p>",
+            "stage": [
+              "draw:leaf"
+            ]
           },
           {
             "id": "progress",
@@ -861,22 +969,29 @@
             "cards": [
               {
                 "title": "Best score",
-                "body": "Your all-time high, shown on your profile."
+                "body": "Your all-time high, shown on your profile.",
+                "shot": "promo:04-three-scores.png"
               },
               {
                 "title": "Streak",
-                "body": "Consecutive days playing the Daily Challenge. Streak shields protect your streak on a missed day."
+                "body": "Consecutive days playing the Daily Challenge. Streak shields protect your streak on a missed day.",
+                "shot": "image:streak-marketing-promotion.png"
               },
               {
                 "title": "Leaderboards",
-                "body": "Daily, weekly and all-time boards with difficulty filters."
+                "body": "Daily, weekly and all-time boards with difficulty filters.",
+                "shot": "image:06-community-ranks.png"
               },
               {
                 "title": "Grades",
-                "body": "Every play gets an F–S grade. Chasing a first S in Hard mode is its own reward."
+                "body": "Every play gets an F–S grade. Chasing a first S in Hard mode is its own reward.",
+                "shot": "promo:04-three-scores.png"
               }
             ],
-            "outro": "<p>Your profile shows recent games and your streak. <strong>My Progress</strong> shows how your drawing is doing, with charts and your weakest shapes for Plus members.</p>"
+            "outro": "<p>Your profile shows recent games and your streak. <strong>My Progress</strong> shows how your drawing is doing, with charts and your weakest shapes for Plus members.</p>",
+            "stage": [
+              "image:adress-promotion.png|Can you get an S?"
+            ]
           },
           {
             "id": "settings",
@@ -911,6 +1026,9 @@
                 "title": "Daily Notifications",
                 "body": "One gentle ping when the day's challenge is ready."
               }
+            ],
+            "stage": [
+              "toggles:"
             ]
           },
           {
@@ -927,7 +1045,10 @@
                 "body": "Unlimited drawing with no Coink per stroke, progress statistics, 8 extra avatar moods, every Challenge world open from day one, 60 Coink and 2 shields every month, extra colours and a Plus badge. Yearly includes a 7-day free trial. Cancel any time in your store settings."
               }
             ],
-            "outro": "<p><small>Prices are shown in the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. See <a href=\"/mirror-art/terms/\">Terms</a> and <a href=\"/mirror-art/privacy/\">Privacy</a>.</small></p>"
+            "outro": "<p><small>Prices are shown in the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. See <a href=\"/mirror-art/terms/\">Terms</a> and <a href=\"/mirror-art/privacy/\">Privacy</a>.</small></p>",
+            "stage": [
+              "icon:"
+            ]
           }
         ],
         "headline": "Draw. Mirror. Reflect.",
@@ -970,12 +1091,23 @@
               "file": "06-community-ranks.png",
               "title": "Community and ranks: play their shapes, climb the leaderboard"
             }
+          ],
+          "stage": [
+            "video:game-inside-marketing-content.mp4|Gameplay"
+          ],
+          "shots": [
+            "promo:01-drawing-area.png",
+            "promo:02-finger-gestures.png",
+            "promo:03-ink-colors.png",
+            "promo:04-three-scores.png",
+            "promo:05-draw-your-own.png",
+            "image:06-community-ranks.png"
           ]
         }
       },
       "storeLinks": {
         "appStore": "https://apps.apple.com/app/id6812086964",
-        "playStore": "#"
+        "playStore": "https://play.google.com/store/apps/details?id=com.askorucuk.mirrordraw"
       },
       "dataCollected": [
         "Account information, such as email address, display name, authentication provider data, user ID, and session identifiers",
@@ -1322,6 +1454,29 @@
           "card": "#1c1533"
         }
       },
+      "ring": {
+        "accent": "#8b6cff",
+        "slogan": "Your day, closed in small loops.",
+        "lead": "Every habit, *one calm loop.*",
+        "line": "Small loops, every day. Water, sleep, mood and more.",
+        "facts": [
+          {
+            "art": "loops",
+            "title": "Close the loops",
+            "text": "Log your day in a few taps."
+          },
+          {
+            "art": "water",
+            "title": "Track it all",
+            "text": "Water, sleep, meals, mood and cycle."
+          },
+          {
+            "art": "spark",
+            "title": "Plus",
+            "text": "Free to start, optional subscription."
+          }
+        ]
+      },
       "marketing": {
         "tagline": "Small loops, every day. Track water, medicine, mood, your cycle and more in one calm, private place.",
         "ribbon": [
@@ -1344,7 +1499,10 @@
               "@icon"
             ],
             "side": "right",
-            "html": "<p>Dailoopy turns the things you want to keep an eye on into small daily loops. Pick what to track, record it in a tap, and watch your day fill up: a glass of water, a dose taken, how you slept, how you feel.</p><p>It is built to be calm and quick: friendly drawings instead of forms, one routine per kind, and a Today screen that only shows what needs you next.</p>"
+            "html": "<p>Dailoopy turns the things you want to keep an eye on into small daily loops. Pick what to track, record it in a tap, and watch your day fill up: a glass of water, a dose taken, how you slept, how you feel.</p><p>It is built to be calm and quick: friendly drawings instead of forms, one routine per kind, and a Today screen that only shows what needs you next.</p>",
+            "stage": [
+              "screen:3.png"
+            ]
           },
           {
             "id": "try",
@@ -1363,30 +1521,39 @@
             "cards": [
               {
                 "title": "Water, steps, sleep, meals",
-                "body": "Pick your glasses and bottles, set a goal, and see the day fill up. Log meals, sleep and steps the same way."
+                "body": "Pick your glasses and bottles, set a goal, and see the day fill up. Log meals, sleep and steps the same way.",
+                "shot": "screen:7.png"
               },
               {
                 "title": "Medicine",
-                "body": "Choose the pill shape and color, set doses and times, and mark each dose taken."
+                "body": "Choose the pill shape and color, set doses and times, and mark each dose taken.",
+                "shot": "screen:4.png"
               },
               {
                 "title": "Stool and urine",
-                "body": "Note color, consistency and amount with simple pictures. Gentle hints, never a diagnosis."
+                "body": "Note color, consistency and amount with simple pictures. Gentle hints, never a diagnosis.",
+                "shot": "screen:4.png"
               },
               {
                 "title": "Cycle",
-                "body": "Log your period, flow, symptoms and more. See where you are in your cycle and an estimate of what comes next."
+                "body": "Log your period, flow, symptoms and more. See where you are in your cycle and an estimate of what comes next.",
+                "shot": "screen:4.png"
               },
               {
                 "title": "Mood",
-                "body": "Tap one of five faces once a day and watch your mood over weeks and months."
+                "body": "Tap one of five faces once a day and watch your mood over weeks and months.",
+                "shot": "screen:3.png"
               },
               {
                 "title": "Your book",
-                "body": "Appointments and errands that are not routines, on the dates you pick."
+                "body": "Appointments and errands that are not routines, on the dates you pick.",
+                "shot": "screen:10.png"
               }
             ],
-            "outro": "<p>Statistics show your completion and mood over 7 days, 30 days, 90 days or a year.</p>"
+            "outro": "<p>Statistics show your completion and mood over 7 days, 30 days, 90 days or a year.</p>",
+            "stage": [
+              "screen:7.png"
+            ]
           },
           {
             "id": "plus",
@@ -1395,36 +1562,27 @@
             "cards": [
               {
                 "title": "Free",
-                "body": "Up to 3 routines, statistics for 7 days, reminders, medicine alerts and daily logging. Always free."
+                "body": "Up to 3 routines, statistics for 7 days, reminders, medicine alerts and daily logging. Always free.",
+                "shot": "screen:6.png"
               },
               {
                 "title": "Dailoopy Plus",
-                "body": "Unlimited routines, 30-day, 90-day and one-year statistics, cycle insights and predictions, and the Book. Monthly or yearly, cancel any time in the store."
+                "body": "Unlimited routines, 30-day, 90-day and one-year statistics, cycle insights and predictions, and the Book. Monthly or yearly, cancel any time in the store.",
+                "shot": "screen:11.png"
               }
-            ]
-          },
-          {
-            "id": "watch",
-            "eyebrow": "Watch",
-            "heading": "See it in motion",
-            "reels": [
-              {
-                "type": "video",
-                "file": "reel-your-day-mapped.mp4",
-                "title": "Your day, mapped"
-              },
-              {
-                "type": "video",
-                "file": "reel-did-you-drink-water.mp4",
-                "title": "Did you drink water today?"
-              }
+            ],
+            "stage": [
+              "screen:6.png"
             ]
           },
           {
             "id": "private",
             "eyebrow": "Private by design",
             "heading": "Health data stays yours",
-            "html": "<p>Your records live only in your own account, on Google servers in the European Union, and only you can read them. Health records are never shared, sold or used for ads, notification texts never show their names, and you can delete everything from inside the app at any time.</p><p>Dailoopy helps you keep track. It is not medical advice, and cycle predictions are estimates.</p>"
+            "html": "<p>Your records live only in your own account, on Google servers in the European Union, and only you can read them. Health records are never shared, sold or used for ads, notification texts never show their names, and you can delete everything from inside the app at any time.</p><p>Dailoopy helps you keep track. It is not medical advice, and cycle predictions are estimates.</p>",
+            "stage": [
+              "screen:11.png"
+            ]
           }
         ],
         "headline": "Small loops. Every day.",
@@ -1463,6 +1621,17 @@
               "file": "slide-06-plan.png",
               "title": "Look back. Plan ahead."
             }
+          ],
+          "stage": [
+            "screen:7.png"
+          ],
+          "shots": [
+            "screen:7.png",
+            "screen:4.png",
+            "video:reel-did-you-drink-water.mp4|Did you drink water today?",
+            "screen:6.png",
+            "video:reel-your-day-mapped.mp4|Your day, mapped",
+            "screen:9.png"
           ]
         }
       },
@@ -1470,6 +1639,7 @@
         "appStore": "#",
         "playStore": "#"
       },
+      "storeStatus": "in-review",
       "dataCollected": [
         "Account information: email address, display name, chosen avatar, language and theme preference, and a unique user ID. The email address must be confirmed before the app can be used",
         "Sex (female, male or prefer not to say), asked only when you add a cycle routine and saved in your profile with that routine. You can choose not to say",
