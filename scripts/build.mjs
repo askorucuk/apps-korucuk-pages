@@ -1041,7 +1041,7 @@ const build = async () => {
   await mkdir(distPath, { recursive: true });
   await copyFile(join(root, "CNAME"), join(distPath, "CNAME"));
   await copyFile(join(publicPath, "site.css"), join(distPath, "site.css"));
-  for (const file of ["site.js", "ring.js", "ring.css", "korucuk-logo.svg"]) {
+  for (const file of ["site.js", "ring.js", "ring.css", "korucuk-logo.svg", "app-ads.txt"]) {
     await copyFile(join(publicPath, file), join(distPath, file));
   }
   // Third-party files are served from here, so visitors talk to no other host.
