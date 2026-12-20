@@ -2064,6 +2064,483 @@
         ]
       },
       "termsAccountsNote": "Your Plus status belongs to your Dailoopy account. Deleting the account does not cancel a store subscription."
+    },
+    {
+      "slug": "spy-night",
+      "name": "Spy Night",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "effectiveDate": "2026-12-20",
+      "supportEmail": "apps-support@korucuk.com",
+      "description": "Spy Night (Casus Gecesi in Turkish) is a party word game: everyone sees the same word except the spy. Play on one phone or in a room with a phone each.",
+      "category": "GameApplication",
+      "theme": {
+        "accent": "#c81e24",
+        "ink": "#0c111b",
+        "from": "#fff6e9",
+        "to": "#ffe6d5",
+        "dark": {
+          "accent": "#ff6b6f",
+          "on": "#1a0506",
+          "deep": "#080c14",
+          "from": "#0c111b",
+          "to": "#1a1420",
+          "bg": "#0c111b",
+          "card": "#171b26"
+        }
+      },
+      "ring": {
+        "accent": "#e3262c",
+        "slogan": "Who is the spy among your friends?",
+        "lead": "Everyone knows the word. *One does not.*",
+        "line": "A party word game for one phone or a phone each.",
+        "facts": [
+          {
+            "art": "draw",
+            "title": "One phone is enough",
+            "text": "Pass it around and peek at your card."
+          },
+          {
+            "art": "podium",
+            "title": "Or a room",
+            "text": "Share a code, no sign-up."
+          },
+          {
+            "art": "score",
+            "title": "Catch the spy",
+            "text": "Ask, listen and vote."
+          }
+        ],
+        "card": "spy-card.png"
+      },
+      "marketing": {
+        "tagline": "Everyone sees the same word. Everyone but one: the spy. Ask each other questions and find out who is bluffing.",
+        "ribbon": [
+          "Party game",
+          "3 to 12 players",
+          "One phone",
+          "Online rooms",
+          "No sign-up",
+          "Turkish & English"
+        ],
+        "chapters": [
+          {
+            "id": "about",
+            "eyebrow": "What is Spy Night?",
+            "heading": "One word. One spy.",
+            "stage": [
+              "screen:1.png"
+            ],
+            "html": "<p>Everyone gets a card with the same word on it. The spy does not know the word. Ask each other questions, listen closely and vote. If you are the spy, blend in and work out the word from the others.</p><p>It takes a minute to explain and fits any evening with three to twelve friends.</p>"
+          },
+          {
+            "id": "play",
+            "eyebrow": "Two ways to play",
+            "heading": "One phone, or a phone each",
+            "cards": [
+              {
+                "title": "One phone",
+                "body": "Pass the phone around and let everyone peek at their card, then hide it again. No internet needed.",
+                "shot": "screen:2.png"
+              },
+              {
+                "title": "A room",
+                "body": "Create a room and send your friends the 5-character code. Everyone plays on their own phone. No account, just pick a name.",
+                "shot": "screen:6.png"
+              }
+            ],
+            "stage": [
+              "screen:6.png"
+            ]
+          },
+          {
+            "id": "round",
+            "eyebrow": "A round",
+            "heading": "Ask, listen, vote",
+            "cards": [
+              {
+                "title": "Get your card",
+                "body": "Agents see the word. The spy only sees what kind of word it is, such as a place, and has to work out the rest.",
+                "shot": "screen:3.png"
+              },
+              {
+                "title": "Ask each other questions",
+                "body": "Take turns asking questions while a timer runs. Stuck? Tap for an idea.",
+                "shot": "screen:4.png"
+              },
+              {
+                "title": "Vote and reveal",
+                "body": "Decide together and pick one player. Then reveal who the spy really was.",
+                "shot": "screen:5.png"
+              }
+            ],
+            "stage": [
+              "screen:3.png"
+            ]
+          },
+          {
+            "id": "modes",
+            "eyebrow": "Modes",
+            "heading": "Seven ways to play",
+            "cards": [
+              {
+                "title": "Classic Spy",
+                "body": "The original. 3 to 12 players, about 5 minutes.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "One Word",
+                "body": "Say one word each, for two laps. 3 to 12 players.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "Silent Round",
+                "body": "One lap, no talking. 3 to 12 players.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "Quick Round",
+                "body": "When there is little time. 3 to 12 players, about 3 minutes.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "Double Spy",
+                "body": "Two spies hide among you. 7 to 12 players, about 8 minutes.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "Mixed Mode",
+                "body": "A surprise mix of the others. 4 to 12 players, about 8 minutes.",
+                "shot": "screen:7.png"
+              },
+              {
+                "title": "Face to Face",
+                "body": "Three laps of head-to-head questions. 6 to 12 players.",
+                "shot": "screen:7.png"
+              }
+            ],
+            "stage": [
+              "screen:7.png"
+            ]
+          },
+          {
+            "id": "themes",
+            "eyebrow": "Themes",
+            "heading": "Free to play, themes to try",
+            "cards": [
+              {
+                "title": "Try any theme for a round",
+                "body": "Halloween, Christmas and more change the look and the words. Try each one for a round, free.",
+                "shot": "screen:8.png"
+              },
+              {
+                "title": "Free with ads",
+                "body": "Spy Night is free and shows ads. Remove them, or unlock themes, with a one-time purchase.",
+                "shot": "screen:1.png"
+              }
+            ],
+            "stage": [
+              "screen:8.png"
+            ]
+          }
+        ],
+        "card": "feature-graphic.png",
+        "headline": "Everyone knows. Except one."
+      },
+      "storeLinks": {
+        "appStore": "#",
+        "playStore": "#"
+      },
+      "dataCollected": [
+        "When you play in an online room: the player name you type, your seat and score, the card you are dealt, your vote, the game settings and the room code",
+        "A random user ID created for your app when you first open or join a room. It is not linked to your name, email address or phone number",
+        "Purchases: which theme or ad removal was bought, the purchase date and the store receipt, with a random customer ID. We never see your card details",
+        "Advertising data, processed by Google in the free version: advertising identifier where your device allows it, IP address and the approximate location derived from it, device information and how you interact with ads",
+        "Diagnostics: error and crash reports and performance data, with device model, system version and app version",
+        "Abuse protection: a counter of requests kept with your random user ID or a scrambled form of your IP address that is not meant to be turned back into the address",
+        "What you write to us if you contact support by email"
+      ],
+      "dataNotCollected": [
+        "An account, email address, phone number or password",
+        "Precise location",
+        "Contacts, photos, camera or microphone",
+        "Payment card or bank details (Apple or Google handles the payment)",
+        "Health or fitness information"
+      ],
+      "dataUsage": [
+        "To run online rooms: show players to each other, deal the cards, count votes and keep the score",
+        "To unlock and restore what you bought",
+        "To show ads in the free version and, where the law requires it, to ask for your consent first",
+        "To find and fix errors",
+        "To prevent abuse and keep the service secure",
+        "To answer support and privacy requests"
+      ],
+      "sharingNote": "We do not sell your personal information. In the free version, Google receives data in order to show and measure ads, as described under Advertising. Otherwise we share or process information only with the service providers needed to operate Spy Night, when you ask us to, or when required by law. Only people in the same room see the player name and score you use there.",
+      "thirdParties": [
+        "Supabase (database in Ireland, European Union) for online rooms, the random user ID and the word list",
+        "Google AdMob for ads in the free version",
+        "RevenueCat, Inc. to confirm store purchases",
+        "Sentry (servers in Germany) for error and performance reports",
+        "Apple App Store and Google Play for app distribution, payments and refunds"
+      ],
+      "permissions": [
+        "The app does not ask for camera, microphone, location, contacts, photos or notifications"
+      ],
+      "policySections": [
+        {
+          "heading": "Playing on One Phone",
+          "paragraphs": [
+            "Player names, scores and settings stay on your phone. When the app opens it asks our server whether there is a newer word list; that request carries neither a player name nor your user ID."
+          ]
+        },
+        {
+          "heading": "Advertising",
+          "paragraphs": [
+            "The free version is supported by Google AdMob: a small banner at the top of most screens, a full-screen ad between rounds from time to time, and an ad you can choose to watch to play one more round with a theme. Buying &ldquo;No Ads&rdquo; or &ldquo;All in One&rdquo; removes banners and full-screen ads.",
+            "To show ads, measure them and prevent fraud, Google may process your device&rsquo;s advertising identifier, IP address, device information and ad interactions, and may store identifiers on your device. Depending on your choices and where you live, ads may be personalized. We do not send Google your player name, room code or game cards. More: <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com/technologies/partner-sites</a>.",
+            "Where the law requires it, a consent form from Google asks for your choice first, and you can change it later in the app under Settings. On Android you can reset or delete your advertising ID, and on iPhone and iPad you can manage tracking in the device settings."
+          ]
+        },
+        {
+          "heading": "Purchases",
+          "paragraphs": [
+            "Themes and ad removal are one-time purchases, not subscriptions. You can bring them back with &ldquo;Restore purchases&rdquo; in the shop. Refunds are handled by Apple or Google."
+          ]
+        }
+      ],
+      "retention": "Your name, score, cards and vote in a room are deleted when you leave the room. Rooms unused for 12 hours are deleted when later rooms are opened. The random user ID may stay on the server after you leave, without your name, until you ask us to delete it. Request counters are cleared after about an hour of use. Purchase records are kept as long as needed for restoring purchases, tax, fraud prevention and disputes. Error reports are kept for the limited period set in Sentry.",
+      "choices": "You can play on one phone without joining a room, leave a room at any time, change your ad choices in Settings where that applies, and delete everything stored on your phone by removing the app. To ask for access, correction or deletion of data on our servers, write to apps-support@korucuk.com. Because there is no account, please include something that helps us find it, such as the room code, the player name you used and the time.",
+      "children": "Spy Night is not directed to children under 13 and we do not knowingly collect personal information from them. If you believe a child under 13 has provided personal information, contact us so we can review and delete it.",
+      "termsAccountsNote": "Spy Night has no accounts. Purchases belong to the Apple ID or Google account you bought them with.",
+      "termsSpecific": [
+        "Spy Night is provided for entertainment. Words, themes and game modes may change as the app evolves.",
+        "Themes and ad removal are one-time digital purchases, kept for personal use. Refunds are handled by Apple or Google under their policies.",
+        "Choose a player name that does not insult, harass or impersonate anyone. The person who created a room can remove players from it.",
+        "Online rooms need an internet connection and may be unavailable from time to time."
+      ],
+      "supportTopics": [
+        "Creating or joining a room",
+        "Restoring themes or ad removal",
+        "Ads and ad privacy choices",
+        "Reporting a wrong or unsuitable word",
+        "Privacy and data deletion requests"
+      ],
+      "supportSections": [
+        {
+          "heading": "Purchases",
+          "items": [
+            "<strong>A theme or ad removal is missing:</strong> open the shop in the app and tap Restore purchases, using the same Apple ID or Google account you bought with.",
+            "<strong>Refunds:</strong> request them from Apple at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a> or from your Google Play order history."
+          ]
+        }
+      ],
+      "accountDeletion": {
+        "inApp": "Spy Night has no accounts. Leaving a room deletes your name, score, cards and vote from our server, and removing the app deletes everything stored on your phone. To have the random user ID on our server deleted as well, email us.",
+        "notice": "As there is no email address linked to you, you can write from any address. Please include the room code, the player name you used and roughly when you played, so that we can find the data.",
+        "dataDeleted": [
+          "The random user ID created for your app",
+          "Any player name, score, card and vote still stored for a room"
+        ],
+        "retention": "Purchase records may be kept as long as needed for tax, fraud prevention and disputes. Data held by Apple, Google and other providers follows their own policies."
+      },
+      "kvkkNotice": {
+        "title": "KVKK Aydınlatma Metni",
+        "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Spy Night (Casus Gecesi) için aydınlatma metni.",
+        "effectiveDate": "2026-12-20",
+        "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Spy Night uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
+        "sections": [
+          {
+            "heading": "1. Veri Sorumlusu",
+            "paragraphs": [
+              "Veri sorumlusu: Ahmet Said Korucuk (Korucuk Apps)<br>İletişim: <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a><br>Adres: Yelki Mahallesi, 2360 Sokak, No:7, Daire No:4, Güzelbahçe / İzmir"
+            ]
+          },
+          {
+            "heading": "2. İşlenen Kişisel Veriler",
+            "items": [
+              "<strong>Oda verisi (yalnızca çevrimiçi odada oynarsanız):</strong> yazdığınız oyuncu adı, sıranız, puanınız, size dağıtılan kart, oyunuz, oyun ayarları ve oda kodu",
+              "<strong>Kimlik numarası:</strong> ilk kez oda kurduğunuzda ya da odaya katıldığınızda üretilen rastgele kullanıcı kimliği. Adınıza, e-postanıza ya da telefonunuza bağlı değildir.",
+              "<strong>Satın alma:</strong> satın aldığınız tema ya da reklam kaldırma, tarihi, mağaza makbuzu ve rastgele müşteri kimliği. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
+              "<strong>Reklam (yalnızca ücretsiz sürümde, Google tarafından):</strong> cihazınız izin veriyorsa reklam kimliği, IP adresi ve bundan çıkarılan yaklaşık konum, cihaz bilgisi ve reklam etkileşimleri",
+              "<strong>İşlem güvenliği:</strong> hata, çökme ve performans kayıtları (cihaz modeli, sistem ve uygulama sürümü); rastgele kullanıcı kimliğiniz ya da IP adresinizin karıştırılmış hâliyle tutulan istek sayacı",
+              "Tek telefonda oynarken yazılan adlar ve puanlar yalnızca telefonunuzda kalır. Hesap, e-posta, telefon numarası, kesin konum, rehber, fotoğraf, kamera ve mikrofon verisi işlenmez."
+            ]
+          },
+          {
+            "heading": "3. Kişisel Verilerin İşlenme Amaçları",
+            "items": [
+              "Çevrimiçi odaların çalıştırılması: oyuncuların birbirini görmesi, kartların dağıtılması, oyların ve puanların sayılması",
+              "Satın aldığınız ürünlerin açılması ve geri yüklenmesi",
+              "Ücretsiz sürümde reklam gösterilmesi ve ölçülmesi",
+              "Hata ve çökmelerin bulunup giderilmesi",
+              "Kötüye kullanımın önlenmesi ve hizmet güvenliğinin sağlanması",
+              "Destek ve başvuruların yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi"
+            ]
+          },
+          {
+            "heading": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri",
+            "paragraphs": [
+              "Verileriniz, uygulamayı kullanmanız sırasında elektronik ortamda; sizin girdiğiniz bilgiler, uygulamanın ve hizmet sağlayıcıların otomatik olarak ürettiği teknik kayıtlar ve mağazalardan gelen doğrulama bildirimleri yoluyla toplanır. İşleme faaliyetleri KVKK'nın 5. maddesindeki şu hukuki sebeplere dayanır:"
+            ],
+            "items": [
+              "Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c): odaların sunulması, satın aldığınız ürünlerin size tanımlanması",
+              "Temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaat (m.5/2-f): güvenlik, kötüye kullanımın önlenmesi, hata tespiti, ücretsiz sürümün reklamla desteklenmesi",
+              "Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç) ve bir hakkın tesisi, kullanılması veya korunması (m.5/2-e): satın alma kayıtları, uyuşmazlıkların çözümü",
+              "Açık rıza (m.5/1): rızanızın arandığı hâllerde kişiselleştirilmiş reklamlar"
+            ]
+          },
+          {
+            "heading": "5. Kişisel Verilerin Aktarılması",
+            "paragraphs": [
+              "Kişisel verileriniz satılmaz. Uygulamanın çalışması ve ücretsiz sürümde reklam gösterilmesi için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır:"
+            ],
+            "items": [
+              "Supabase: çevrimiçi odaların veritabanı (İrlanda)",
+              "Google AdMob: ücretsiz sürümde reklam gösterimi ve ölçümü",
+              "RevenueCat, Inc.: mağaza satın alımlarının doğrulanması",
+              "Sentry (Functional Software, Inc.): hata, çökme ve performans kayıtları (Almanya)",
+              "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve iade işlemleri",
+              "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
+            ],
+            "after": "Bu hizmet sağlayıcıların sunucuları Türkiye dışındaki ülkelerde bulunabilir. Yurt dışına aktarım, KVKK'nın 9. maddesinde öngörülen şartlara (yeterlilik kararı, uygun güvenceler, standart sözleşme vb.) uygun olarak yapılır."
+          },
+          {
+            "heading": "6. Saklama Süresi",
+            "paragraphs": [
+              "Odadan çıktığınızda o odadaki adınız, puanınız, kartınız ve oyunuz silinir. 12 saat kullanılmayan odalar, sonraki odalar açılırken silinir. Rastgele kullanıcı kimliği, silinmesini isteyene kadar adınız olmadan sunucuda kalabilir. İstek sayaçları yaklaşık bir saat sonra temizlenir. Satın alma kayıtları geri yükleme, vergi, dolandırıcılık önleme ve uyuşmazlık süreleri için gerektiği kadar saklanır. Uygulamayı sildiğinizde telefonunuzdaki veriler de silinir."
+            ]
+          },
+          {
+            "heading": "7. İlgili Kişi Olarak Haklarınız (KVKK m.11)",
+            "paragraphs": [
+              "Veri sorumlusuna başvurarak şunları talep edebilirsiniz:"
+            ],
+            "items": [
+              "Kişisel verilerinizin işlenip işlenmediğini öğrenme",
+              "İşlenmişse buna ilişkin bilgi talep etme",
+              "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+              "Yurt içinde veya yurt dışında verilerin aktarıldığı üçüncü kişileri bilme",
+              "Eksik veya yanlış işlenmişse düzeltilmesini isteme",
+              "KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme",
+              "Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+              "İşlenen verilerin münhasıran otomatik sistemler ile analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme",
+              "Kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme"
+            ]
+          },
+          {
+            "heading": "8. Başvuru Yöntemi",
+            "paragraphs": [
+              "Taleplerinizi <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine iletebilirsiniz; uygulamada hesap olmadığı için verinizi bulabilmemize yarayacak bilgileri (oda kodu, kullandığınız oyuncu adı, yaklaşık zaman) eklemenizi rica ederiz. Başvurunuz, talebin niteliğine göre en geç 30 gün içinde ücretsiz olarak sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulu tarafından belirlenen tarifedeki ücret alınabilir. Başvurunuza verilen cevabı yetersiz bulursanız, cevabı öğrendiğiniz tarihten itibaren 30 gün ve her halde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
+            ]
+          },
+          {
+            "heading": "9. Veri Güvenliği",
+            "paragraphs": [
+              "Verilerinizin hukuka aykırı işlenmesini ve erişilmesini önlemek için makul teknik ve idari tedbirler alınır: kullanıcıya özel erişim kuralları, şifrelenmiş iletişim ve hizmet sağlayıcıların güvenlik kontrolleri. Bir veri ihlali olması halinde, ihlalin öğrenilmesinden itibaren en geç 72 saat içinde Kişisel Verileri Koruma Kurulu'na ve gerektiğinde ilgili kişilere bildirim yapılır."
+            ]
+          }
+        ]
+      },
+      "kvkkNoticeEn": {
+        "title": "KVKK Notice (Turkish Law No. 6698)",
+        "description": "Disclosure notice for Spy Night under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
+        "effectiveDate": "2026-12-20",
+        "intro": "This notice explains how your personal data is processed when you use Spy Night, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
+        "sections": [
+          {
+            "heading": "1. Data Controller",
+            "paragraphs": [
+              "Data controller: Ahmet Said Korucuk (Korucuk Apps)<br>Contact: <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a><br>Address: Yelki Mahallesi, 2360 Sokak, No:7, Daire No:4, Güzelbahçe / İzmir"
+            ]
+          },
+          {
+            "heading": "2. Personal Data Processed",
+            "items": [
+              "<strong>Room data (only if you play in an online room):</strong> the player name you type, your seat, score, card and vote, the game settings and the room code",
+              "<strong>Identifier:</strong> a random user ID created when you first open or join a room. It is not linked to your name, email address or phone number.",
+              "<strong>Purchases:</strong> the theme or ad removal you bought, its date, the store receipt and a random customer ID. Card or bank details are not processed; Apple or Google takes the payment.",
+              "<strong>Advertising (free version only, by Google):</strong> advertising identifier where your device allows it, IP address and the approximate location derived from it, device information and ad interactions",
+              "<strong>Security:</strong> error, crash and performance records (device model, system and app version); a request counter kept with your random user ID or a scrambled form of your IP address",
+              "Names and scores typed when playing on one phone stay on that phone. Accounts, email, phone number, precise location, contacts, photos, camera and microphone data are not processed."
+            ]
+          },
+          {
+            "heading": "3. Purposes of Processing",
+            "items": [
+              "Running online rooms: showing players to each other, dealing cards, counting votes and scores",
+              "Unlocking and restoring what you bought",
+              "Showing and measuring ads in the free version",
+              "Finding and fixing errors and crashes",
+              "Preventing abuse and keeping the service secure",
+              "Answering support requests and complying with legal obligations"
+            ]
+          },
+          {
+            "heading": "4. Collection Method and Legal Grounds",
+            "paragraphs": [
+              "Your data is collected electronically while you use the app: information you enter, technical records produced by the app and its service providers, and confirmation messages from the stores. Processing relies on these grounds in Article 5 of KVKK:"
+            ],
+            "items": [
+              "Necessary for the conclusion or performance of a contract (Art. 5/2-c): providing rooms, assigning purchased products to you",
+              "Legitimate interests, without harming your fundamental rights (Art. 5/2-f): security, abuse prevention, error detection, supporting the free version with ads",
+              "Compliance with a legal obligation (Art. 5/2-ç) and establishment, exercise or protection of a right (Art. 5/2-e): purchase records, resolving disputes",
+              "Explicit consent (Art. 5/1): personalized ads where your consent is required"
+            ]
+          },
+          {
+            "heading": "5. Transfer of Personal Data",
+            "paragraphs": [
+              "Your personal data is not sold. It is processed by, or shared only with, the following service providers so that the app can work and the free version can show ads:"
+            ],
+            "items": [
+              "Supabase: database of online rooms (Ireland)",
+              "Google AdMob: showing and measuring ads in the free version",
+              "RevenueCat, Inc.: verifying store purchases",
+              "Sentry (Functional Software, Inc.): error, crash and performance records (Germany)",
+              "Apple App Store and Google Play: app distribution, payments and refunds",
+              "Authorised public bodies: only where there is a legal obligation"
+            ],
+            "after": "The servers of these providers may be located outside Türkiye. Transfers abroad are made in line with the conditions in Article 9 of KVKK (adequacy decision, appropriate safeguards, standard contract, etc.)."
+          },
+          {
+            "heading": "6. Retention",
+            "paragraphs": [
+              "When you leave a room, your name, score, card and vote in it are deleted. Rooms unused for 12 hours are deleted when later rooms are opened. The random user ID may stay on the server, without your name, until you ask for its deletion. Request counters are cleared after about an hour. Purchase records are kept as long as needed for restoring purchases, tax, fraud prevention and disputes. Removing the app deletes the data on your phone."
+            ]
+          },
+          {
+            "heading": "7. Your Rights (KVKK Art. 11)",
+            "paragraphs": [
+              "You may apply to the data controller to:"
+            ],
+            "items": [
+              "Learn whether your personal data is processed",
+              "Request information if it has been processed",
+              "Learn the purpose of processing and whether it is used accordingly",
+              "Know the third parties to whom data is transferred in Türkiye or abroad",
+              "Request correction if it is incomplete or inaccurate",
+              "Request deletion or destruction under Article 7 of KVKK",
+              "Request that correction, deletion and destruction be notified to the third parties the data was transferred to",
+              "Object to an unfavourable result produced solely by automated analysis of your data",
+              "Claim compensation if you suffer damage because of unlawful processing"
+            ]
+          },
+          {
+            "heading": "8. How to Apply",
+            "paragraphs": [
+              "Send your requests to <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a>; as the app has no accounts, please include details that help us find your data (room code, the player name you used, roughly when). Your application is answered free of charge within 30 days at the latest, depending on the nature of the request; if the process needs a separate cost, the fee in the tariff set by the Personal Data Protection Board may be charged. If you find the reply insufficient, you can complain to the Personal Data Protection Board within 30 days of learning the reply and in any case within 60 days of applying."
+            ]
+          },
+          {
+            "heading": "9. Data Security",
+            "paragraphs": [
+              "Reasonable technical and administrative measures are taken to prevent unlawful processing of and access to your data: per-user access rules, encrypted communication and the security controls of service providers. In case of a data breach, the Personal Data Protection Board and, where needed, the persons concerned are notified within 72 hours at the latest after the breach is learned."
+            ]
+          }
+        ]
+      }
     }
   ]
 }

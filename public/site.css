@@ -2214,7 +2214,7 @@ html[data-theme="dark"] .mk-footer { border-top: 1px solid var(--mk-line); backg
 
 @keyframes mk-spin { to { --mk-spin: 360deg; } }
 
-/* The three apps, circling a small ring. */
+/* All the apps, spread evenly around a small ring (--c is how many there are). */
 .mk-maker__ring { position: relative; width: 132px; height: 132px; }
 
 .mk-maker__ring::before {
@@ -2234,7 +2234,7 @@ html[data-theme="dark"] .mk-footer { border-top: 1px solid var(--mk-line); backg
   border-radius: 13px;
   box-shadow: 0 8px 18px #0008;
   animation: mk-circle 18s linear infinite;
-  animation-delay: calc(var(--n) * -6s);
+  animation-delay: calc(var(--n) * -18s / var(--c, 3));
 }
 
 @keyframes mk-circle {
@@ -2298,7 +2298,7 @@ html[data-theme="dark"] .mk-footer { border-top: 1px solid var(--mk-line); backg
   .mk-maker,
   .mk-maker__ring img,
   .mk-hero h1 { animation: none; }
-  .mk-maker__ring img { transform: rotate(calc(var(--n) * 120deg)) translateY(-46px) rotate(calc(var(--n) * -120deg)); }
+  .mk-maker__ring img { transform: rotate(calc(var(--n) * 360deg / var(--c, 3))) translateY(-46px) rotate(calc(var(--n) * -360deg / var(--c, 3))); }
 }
 
 @media (max-width: 420px) {

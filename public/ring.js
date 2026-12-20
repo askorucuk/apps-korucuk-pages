@@ -281,7 +281,8 @@ const phones = apps.map((app) => {
   const video = screen.querySelector("video");
   video.muted = true;
   video.onclick = () => enter(apps.indexOf(app));
-  if (!app.video) video.hidden = screen.querySelector(".sound").hidden = true;
+  // An app without a video can show a picture in its place (the poster), with no sound button.
+  if (!app.video) { video.hidden = !app.poster; screen.querySelector(".sound").hidden = true; }
   const sound = screen.querySelector(".sound");
   sound.onclick = () => {
     const on = video.muted;

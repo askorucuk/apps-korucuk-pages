@@ -204,7 +204,7 @@ const siteFooter = (app) => {
     <div class="mk-wrap">
       <section class="mk-maker" aria-label="Creator">
         <div class="mk-maker__ring" aria-hidden="true">${site.apps
-          .map((a, n) => `<img src="${escapeHtml(iconSrc(a))}" alt="" width="52" height="52" loading="lazy" style="--n:${n}">`)
+          .map((a, n) => `<img src="${escapeHtml(iconSrc(a))}" alt="" width="52" height="52" loading="lazy" style="--n:${n};--c:${site.apps.length}">`)
           .join("")}</div>
         <div class="mk-maker__who">
           <p class="mk-eyebrow">Creator</p>
@@ -548,7 +548,7 @@ const homePage = ({ owner, apps, media }) => {
       const r = app.ring || { accent: t.accent, slogan: app.description, lead: app.name, line: app.description, facts: [] };
       const attrs = {
         app: app.slug, name: app.name, accent: r.accent, line: r.line,
-        video: m.video?.src || "", poster: m.video?.poster || "", from: t.from, "from-dark": t.dark.from
+        video: m.video?.src || "", poster: m.video?.poster || (r.card ? `/marketingcontents/${app.slug}/${r.card}` : ""), from: t.from, "from-dark": t.dark.from
       };
       return `<article class="ring-app" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${escapeHtml(v)}"`).join(" ")}>
       <header><img src="${escapeHtml(iconSrc(app))}" alt="" width="72" height="72"><p class="ring-slogan">${escapeHtml(r.slogan)}</p><h2>${escapeHtml(app.name)}</h2></header>
@@ -1047,7 +1047,9 @@ const build = async () => {
   }
   // Third-party files are served from here, so visitors talk to no other host.
   await cp(join(publicPath, "vendor"), join(distPath, "vendor"), { recursive: true, filter: (src) => basename(src) !== ".DS_Store" });
-  site = { owner: source.owner, apps };
+  // "listed": false keeps an app that is not out yet off the home page, the menus and the sitemap; its own pages still work.
+  const listed = apps.filter((app) => app.listed !== false);
+  site = { owner: source.owner, apps: listed };
   assetVersion = createHash("sha1")
     .update(await readFile(join(publicPath, "site.css")))
     .update(await readFile(join(publicPath, "site.js")))
@@ -1090,7 +1092,7 @@ const build = async () => {
   for (const app of apps) {
     mediaBySlug[app.slug] = await resolveMedia(app);
   }
-  await writePage("", homePage({ owner: source.owner, apps, media: mediaBySlug }));
+  await writePage("", homePage({ owner: source.owner, apps: listed, media: mediaBySlug }));
 
   for (const app of apps) {
     const shots = await listScreenshots(app.slug);
@@ -1108,7 +1110,7 @@ const build = async () => {
   }
 
   const origin = source.owner.website || "https://apps.korucuk.com";
-  await writeFile(join(distPath, "sitemap.xml"), sitemap(origin, apps));
+  await writeFile(join(distPath, "sitemap.xml"), sitemap(origin, listed));
   await writeFile(join(distPath, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 
   console.log(`Built ${apps.length} app(s) into ${distPath}`);

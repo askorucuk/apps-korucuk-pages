@@ -86,6 +86,10 @@
   html[data-theme="dark"] .screen[data-app="mirror-art"] .enter{border-color:#7ff0dc;background:#2dd4bf;color:#04201d;box-shadow:0 1.5cqw 0 #0f766e}
   .screen[data-app="dailoopy"] .enter{border:0;border-radius:99px;background:#2a1b3d;color:#d9ef5b;box-shadow:0 2.4cqw 7cqw #2a1b3d55}
   html[data-theme="dark"] .screen[data-app="dailoopy"] .enter{background:#d9ef5b;color:#1a1230;box-shadow:0 2.4cqw 7cqw #0006}
+  /* Spy Night: the red "Start Game" pill from its home screen, in both themes. */
+  .screen[data-app="spy-night"] .enter{border:0;border-radius:99px;background:#e3262c;color:#fff1de;box-shadow:0 2.4cqw 7cqw #e3262c55}
+  html[data-theme="dark"] .screen[data-app="spy-night"] .enter{box-shadow:0 2.4cqw 7cqw #0008}
+  .sound[hidden]{display:none}
   /* The sound button from the old site, on the video's corner. */
   .sound{position:absolute;right:8cqw;top:137.4cqw;display:inline-flex;align-items:center;gap:1.6cqw;padding:2.3cqw 3.2cqw;border:0;border-radius:99px;cursor:pointer;font:600 4.1cqw "Plus Jakarta Sans",sans-serif;color:#fff;background:#0a0e1cb8;backdrop-filter:blur(8px);opacity:0}
   .sound svg{width:4.6cqw;height:4.6cqw}
