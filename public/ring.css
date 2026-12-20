@@ -3,6 +3,13 @@
   html[data-theme="dark"]{--ink:#f1effa;--muted:#aeadc4;--bg:#15151f;--card:#222232;--soft:#ffffff14;--tint:30%;--mix:#15151f;--shade:#00000066;color-scheme:dark}
   *{box-sizing:border-box;margin:0}
   body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+  .boot{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+  html.ring-boot .boot{opacity:1;visibility:visible;transition:none}
+  .boot img{width:64px;height:64px;animation:boot-breathe 1.8s ease-in-out infinite}
+  .boot i{width:120px;height:3px;border-radius:3px;background:var(--shade);overflow:hidden;position:relative}
+  .boot i::after{content:"";position:absolute;inset:0;width:45%;border-radius:3px;background:linear-gradient(90deg,#4f7ff0,#2fb7a0,#d9ef5b);animation:boot-slide 1.2s ease-in-out infinite}
+  @keyframes boot-breathe{50%{transform:scale(1.08);opacity:.85}}
+  @keyframes boot-slide{from{transform:translateX(-100%)}to{transform:translateX(230%)}}
   .air{position:fixed;inset:0;transition:background 1.2s;background:radial-gradient(50% 70% at 52% 45%,color-mix(in oklab,var(--accent) var(--tint),var(--mix)),var(--bg) 75%)}
   canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
   .brand{position:fixed;left:clamp(20px,4vw,56px);top:28px;font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;z-index:2}

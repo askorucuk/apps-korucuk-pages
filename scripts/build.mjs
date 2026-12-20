@@ -354,7 +354,7 @@ const policyPage = (owner, app) =>
       <h2>How We Use Information</h2>
       ${asList(app.dataUsage || defaultDataUsage(app))}
       <h2>Data Sharing</h2>
-      <p>We do not sell your personal information and do not use your data for targeted advertising. We share or process information only with service providers needed to operate ${escapeHtml(app.name)}, when you ask us to, or when required by law.</p>
+      <p>${app.sharingNote ? escapeHtml(app.sharingNote) : `We do not sell your personal information and do not use your data for targeted advertising. We share or process information only with service providers needed to operate ${escapeHtml(app.name)}, when you ask us to, or when required by law.`}</p>
       <h2>Third-Party Services</h2>
       <p>${escapeHtml(app.name)} relies on trusted third-party services to provide the app features listed below.</p>
       ${asList(app.thirdParties)}
@@ -570,13 +570,14 @@ const homePage = ({ owner, apps, media }) => {
       icon: "/korucuk-logo.svg",
       image: `${origin}${iconSrc(apps[0])}`
     })}
-    <script>document.documentElement.classList.add("ring-wait");setTimeout(function(){document.documentElement.classList.remove("ring-wait")},5000)</script>
+    <script>document.documentElement.classList.add("ring-wait","ring-boot");setTimeout(function(){document.documentElement.classList.remove("ring-wait","ring-boot")},6000)</script>
     ${FONTS}
     <link rel="stylesheet" href="/ring.css?v=${assetVersion}">
     <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
     <script type="module" src="/ring.js?v=${assetVersion}"></script>
   </head>
   <body>
+    <div class="boot" aria-hidden="true"><img src="/korucuk-logo.svg" alt="" width="64" height="64"><i></i></div>
     <div class="air"></div>
     <div class="brand"><img src="/korucuk-logo.svg" alt="">Korucuk Apps<h1 class="sr">Apps crafted for your everyday</h1></div>
     <main class="ring-list">

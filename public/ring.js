@@ -136,14 +136,16 @@ function setSound(video, button, on) {
   button.querySelector("span").textContent = on ? "Mute" : "Play with sound";
 }
 // Screen materials and their light and dark pictures.
-const skins = [], painted = new Map();
+const skins = [], painted = new Map(), pending = [];
 const paint = (app, sw, sh, island) => {
   const id = `${app.id}:${sw}:${sh}`;
   if (painted.has(id)) return painted.get(id);
   const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const skin = { material, faces: [] };
   skins.push(skin);
-  Promise.all([splash(app, false, sw, sh, island), splash(app, true, sw, sh, island)]).then((t) => {
+  const ready = Promise.all([splash(app, false, sw, sh, island), splash(app, true, sw, sh, island)]);
+  pending.push(ready);
+  ready.then((t) => {
     skin.faces = t;
     material.map = t[+isDark()];
     material.needsUpdate = true;
@@ -518,6 +520,8 @@ fromHash();
 
 const clock = new THREE.Clock(), smooth = (x) => x * x * (3 - 2 * x), lerp = THREE.MathUtils.lerp;
 let time = 0;
+// The loading cover goes once every screen is painted and a couple of frames have been drawn.
+Promise.allSettled(pending).then(() => new Promise((go) => requestAnimationFrame(() => requestAnimationFrame(go)))).then(() => root.classList.remove("ring-boot"));
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   time += dt;
