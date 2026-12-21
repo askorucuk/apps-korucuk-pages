@@ -777,7 +777,7 @@
         "iOS",
         "Android"
       ],
-      "effectiveDate": "2026-12-03",
+      "effectiveDate": "2026-12-22",
       "supportEmail": "apps-support@korucuk.com",
       "description": "Mirror Art is a mobile drawing game for practicing symmetry through free play, levels, daily challenges, leaderboards, and community challenges.",
       "category": "GameApplication",
@@ -1152,7 +1152,7 @@
         "playStore": "https://play.google.com/store/apps/details?id=com.askorucuk.mirrordraw"
       },
       "dataCollected": [
-        "Account information, such as email address, display name, authentication provider data, user ID, and session identifiers",
+        "Account information, such as email address, display name, sign-in method (email, Apple or Google), user ID, and session identifiers. If you sign in with Apple, the name you choose to share (Apple gives it to the app only the first time) and the email address you choose to share, which can be a private relay address that Apple creates for you. If you sign in with Google, your Google profile name and email address",
         "Profile and gameplay information, such as best score, total games, XP, streaks, score, grade, symmetry percentage, difficulty, elapsed time, the shape played, number of strokes, your avatar choice, references to the Coink payments for the strokes in a submitted score, and leaderboard entries",
         "Daily challenge participation, including challenge ID, score, grade, and play history for leaderboard and streak features",
         "Community challenge information you choose to submit, such as title, description, drawing stroke data, difficulty, complexity score, vote counts, play counts, and related scores",
@@ -1160,6 +1160,7 @@
         "Push notification information if you enable notifications, such as Expo push token, device platform, timezone, registration status, and notification delivery metadata",
         "Local-only app state stored on your device, such as guest play counts, cached settings and authentication flow state. Your Coink balance, level progress and subscription status are stored on our servers with your account.",
         "Purchase and subscription information, such as the products you buy (Coink packs, Mirror Art Plus), purchase dates, subscription status and period end, whether it renews, and your Coink balance and purchase history",
+        "Advertising data (from version 2.0.0): Mirror Art is free and shows ads through Google AdMob to players without Mirror Art Plus. To deliver and measure ads and prevent fraud, Google's advertising software inside the app may receive and collect your device's advertising identifier (on iPhone only if you allow tracking; the advertising ID on Android), your IP address, device, operating system and app information, and how you interact with ads (views and taps). It may also store identifiers on your device. If you watch an optional rewarded ad to earn Coink, your Mirror Art account ID is sent with the ad so that Google can confirm the ad was watched to our server, which then adds the Coink. We do not send your drawings, scores, name or email address to Google for ads or to advertisers. In the European Economic Area, the United Kingdom and Switzerland, a consent form from Google asks for your choice first, and the choice is saved on your device",
         "Diagnostic information, such as crash reports and performance data (processed by Sentry), and product-usage events used to understand how the app is used",
         "Feedback you choose to send from the app (Settings or the occasional prompt after a game), such as a 1 to 5 rating, a category, an optional message of up to 500 characters, where in the app you sent it, and your app version, platform and language. It is stored with a random install ID that is not tied to your hardware or account and, if you are signed in, with your user ID. You can send feedback without an account",
         "Limited technical data processed by Supabase, RevenueCat, Sentry, Expo, Apple, and Google platform services to operate authentication, database, purchases, diagnostics, push notification, security, and app distribution features"
@@ -1170,22 +1171,28 @@
         "Payment card or bank details (payments are handled entirely by Apple or Google; we never see them)",
         "Health or fitness information",
         "Photo library or camera content",
-        "Advertising identifiers for targeted advertising"
+        "Your drawings, scores, name or email address for advertising: we never give them to advertisers or to Google for ads (ad delivery uses only the device and advertising data described above)"
       ],
       "thirdParties": [
         "Supabase Authentication for email sign-up, email verification, sign-in, and session management",
+        "Sign in with Apple (Apple Inc.), if you choose to sign in with your Apple ID: Apple passes your name and email (or private relay address) to the app, and when you delete your account Mirror Art asks Apple to revoke the connection",
+        "Google Sign-In (Google LLC), if you choose to sign in with your Google account: Google passes your name and email address to the app",
         "Supabase Database (hosted in Tokyo, Japan) for profiles, gameplay scores, Coink balance, purchase and subscription records, daily challenges, community challenges, votes, settings, and push notification records",
         "Expo SecureStore for secure local storage of authentication tokens on your device",
         "Expo Notifications for optional daily challenge push notifications",
         "Apple App Store, Google Play Store, and related platform services for app distribution, payments and subscriptions, platform security, and app review. The app also asks the store whether a newer version is available; the store receives an ordinary web request from your device",
         "RevenueCat, Inc. to confirm store purchases and subscriptions and tell our servers what you are entitled to. RevenueCat receives your account identifier, the products you bought, purchase dates and the store receipt.",
-        "Sentry to receive error and performance diagnostics. Sentry receives only your Mirror Art user ID, not your email address or IP address."
+        "Sentry to receive error and performance diagnostics. Sentry receives only your Mirror Art user ID, not your email address or IP address.",
+        "Google AdMob and the Google User Messaging Platform (Google LLC) for ads and, in the EEA, the UK and Switzerland, the consent form. Google receives the advertising and device data described above and handles it under Google's own privacy policy (policies.google.com/privacy)",
+        "Apple's App Tracking Transparency prompt on iPhone, which controls whether the advertising identifier is shared with Google"
       ],
       "permissions": [
-        "Notifications permission, used only if you enable daily challenge notifications"
+        "Notifications permission, used only if you enable daily challenge notifications",
+        "Tracking permission (iPhone only, \"App Tracking Transparency\"): asked once before ads start. If you allow it, Google can use your advertising identifier to show ads that fit you better. If you decline, ads still appear, are not matched to your activity in other apps and websites, and the app works exactly the same. You can change your answer any time in iPhone Settings > Privacy & Security > Tracking"
       ],
       "dataUsage": [
         "To provide sign-up, sign-in, email verification, profile, and account features",
+        "To show ads to players without Mirror Art Plus, measure them, prevent ad fraud and, when you watch an optional rewarded ad, give you the Coink it earns",
         "To run free play, levels, daily challenges, leaderboards, streaks, and community challenges",
         "To save and sync your app preferences and selected settings",
         "To process scores, grades, symmetry results, XP, streaks, and leaderboard placement",
@@ -1197,13 +1204,14 @@
         "To maintain app security, prevent abuse, troubleshoot service issues, and respond to support or privacy requests"
       ],
       "retention": "We keep account, profile, settings, scores, challenge, vote, and notification records while your account remains active or as needed to provide Mirror Art. Ordinary free-play drawing strokes are processed in the app for gameplay and are not described here as a permanent backup of every drawing. Community challenge drawings you submit may be stored because they become playable challenge content. If you delete your account in Settings, Mirror Art calls its account deletion service to delete your Supabase authentication account; app records tied to that account are deleted through database relationships where technically available. Some limited records may be retained if required by law or needed for legitimate security, integrity, dispute, or operational purposes. Feedback you send is kept for as long as it is useful for improving the app. If you delete your account, your feedback is not deleted: it is disconnected from your account and stays as anonymous product feedback (it may still carry the random install ID, which is not linked to your identity). Purchase and subscription records may be kept for as long as needed for tax, fraud-prevention and refund-dispute purposes, even after you delete your account.",
-      "choices": "You can update your display name in the app where available, sign out, disable notifications in the app or system settings, delete your account from Settings when signed in, manage or cancel a subscription in your store account settings, and restore purchases in Settings. If you cannot access the app, you can request account or data deletion by contacting us at apps-support@korucuk.com. You may also request access, correction, or deletion of your personal information by email.",
+      "choices": "You can update your display name in the app where available, sign out, disable notifications in the app or system settings, delete your account from Settings when signed in, manage or cancel a subscription in your store account settings, and restore purchases in Settings. Ad choices: on iPhone use Settings > Privacy & Security > Tracking; on Android reset or delete your advertising ID in Settings > Privacy > Ads; in the EEA, the UK and Switzerland open Settings > Ad privacy choices inside the app to change your consent; Mirror Art Plus removes ads. If you cannot access the app, you can request account or data deletion by contacting us at apps-support@korucuk.com. You may also request access, correction, or deletion of your personal information by email.",
       "termsSpecific": [
         "Mirror Art is provided for entertainment, practice, and casual competition. Scores, leaderboards, streaks, XP, and challenge availability may change as the app evolves.",
         "Coink is a virtual in-app currency used to draw (each stroke costs Coink unless you have Plus or the stroke is free) and for assists, streak shields and unlocking content. Coink spent on a stroke you undo or clear is returned. It has no cash value, cannot be transferred, sold or exchanged for money, and purchased Coink are non-refundable except where the law or the store requires otherwise.",
         "If you submit community challenges, you are responsible for the title, description, and drawing data you submit. Do not submit unlawful, harmful, abusive, hateful, infringing, misleading, or otherwise inappropriate content.",
         "We may remove, reject, hide, or limit community challenge content or leaderboard activity when needed for safety, abuse prevention, app integrity, legal compliance, or platform review requirements.",
-        "Mirror Art is not intended to be a permanent archive or backup service for every drawing you create during gameplay."
+        "Mirror Art is not intended to be a permanent archive or backup service for every drawing you create during gameplay.",
+        "Mirror Art shows ads to players without Mirror Art Plus. You can earn 1 Coink by watching an optional rewarded ad; the Coink is added after Google confirms the ad was watched, and we may refuse or reverse credits obtained by abuse or automation."
       ],
       "supportTopics": [
         "Sign-up, sign-in, and email verification help",
@@ -1216,7 +1224,7 @@
         "Account deletion and privacy requests"
       ],
       "accountDeletion": {
-        "inApp": "When signed in, open Settings, go to Account, and tap Delete Account. Confirm the warning to permanently remove your account and app data. Mirror Art calls its account deletion service, signs you out locally, and removes app records tied to your account through Supabase database relationships where technically available.",
+        "inApp": "When signed in, open Settings, go to Account, and tap Delete Account. Confirm the warning to permanently remove your account and app data. Mirror Art calls its account deletion service, signs you out locally, asks Apple to revoke the connection if you signed in with Apple, and removes app records tied to your account through Supabase database relationships where technically available.",
         "dataDeleted": [
           "Your Supabase authentication account and Mirror Art profile data",
           "Settings and preferences stored for your account",
@@ -1236,6 +1244,14 @@
             "Mirror Art sells Coink (an in-app currency) and Mirror Art Plus (an auto-renewing subscription) through the Apple App Store and Google Play. You can cancel or manage Plus at any time in your Apple ID or Google Play subscription settings. Deleting your Mirror Art account does not cancel a store subscription; cancel it in the store as well.",
             "If you are a Plus member, other players see a &ldquo;Plus&rdquo; badge next to your display name on leaderboards. Nothing else about your subscription is shown to other players."
           ]
+        },
+        {
+          "heading": "Ads",
+          "paragraphs": [
+            "Mirror Art is free and shows banner and full-screen ads through Google AdMob. Mirror Art Plus members see no ads. Banners appear on most screens and a full-screen ad can appear after every second drawing; there are none on the sign-in screen or the intro tour.",
+            "On iPhone, the app asks once whether it may track you across other companies' apps and websites. Saying no does not change how the app works; ads still appear but are less tailored. In the European Economic Area, the United Kingdom and Switzerland, Google first shows a consent form; you can change your choice at any time in Settings > Ad privacy choices.",
+            "You can also watch an optional rewarded ad to earn 1 Coink. The ad is verified by Google and our server adds the Coink to your account."
+          ]
         }
       ],
       "termsSections": [
@@ -1251,7 +1267,7 @@
       "kvkkNotice": {
         "title": "KVKK Aydınlatma Metni",
         "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Mirror Art için aydınlatma metni.",
-        "effectiveDate": "2026-12-03",
+        "effectiveDate": "2026-12-22",
         "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Mirror Art uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
         "sections": [
           {
@@ -1265,20 +1281,22 @@
             "items": [
               "<strong>Kimlik:</strong> görünen ad",
               "<strong>İletişim:</strong> e-posta adresi",
-              "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları",
+              "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları, giriş yöntemi (e-posta, Apple veya Google). Apple ile girerseniz paylaşmayı seçtiğiniz ad ve e-posta (Apple'ın oluşturduğu gizli aktarma adresi olabilir); Google ile girerseniz Google profil adınız ve e-posta adresiniz",
               "<strong>Oyun verisi:</strong> skorlar, notlar, simetri yüzdesi, süre, zorluk, çizilen şekil, çizgi sayısı, avatar seçimi, günlük görev katılımı, seri, XP, seviye ilerlemesi, sıralama kayıtları ve ayarlarınız (düzen, renk, ses, dil gibi)",
               "<strong>Topluluk içeriği:</strong> yayınladığınız çizimler, başlık ve açıklamaları, verdiğiniz oylar ve yaptığınız şikâyetler",
               "<strong>Satın alma ve abonelik:</strong> satın aldığınız ürünler (Coink paketleri, Mirror Art Plus), satın alma tarihi, abonelik durumu ve bitiş tarihi, Coink bakiyesi ve hareket geçmişi, skorla birlikte gönderilen çizgi ödeme referansları. Kart veya banka bilgileriniz işlenmez; ödemeyi Apple veya Google alır.",
               "<strong>İşlem güvenliği ve kullanım:</strong> uygulama kurulumuna özgü rastgele cihaz kimliği, uygulama sürümü, platform, ürün kullanım olayları, hata ve çökme kayıtları (kullanıcı kimliği ile; e-posta ve IP adresi hata raporlamaya gönderilmez)",
               "<strong>Geri bildirim:</strong> uygulamadan (Ayarlar veya oyun sonrası ara sıra çıkan kart) gönderdiğiniz 1-5 puan, kategori (sorun, fikir, diğer), en fazla 500 karakterlik isteğe bağlı mesaj, nereden gönderdiğiniz, uygulama sürümü, platform ve dil. Rastgele cihaz kimliğiyle, giriş yaptıysanız kullanıcı kimliğinizle birlikte saklanır. Hesap açmadan da gönderebilirsiniz.",
               "<strong>Bildirim:</strong> anlık bildirim jetonu, platform ve saat dilimi (yalnızca bildirimleri açarsanız)",
-              "Konum, rehber, fotoğraf veya kamera, sağlık verisi ve reklam kimliği işlenmez."
+              "<strong>Reklam verisi (2.0.0 sürümünden itibaren):</strong> Mirror Art ücretsizdir ve Mirror Art Plus üyesi olmayan oyunculara Google AdMob üzerinden reklam gösterir. Google'ın uygulamadaki reklam yazılımı; cihazınızın reklam kimliğini (iPhone'da yalnızca izlemeye izin verirseniz; Android'de reklam kimliği), IP adresinizi, cihaz, işletim sistemi ve uygulama bilgilerini ve reklamlarla etkileşiminizi (görüntüleme, dokunma) işleyebilir. İsteğe bağlı ödüllü reklam izlerseniz, reklamın izlendiğini doğrulayabilmesi için hesap kimliğiniz Google'a iletilir. Çizimleriniz, skorlarınız, adınız veya e-postanız reklam amacıyla Google'a veya reklamverenlere verilmez.",
+              "Konum, rehber, fotoğraf veya kamera ve sağlık verisi işlenmez."
             ]
           },
           {
             "heading": "3. Kişisel Verilerin İşlenme Amaçları",
             "items": [
               "Uygulamanın sunulması; hesap oluşturma, giriş, e-posta doğrulama ve profil yönetimi",
+              "Ücretsiz oyunculara reklam gösterilmesi, reklamların ölçülmesi ve reklam sahtekârlığının önlenmesi; isteğe bağlı ödüllü reklam karşılığı Coink verilmesi",
               "Skorların, sıralamaların, günlük görevlerin, serilerin ve topluluk özelliklerinin çalıştırılması",
               "Coink ve Plus satın alımlarının doğrulanması, bakiye ve abonelik durumunun yönetilmesi, mükerrer veya hileli işlemlerin önlenmesi",
               "Topluluk içeriğinin denetlenmesi ve şikâyetlerin ele alınması",
@@ -1297,18 +1315,21 @@
               "Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c): hesabınızın ve oyun özelliklerinin sunulması, satın aldığınız ürünlerin size tanımlanması",
               "İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için zorunlu olması (m.5/2-f): güvenlik, kötüye kullanımın önlenmesi, hata tespiti ve giderilmesi, topluluk içeriğinin denetimi",
               "Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç) ve bir hakkın tesisi, kullanılması veya korunması (m.5/2-e): vergi ve muhasebe kayıtları, uyuşmazlıkların çözümü",
+              "Açık rıza (m.5/1): iPhone'daki izleme izni ve AB, Birleşik Krallık ve İsviçre'de Google'ın gösterdiği reklam onay formu. Tercihinizi istediğiniz zaman Ayarlar → Reklam gizlilik seçenekleri'nden veya iPhone Ayarlar → Gizlilik ve Güvenlik → İzleme bölümünden değiştirebilirsiniz.",
               "Açık rıza (m.5/1): anlık bildirimler. Cihaz izni ve uygulama ayarı sizin tercihinizdir; istediğiniz zaman kapatabilirsiniz."
             ]
           },
           {
             "heading": "5. Kişisel Verilerin Aktarılması",
             "paragraphs": [
-              "Kişisel verileriniz satılmaz ve reklam amacıyla paylaşılmaz. Uygulamanın çalışması için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır:"
+              "Kişisel verileriniz satılmaz. Reklam gösterimi dışında reklam amacıyla paylaşılmaz; reklamlar için yalnızca aşağıda belirtilen veriler Google'a ulaşır. Uygulamanın çalışması için yalnızca aşağıdaki hizmet sağlayıcılarla işlenir veya paylaşılır:"
             ],
             "items": [
               "Supabase: kimlik doğrulama ve veritabanı (hesap, oyun, topluluk ve satın alma kayıtlarının saklanması)",
+              "Apple (Apple ile giriş) ve Google (Google ile giriş): seçtiğiniz giriş yöntemine göre ad ve e-posta bilgisinin uygulamaya aktarılması; hesabı sildiğinizde Apple bağlantısının iptali",
               "RevenueCat, Inc.: mağaza satın alımlarının ve aboneliğin doğrulanması (kullanıcı kimliği, ürün, tarih, mağaza makbuzu)",
               "Sentry (Functional Software, Inc.): çökme ve hata raporlama",
+              "Google AdMob ve Google User Messaging Platform (Google LLC): reklam gösterimi, ölçümü ve AB/Birleşik Krallık/İsviçre'deki onay formu. Google, reklam ve cihaz verilerini kendi gizlilik politikası kapsamında işler.",
               "Expo: anlık bildirimlerin iletilmesi (yalnızca bildirimleri açarsanız)",
               "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve abonelik işlemleri, yeni sürüm olup olmadığının sorulması",
               "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
@@ -1356,7 +1377,7 @@
       "kvkkNoticeEn": {
         "title": "KVKK Notice (Turkish Law No. 6698)",
         "description": "Disclosure notice for Mirror Art under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
-        "effectiveDate": "2026-12-03",
+        "effectiveDate": "2026-12-22",
         "intro": "This notice explains how your personal data is processed when you use Mirror Art, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
         "sections": [
           {
@@ -1370,20 +1391,22 @@
             "items": [
               "<strong>Identity:</strong> display name",
               "<strong>Contact:</strong> email address",
-              "<strong>Account and session:</strong> user ID, session information, authentication records",
+              "<strong>Account and session:</strong> user ID, session information, authentication records, sign-in method (email, Apple or Google). If you sign in with Apple, the name and email you choose to share (which can be a private relay address created by Apple); if you sign in with Google, your Google profile name and email address",
               "<strong>Game data:</strong> scores, grades, symmetry percentage, time, difficulty, shape played, number of strokes, avatar choice, Daily Challenge participation, streak, XP, level progress, leaderboard records and your settings (layout, colour, sound, language)",
               "<strong>Community content:</strong> drawings you publish, their titles and descriptions, the votes you cast and the reports you make",
               "<strong>Purchases and subscription:</strong> products you buy (Coink packs, Mirror Art Plus), purchase date, subscription status and end date, Coink balance and history, and the stroke payment references sent with a score. Card or bank details are not processed; Apple or Google takes the payment.",
               "<strong>Security and usage:</strong> a random per-install device ID, app version, platform, product usage events, error and crash reports (with a user ID; email and IP address are not sent to error reporting)",
               "<strong>Feedback:</strong> the 1-5 rating, category (problem, idea, other), optional message of up to 500 characters, where you sent it from, app version, platform and language, when you send feedback from the app (Settings or the occasional prompt after a game). It is stored with a random device ID and, if you are signed in, your user ID. You can send feedback without an account.",
               "<strong>Notifications:</strong> push token, platform and time zone (only if you turn notifications on)",
-              "Location, contacts, photos or camera, health data and advertising identifiers are not processed."
+              "<strong>Advertising data (from version 2.0.0):</strong> Mirror Art is free and shows ads through Google AdMob to players without Mirror Art Plus. Google's advertising software in the app may process your device's advertising identifier (on iPhone only if you allow tracking; the advertising ID on Android), IP address, device, operating system and app information, and how you interact with ads (views, taps). If you watch an optional rewarded ad, your account ID is sent to Google so it can confirm the ad was watched. Your drawings, scores, name or email are not given to Google or advertisers for advertising.",
+              "Location, contacts, photos or camera and health data are not processed."
             ]
           },
           {
             "heading": "3. Purposes of Processing",
             "items": [
               "Providing the app: account creation, sign-in, email verification and profile management",
+              "Showing ads to free players, measuring them and preventing ad fraud; giving Coink for an optional rewarded ad",
               "Running scores, leaderboards, Daily Challenges, streaks and community features",
               "Verifying Coink and Plus purchases, managing balance and subscription status, preventing duplicate or fraudulent transactions",
               "Moderating community content and handling reports",
@@ -1402,18 +1425,21 @@
               "Necessary for the conclusion or performance of a contract (Art. 5/2-c): providing your account and game features, assigning purchased products to you",
               "Legitimate interests of the controller, without harming your fundamental rights (Art. 5/2-f): security, abuse prevention, error detection and fixing, community moderation",
               "Compliance with a legal obligation (Art. 5/2-ç) and establishment, exercise or protection of a right (Art. 5/2-e): tax and accounting records, resolving disputes",
+              "Explicit consent (Art. 5/1): the tracking permission on iPhone and the ad consent form Google shows in the EEA, the UK and Switzerland. You can change your choice at any time in Settings → Ad privacy choices or in iPhone Settings → Privacy & Security → Tracking.",
               "Explicit consent (Art. 5/1): push notifications. The device permission and the in-app setting are your choice; you can turn them off at any time."
             ]
           },
           {
             "heading": "5. Transfer of Personal Data",
             "paragraphs": [
-              "Your personal data is not sold or shared for advertising. It is processed by, or shared only with, the following service providers so the app can work:"
+              "Your personal data is not sold. It is not shared for advertising other than the data described here that reaches Google so ads can be shown. It is processed by, or shared only with, the following service providers so the app can work:"
             ],
             "items": [
               "Supabase: authentication and database (storing account, game, community and purchase records)",
+              "Apple (Sign in with Apple) and Google (Google Sign-In): passing your name and email to the app, depending on the method you choose; revoking the Apple connection when you delete your account",
               "RevenueCat, Inc.: verifying store purchases and subscriptions (user ID, product, date, store receipt)",
               "Sentry (Functional Software, Inc.): crash and error reporting",
+              "Google AdMob and the Google User Messaging Platform (Google LLC): showing and measuring ads and the consent form in the EEA, the UK and Switzerland. Google handles ad and device data under its own privacy policy.",
               "Expo: delivering push notifications (only if you turn them on)",
               "Apple App Store and Google Play: app distribution, payments and subscriptions, and checking whether a newer version is available",
               "Authorised public bodies: only where there is a legal obligation"
@@ -1683,7 +1709,7 @@
       },
       "storeStatus": "in-review",
       "dataCollected": [
-        "Account information: email address, display name, chosen avatar, language and theme preference, and a unique user ID. The email address must be confirmed before the app can be used. If you sign in with Apple or Google, we also receive from that provider the sign-in method, an account identifier, your email address (for Apple, possibly a private relay address if you choose Hide My Email) and, if you allow it, your name. We never receive your Apple or Google password",
+        "Account information: email address, display name, chosen avatar, language and theme preference, a unique user ID, and the time you accepted the terms at sign-up with the version of the texts. The email address must be confirmed before the app can be used. If you sign in with Apple or Google, we also receive from that provider the sign-in method, an account identifier, your email address (for Apple, possibly a private relay address if you choose Hide My Email) and, if you allow it, your name. We never receive your Apple or Google password",
         "Sex (female, male or prefer not to say), asked only when you add a cycle routine and saved in your profile with that routine. You can choose not to say",
         "Routine content you create: routine names, schedules, goals, reminder settings and notes",
         "Records you make: water amounts, sleep, steps, calories, meals, a daily mood (1 to 5), and items you write in your book",
@@ -1861,7 +1887,7 @@
               "<strong>Kimlik:</strong> görünen ad, seçtiğiniz avatar",
               "<strong>Cinsiyet:</strong> yalnızca döngü rutini eklerken sorulur (kadın, erkek veya belirtmek istemiyorum) ve rutini kaydettiğinizde profilinize yazılır",
               "<strong>İletişim:</strong> e-posta adresi (onaylanması gerekir)",
-              "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları, dil ve tema tercihi",
+              "<strong>Hesap ve oturum:</strong> kullanıcı kimliği, oturum bilgisi, kimlik doğrulama kayıtları, dil ve tema tercihi, kayıt sırasında koşulları kabul ettiğiniz zaman ve metin sürümü",
               "<strong>Rutinler ve kayıtlar:</strong> oluşturduğunuz rutinler, saatler, hedefler, hatırlatma ayarları ve notlar; su, uyku, adım, kalori ve öğün kayıtları; günlük ruh haliniz; ajandanıza yazdığınız öğeler",
               "<strong>Sağlık verisi (özel nitelikli kişisel veri):</strong> yalnızca eklemeyi seçtiğiniz rutinler için dışkı rengi ve kıvamı, idrar rengi ve miktarı, adet, akış, belirti ve akıntı kayıtları ile ilaç adı, dozu, saatleri ve alındı bilgisi",
               "<strong>İşlem güvenliği ve hata:</strong> uygulama sürümü, cihaz modeli ve işletim sistemi, hata ve çökme türü (kullanıcı kimliği, e-posta, ileti metni veya kayıt içeriği hata raporlamaya gönderilmez)",
@@ -1971,7 +1997,7 @@
               "<strong>Identity:</strong> display name, chosen avatar",
               "<strong>Sex:</strong> asked only when you add a cycle routine (female, male or prefer not to say) and written to your profile when you save the routine",
               "<strong>Contact:</strong> email address (must be confirmed)",
-              "<strong>Account and session:</strong> user ID, session information, authentication records, language and theme preference",
+              "<strong>Account and session:</strong> user ID, session information, authentication records, language and theme preference, and the time you accepted the terms at sign-up and the version of the texts",
               "<strong>Routines and records:</strong> routines, schedules, goals, reminder settings and notes you create; water, sleep, steps, calories and meal records; your daily mood; items you write in your book",
               "<strong>Health data (special category):</strong> only for the routines you choose to add: stool color and consistency, urine color and amount, period, flow, symptom and discharge records, and medicine name, dose, times and taken status",
               "<strong>Security and errors:</strong> app version, device model and operating system, type of error or crash (no user ID, email, message text or record contents are sent to error reporting)",
