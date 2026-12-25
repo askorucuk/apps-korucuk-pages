@@ -11,6 +11,8 @@ https://apps.korucuk.com/<app-slug>/terms/
 https://apps.korucuk.com/<app-slug>/support/
 https://apps.korucuk.com/<app-slug>/referrer/   (old /referer/ redirects here)
 https://apps.korucuk.com/<app-slug>/account-deletion/
+https://apps.korucuk.com/<app-slug>/get/        (opens the right store for the device; QR code target)
+https://apps.korucuk.com/share/<appslug>/       (same, short link; slug without dashes, published apps only)
 ```
 
 ## Add or Update an App

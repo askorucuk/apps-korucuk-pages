@@ -1098,7 +1098,11 @@ const build = async () => {
     const shots = await listScreenshots(app.slug);
     const media = mediaBySlug[app.slug];
     await writePage(app.slug, marketingPage(source.owner, app, shots, media));
-    if (isPublished(app)) await writePage(`${app.slug}/get`, storeRedirect(app));
+    if (isPublished(app)) {
+      await writePage(`${app.slug}/get`, storeRedirect(app));
+      // Short address to share by hand: /share/mirrorart, /share/swipetodos.
+      await writePage(`share/${app.slug.replaceAll("-", "")}`, storeRedirect(app));
+    }
     await writePage(`${app.slug}/policy`, legacyRedirect(`/${app.slug}/privacy/`));
     await writePage(`${app.slug}/privacy`, policyPage(source.owner, app));
     await writePage(`${app.slug}/terms`, termsPage(source.owner, app));
