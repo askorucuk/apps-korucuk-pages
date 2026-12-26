@@ -293,7 +293,7 @@
         "headline": "One task at a time."
       },
       "storeLinks": {
-        "appStore": "https://apps.apple.com/tr/app/swipe-todos/id6812285250",
+        "appStore": "https://apps.apple.com/app/id6812285250",
         "playStore": "https://play.google.com/store/apps/details?id=com.swipetodos.app"
       },
       "dataCollected": [
@@ -932,7 +932,7 @@
                 "body": "Built with accessibility in mind: screen-reader labels, high-contrast colours, Reduce Motion support and 44-point touch targets."
               }
             ],
-            "outro": "<p><em>Suitable for ages 13 and up. No violence, no chat, no ads.</em></p>",
+            "outro": "<p><em>Suitable for ages 13 and up. No violence, no chat. Free with ads; Mirror Art Plus removes them.</em></p>",
             "stage": [
               "promo:01-drawing-area.png"
             ]
@@ -1080,11 +1080,11 @@
             "cards": [
               {
                 "title": "Coink",
-                "body": "Every stroke you draw costs 1 Coink; undone and cleared strokes are refunded, and your first Daily try each day is free. Coink also pays for assists and streak shields. Collect it with daily visits (3 Coink a day) and streaks, or get an optional pack in the store."
+                "body": "Every stroke you draw costs 1 Coink; undone and cleared strokes are refunded, and your first Daily try each day is free. Coink also pays for assists and streak shields. Collect it with daily visits (3 Coink a day) and streaks, watch a short ad for 1 Coink, or get an optional pack in the store."
               },
               {
                 "title": "Mirror Art Plus",
-                "body": "Unlimited drawing with no Coink per stroke, progress statistics, 8 extra avatar moods, every Challenge world open from day one, 60 Coink and 2 shields every month, extra colours and a Plus badge. Yearly includes a 7-day free trial. Cancel any time in your store settings."
+                "body": "Unlimited drawing with no Coink per stroke, no ads, progress statistics, 8 extra avatar moods, every Challenge world open from day one, 60 Coink and 2 shields every month, extra colours and a Plus badge. Yearly includes a 7-day free trial. Cancel any time in your store settings."
               }
             ],
             "outro": "<p><small>Prices are shown in the store. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. See <a href=\"/mirror-art/terms/\">Terms</a> and <a href=\"/mirror-art/privacy/\">Privacy</a>.</small></p>",
@@ -2276,7 +2276,7 @@
         "headline": "Everyone knows. Except one."
       },
       "storeLinks": {
-        "appStore": "#",
+        "appStore": "https://apps.apple.com/app/id6849871264",
         "playStore": "#"
       },
       "dataCollected": [

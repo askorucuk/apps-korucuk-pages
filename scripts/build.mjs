@@ -614,12 +614,14 @@ const storeBadges = (app) => {
   const pending = STORES.filter((store) => link(store) === "#").map((store) => store.name);
   const badges = STORES.map((store) => {
     const review = isInReview(app) && link(store) === "#";
+    // Live in one store only: the other badge says so instead of being a dead link.
+    const soon = !review && link(store) === "#" && pending.length < STORES.length;
     const inner = `<img class="store-badge__icon${store.iconClass}" src="/badges/${store.icon}.svg" alt="" aria-hidden="true">
       <span class="store-badge__text">
-        <span class="store-badge__caption">${review ? "In review" : store.caption}</span>
+        <span class="store-badge__caption">${review ? "In review" : soon ? "Coming soon" : store.caption}</span>
         <span class="store-badge__title">${store.name}</span>
       </span>`;
-    return review
+    return review || soon
       ? `<span class="store-badge store-badge--review">
       ${inner}
     </span>`
@@ -631,7 +633,9 @@ const storeBadges = (app) => {
   if (pending.length) {
     note = isInReview(app)
       ? `${escapeHtml(app.name)} is in review on ${pending.map((name) => (name === "App Store" ? "the App Store" : name)).join(" and ")}. Download ${pending.length > 1 ? "links appear" : "link appears"} once it is approved.`
-      : `${pending.join(" and ")} ${pending.length > 1 ? "links" : "link"} will become active once the app is launched.`;
+      : pending.length < STORES.length
+        ? `${escapeHtml(app.name)} is coming to ${pending.join(" and ")}.`
+        : `${pending.join(" and ")} links will become active once the app is launched.`;
   }
   return `<div class="store-badges">
     ${badges}
