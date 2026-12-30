@@ -56,6 +56,14 @@ Each app's base URL (`/<slug>/`) is its marketing page. Assets live in three pla
 | `public/screenshots/<slug>/` | In-app screens, named `1.png`, `2.png`, ... (App Views carousel) |
 | `public/icons/<slug>.png` | App icon (hero, favicon, social image fallback) |
 
+### Promo Images
+
+Drop portrait images (1320x2868 store images work well; `.webp` about 1000 px wide keeps the page light) into `public/marketingcontents/<slug>/promo/` and build. They appear as an "In pictures" carousel under the hero, in file-name order (`1-swap.webp`, `2-clue.webp`, ...). No folder, no section. Optional texts:
+
+```json
+"marketing": { "promo": { "eyebrow": "At a glance", "heading": "...", "titles": { "1-swap.webp": "Alt text" } } }
+```
+
 Every page (home, marketing, policy, terms, support, account deletion, referrer) shares one shell: top bar, per-app theme, and footer. Styles live in `public/site.css`, behavior in `public/site.js`.
 
 Dark mode follows the system setting and can be toggled from the top bar (the choice is remembered). Each app supplies both palettes under `theme` / `theme.dark`.
@@ -89,6 +97,8 @@ In `src/apps.json`, per app:
 - `inside` (optional) is a featured block right below the ribbon: a phone-framed gameplay video (`video.file`, `video.poster`), a bullet list (`html`), and a large carousel of store-style screens (`screens: [{ file, title }]`, portrait 1290x2796 works well). Files live in `marketingcontents/<slug>/`.
 - `chapters[0]` renders first, then the App Views carousel, then the rest.
 - Missing media files are skipped, so an app with an empty folder still renders (hero shows the large icon).
+- `storeStatus`: `"coming-soon"` before the app is sent to the stores, `"in-review"` while it is reviewed. Remove it once both `storeLinks` are filled in; `/get/`, `/share/` and the QR code then appear by themselves.
+- `"listed": false` on an app keeps it off the home page, the menus and the sitemap; its own pages still work.
 - The build also writes `sitemap.xml` and `robots.txt`.
 
 ## GitHub Pages Setup

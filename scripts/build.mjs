@@ -32,6 +32,24 @@ const listScreenshots = async (slug) => {
   }
 };
 
+// Promo images: every image in marketingcontents/<slug>/promo/ is shown, in file-name order.
+// "3-one-wrong-clue.png" gets the alt text "One wrong clue" unless marketing.promo.titles names it.
+const listPromos = async (app) => {
+  const dir = join(marketingSrc, app.slug, "promo");
+  const titles = app.marketing?.promo?.titles || {};
+  const files = await readdir(dir).catch(() => []);
+  return files
+    .filter((f) => IMAGE_EXTS.has(extname(f).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .map((f) => {
+      const words = basename(f, extname(f)).replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim();
+      return {
+        src: `/marketingcontents/${app.slug}/promo/${encodeURIComponent(f)}`,
+        alt: titles[f] || (words ? words[0].toUpperCase() + words.slice(1) : `${app.name} promo image`)
+      };
+    });
+};
+
 const escapeHtml = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -608,6 +626,8 @@ const STORES = [
 ];
 
 const isInReview = (app) => app.storeStatus === "in-review";
+// Not sent to the stores yet: the pages are up, the badges say "Coming soon".
+const isComingSoon = (app) => app.storeStatus === "coming-soon";
 
 const storeBadges = (app) => {
   const link = (store) => app.storeLinks?.[store.key] || "#";
@@ -615,7 +635,7 @@ const storeBadges = (app) => {
   const badges = STORES.map((store) => {
     const review = isInReview(app) && link(store) === "#";
     // Live in one store only: the other badge says so instead of being a dead link.
-    const soon = !review && link(store) === "#" && pending.length < STORES.length;
+    const soon = !review && link(store) === "#" && (isComingSoon(app) || pending.length < STORES.length);
     const inner = `<img class="store-badge__icon${store.iconClass}" src="/badges/${store.icon}.svg" alt="" aria-hidden="true">
       <span class="store-badge__text">
         <span class="store-badge__caption">${review ? "In review" : soon ? "Coming soon" : store.caption}</span>
@@ -633,8 +653,8 @@ const storeBadges = (app) => {
   if (pending.length) {
     note = isInReview(app)
       ? `${escapeHtml(app.name)} is in review on ${pending.map((name) => (name === "App Store" ? "the App Store" : name)).join(" and ")}. Download ${pending.length > 1 ? "links appear" : "link appears"} once it is approved.`
-      : pending.length < STORES.length
-        ? `${escapeHtml(app.name)} is coming to ${pending.join(" and ")}.`
+      : pending.length < STORES.length || isComingSoon(app)
+        ? `${escapeHtml(app.name)} is coming to ${pending.map((name) => (name === "App Store" ? "the App Store" : name)).join(" and ")}.`
         : `${pending.join(" and ")} links will become active once the app is launched.`;
   }
   return `<div class="store-badges">
@@ -646,7 +666,7 @@ const storeBadges = (app) => {
 const chevron = (path) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 
-const gallery = (shots, { tall = false } = {}) => {
+const gallery = (shots, { tall = false, label = "App views" } = {}) => {
   if (!shots.length) return "";
   const slides = shots
     .map((shot, i) => {
@@ -659,7 +679,7 @@ const gallery = (shots, { tall = false } = {}) => {
         </figure>`;
     })
     .join("");
-  return `<div class="gallery gallery--coverflow${tall ? " gallery--tall" : ""}" data-count="${shots.length}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="App views">
+  return `<div class="gallery gallery--coverflow${tall ? " gallery--tall" : ""}" data-count="${shots.length}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(label)}">
     <button class="gallery__nav gallery__nav--prev" type="button" aria-label="Previous view">${chevron("m14.5 5.5-6.5 6.5 6.5 6.5")}</button>
     <div class="gallery__viewport">
       <div class="gallery__track">${slides}</div>
@@ -739,7 +759,7 @@ const resolveMedia = async (app) => {
     if (insVideo || screens.length) inside = { ...ins, video: insVideo, screens };
   }
 
-  return { video, chapters, card, inside };
+  return { video, chapters, card, inside, promos: await listPromos(app) };
 };
 
 const soundIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>`;
@@ -905,15 +925,20 @@ const downloadCard = (owner, app) => {
   const published = isPublished(app);
   const head = `<img class="mk-get__icon" src="${escapeHtml(iconSrc(app))}" alt="" width="76" height="76">`;
 
-  if (isInReview(app) && !published) {
+  if ((isInReview(app) || isComingSoon(app)) && !published) {
+    const inReview = isInReview(app);
+    const status = inReview
+      ? "It is in review on the App Store and Google Play; download links appear once it is approved."
+      : "It is on its way to the App Store and Google Play; download links appear on launch day.";
     return `<div class="mk-get mk-get--review">
         ${head}
         <div class="mk-get__text">
           <h2>${escapeHtml(app.name)} is almost here</h2>
-          <p>Built for ${escapeHtml(app.platforms.join(" and "))}. It is in review on the App Store and Google Play; download links appear once it is approved.</p>
+          <p>Built for ${escapeHtml(app.platforms.join(" and "))}. ${status}</p>
           <ol class="mk-status" aria-label="Release status">
-            <li class="is-done">Built</li>
-            <li class="is-now" aria-current="step">In review</li>
+            ${inReview ? `<li class="is-done">Built</li>
+            <li class="is-now" aria-current="step">In review</li>` : `<li class="is-now" aria-current="step">Final checks</li>
+            <li>In review</li>`}
             <li>Live</li>
           </ol>
         </div>
@@ -977,7 +1002,19 @@ const marketingPage = (owner, app, shots, media) => {
       </section>`
     : "";
 
+  const promo = m.promo || {};
+  const promos = media.promos.length
+    ? `<section class="mk-views mk-wrap" id="promo">
+        <div class="mk-head mk-stagger" style="text-align:center;max-width:760px;margin:0 auto 32px">
+          <p class="mk-eyebrow">${escapeHtml(promo.eyebrow || "At a glance")}</p>
+          <h2 class="mk-section__title">${escapeHtml(promo.heading || `${app.name} in pictures`)}</h2>
+        </div>
+        <div data-reveal>${gallery(media.promos, { tall: true, label: `${app.name} promo images` })}</div>
+      </section>`
+    : "";
+
   const railItems = [
+    ...(media.promos.length ? [{ id: "promo", label: "In pictures" }] : []),
     ...steps.map((c, i) => ({ id: c.id || `chapter-${i + 1}`, label: c.eyebrow || c.heading })),
     ...(shots.length ? [{ id: "app-views", label: "App Views" }] : []),
     { id: "download", label: "Download" }
@@ -996,6 +1033,8 @@ const marketingPage = (owner, app, shots, media) => {
       </div>
       ${heroMedia}
     </section>
+
+    ${promos}
 
     <section class="mk-story mk-wrap">
       <div class="mk-story__steps">

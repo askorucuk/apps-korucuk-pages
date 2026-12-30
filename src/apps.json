@@ -2567,6 +2567,524 @@
           }
         ]
       }
+    },
+    {
+      "slug": "curiozzle",
+      "name": "Curiozzle",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "effectiveDate": "2027-01-15",
+      "supportEmail": "apps-support@korucuk.com",
+      "description": "Curiozzle is a calm daily logic puzzle. Two curios have swapped places; the clues know the right order. A new drawer opens every day.",
+      "category": "GameApplication",
+      "theme": {
+        "accent": "#6A35E0",
+        "ink": "#332D48",
+        "from": "#FAF8FF",
+        "to": "#EBE3FF",
+        "dark": {
+          "accent": "#BFA6FF",
+          "on": "#1D1145",
+          "deep": "#17122A",
+          "from": "#221A3D",
+          "to": "#332A55",
+          "bg": "#17122A",
+          "card": "#241D3D"
+        }
+      },
+      "ring": {
+        "accent": "#6A35E0",
+        "slogan": "A new puzzle every day.",
+        "lead": "Two things swapped. *Put them back.*",
+        "line": "A calm logic puzzle with a new drawer every day.",
+        "facts": [
+          {
+            "art": "swipe",
+            "title": "Swap two",
+            "text": "Tap or drag. That is the whole game."
+          },
+          {
+            "art": "calendar",
+            "title": "One a day",
+            "text": "Thirteen drawers, a year of puzzles."
+          },
+          {
+            "art": "spark",
+            "title": "One answer",
+            "text": "You can always reason it out."
+          }
+        ],
+        "card": "feature-graphic.png"
+      },
+      "marketing": {
+        "promo": {
+          "eyebrow": "At a glance",
+          "heading": "One swap at a time",
+          "titles": {
+            "1-swap.webp": "Two things swapped. Find them. A shelf of six curios with three clues below it.",
+            "2-clue.webp": "Tap a clue, see it on the shelf. The curios a clue speaks about light up.",
+            "3-sunday.webp": "On Sundays, one clue is wrong. Four clues from four people.",
+            "4-today.webp": "A new puzzle every day. The home page with today’s puzzle and the week.",
+            "5-picture-rows.webp": "Picture rows, no reading needed. Four toys and clues made of pictures.",
+            "6-photograph.webp": "Piece by piece, one photograph. Ten of thirteen pieces found."
+          }
+        },
+        "headline": "Two things swapped. Put them back.",
+        "card": "feature-graphic.png",
+        "tagline": "Open today’s puzzle, read a few short clues and swap the right two. Every puzzle has exactly one answer, and you can reach it by thinking.",
+        "ribbon": [
+          "Daily puzzle",
+          "Logic",
+          "Works offline",
+          "No subscription",
+          "No account needed",
+          "English & Turkish"
+        ],
+        "chapters": [
+          {
+            "id": "about",
+            "eyebrow": "What is Curiozzle?",
+            "heading": "A shelf that never stays in order",
+            "stage": [
+              "screen:1.webp"
+            ],
+            "html": "<p>Every day brings one shelf of curios. Two of them have changed places, and a handful of clues tell you how they stood before. Find the two and swap them.</p><p>It takes a few minutes. There is no clock and nothing to lose.</p>"
+          },
+          {
+            "id": "week",
+            "eyebrow": "A week",
+            "heading": "Easy on Monday, trickier on Sunday",
+            "stage": [
+              "screen:2.webp"
+            ],
+            "cards": [
+              {
+                "title": "One swap",
+                "body": "Monday to Thursday, two curios have changed places. Read, think, swap.",
+                "shot": "screen:1.webp"
+              },
+              {
+                "title": "Two swaps",
+                "body": "On Friday and Saturday, two pairs are out of place.",
+                "shot": "screen:7.webp"
+              },
+              {
+                "title": "One wrong clue",
+                "body": "On Sundays one of the clues is wrong. Find it, too.",
+                "shot": "screen:3.webp"
+              }
+            ]
+          },
+          {
+            "id": "cabinet",
+            "eyebrow": "The drawers",
+            "heading": "Thirteen drawers and one photograph",
+            "stage": [
+              "screen:4.webp"
+            ],
+            "cards": [
+              {
+                "title": "A drawer a week",
+                "body": "Bakery, harbour, watchmaker, theatre: each drawer has its own curios.",
+                "shot": "screen:4.webp"
+              },
+              {
+                "title": "A piece every Sunday",
+                "body": "Collect thirteen pieces and finish the photograph.",
+                "shot": "screen:6.webp"
+              }
+            ]
+          },
+          {
+            "id": "rows",
+            "eyebrow": "Picture rows",
+            "heading": "No reading needed",
+            "stage": [
+              "screen:5.webp"
+            ],
+            "html": "<p>Ninety-six short puzzles whose clues are pictures. Move the toys until every picture is true. The clues can also be read aloud.</p>"
+          },
+          {
+            "id": "fair",
+            "eyebrow": "Fair",
+            "heading": "One price, everything open",
+            "stage": [
+              "screen:4.webp"
+            ],
+            "cards": [
+              {
+                "title": "Pay once",
+                "body": "You buy Curiozzle in the store. There are no in-app purchases and no subscription.",
+                "shot": "screen:4.webp"
+              },
+              {
+                "title": "Everything included",
+                "body": "Every past drawer, all picture rows and endless extra puzzles are open from the start.",
+                "shot": "screen:5.webp"
+              },
+              {
+                "title": "No ads in your way",
+                "body": "An ad is only shown if you choose to watch one to add a bonus puzzle. It never locks anything.",
+                "shot": "screen:2.webp"
+              }
+            ]
+          }
+        ]
+      },
+      "storeLinks": {
+        "appStore": "#",
+        "playStore": "#"
+      },
+      "storeStatus": "coming-soon",
+      "dataCollected": [
+        "If you choose to create an account: a user ID and your email address. With email sign-up you also choose a password, which Google Firebase keeps only in encrypted (hashed) form; we never see it. With Apple or Google we receive the address they pass on (with Apple you can hide it). Google also passes on your name and the address of your profile photo; we do not show or use them",
+        "If you are signed in: your puzzle results, meaning the puzzle, the number of tries and hints, whether you solved it and the day; and the list of bonus puzzles you earned",
+        "Only if you turn on the daily reminder: a push token (a code that lets Apple, Google and the Expo notification service reach your phone), your time zone, the language of the app, the reminder time and the date on which you last solved the puzzle of the day, so that no reminder is sent that day. We also keep the time of the last registration and a temporary delivery number. This works without an account and is not linked to one",
+        "When you ask for a confirmation or password reset email: your email address and that message go to our email provider. To limit abuse we keep short-lived counters under one-way hashed versions of your account ID, email address and network (IP) address; turning on the reminder uses such a counter for the IP address too",
+        "Only if you choose to watch an ad: data Google needs to show it, such as IP address, device information and how the ad was watched. No advertising identifier is used",
+        "Diagnostics: error and crash reports with device model, system version and app version, without your name, email address or user ID",
+        "What you write to us if you contact support by email"
+      ],
+      "dataNotCollected": [
+        "Your birth year: it is only used on your phone to decide whether to open the account page, the daily reminder and outside links",
+        "Your phone number",
+        "Location, contacts, camera or microphone",
+        "An advertising identifier",
+        "Payment card or bank details (Apple or Google handles the payment)"
+      ],
+      "dataUsage": [
+        "To keep your results and bonus puzzles when you change phones, if you sign in",
+        "To confirm your email address and to reset your password",
+        "To send the daily reminder, if you turn it on",
+        "To show an ad you asked for",
+        "To prevent abuse, and to find and fix errors",
+        "To answer support and privacy requests"
+      ],
+      "sharingNote": "We do not sell your personal information, we do not track you across other apps and sites, and we do not show personalized ads. We only use the service providers listed here.",
+      "thirdParties": [
+        "Google Firebase (Authentication, and Cloud Firestore and Cloud Functions in the European Union) for the optional account, its results and the daily reminder",
+        "Resend (Resend, Inc., United States) to deliver confirmation and password reset emails; it receives your email address and that message",
+        "Expo (650 Industries, Inc., United States) with the notification services of Apple and Google, to deliver the daily reminder if you turn it on; they receive the push token and the text of the notification",
+        "Sign in with Apple and Google Sign-In, if you use them",
+        "Google AdMob for the ads you choose to watch",
+        "Sentry (servers in Germany) for error reports",
+        "Apple App Store and Google Play for app distribution, payments and refunds"
+      ],
+      "permissions": [
+        "Notifications, only if you turn on the daily reminder. It is sent at most once a day at the time you choose; you can turn it off in the app or in the settings of your phone",
+        "The app does not ask for camera, microphone, location, contacts or photos"
+      ],
+      "policySections": [
+        {
+          "heading": "Playing Without an Account",
+          "paragraphs": [
+            "You can play everything without an account. Your results and settings then stay on your phone and in the backup of your phone, if you use one."
+          ]
+        },
+        {
+          "heading": "The Birth Year Question",
+          "paragraphs": [
+            "The game suits all ages, so the account page, the daily reminder and links that leave the app ask for a birth year first. The answer is checked on your phone and is not saved or sent. If the answer is under 18, these pages stay closed for the rest of the day."
+          ]
+        },
+        {
+          "heading": "Emails and the Daily Reminder",
+          "paragraphs": [
+            "If you sign up with an email address, we send you one email to confirm it, and another if you ask to reset your password. They come from noreply@mail.korucuk.com and contain a single-use link. You can keep playing before you confirm your address. We do not send newsletters.",
+            "The daily reminder is off until you turn it on. Our server then sends at most one notification a day at the time you chose, and none if you have already solved the puzzle of that day. When you turn it off, the record of your phone is deleted."
+          ]
+        },
+        {
+          "heading": "Advertising",
+          "paragraphs": [
+            "Curiozzle never shows ads on its own. On the Games tab you can choose to watch one ad from Google AdMob to add a bonus puzzle. Because we cannot know your age, every ad request is marked as child-directed, asks only for ads suitable for everyone, is not personalized and does not use an advertising identifier."
+          ]
+        }
+      ],
+      "retention": "Results and bonus puzzles in your account are kept until you delete the account. When you do, the account, its results and its bonus puzzles are deleted from our database at once; copies in the backups of our service providers disappear on their own schedules shortly afterwards. The reminder record of your phone is deleted when you turn the reminder off, or once Apple or Google tells us that the app is no longer on the phone, and at the latest after 180 days without being renewed by the app. Abuse counters are deleted automatically within a few days. Error reports are kept for the limited period set in Sentry.",
+      "choices": "You can play without an account, sign out, delete your account in the app (Profile > Account > Delete account), clear the progress on your phone, and turn the reminder off. To ask for access, correction or a copy of your data, write to apps-support@korucuk.com from the address of your account.",
+      "children": "Curiozzle is made for everyone, and children may play it. A child cannot reach the account page, the daily reminder or outside links without passing the birth year question, and we do not knowingly collect personal information from children. No personalized ads are shown to anyone and no advertising identifier is used. If you believe a child has created an account, contact us and we will delete it.",
+      "termsAccountsNote": "An account is optional and is for adults: you must be 18 or older to create one. The app itself belongs to the Apple ID or Google account you bought it with.",
+      "termsSpecific": [
+        "Curiozzle is provided for entertainment. Puzzles, drawers and features may change as the app evolves.",
+        "Curiozzle is a paid app: you pay once in the store, for personal use. It has no in-app purchases and no subscription. The price is the one shown in the store of your country when you buy. On Google Play a free trial may be offered; it is shown in the store, and your progress stays if you buy.",
+        "The pictures, sounds and puzzles belong to Korucuk Apps. You may share your results and screenshots freely."
+      ],
+      "termsSections": [
+        {
+          "heading": "Refunds",
+          "paragraphs": [
+            "Apple or Google takes the payment and handles refunds under its own policies. Nothing in these terms limits the rights that consumer law in your country gives you."
+          ]
+        },
+        {
+          "heading": "Bonus Puzzles and Ads",
+          "paragraphs": [
+            "Everything you bought is open without ads. On the Games tab you can choose to watch an ad to add one more puzzle to your pool. The puzzle is added when the ad has been watched to the end. An ad may not always be available. Bonus puzzles have no money value and cannot be sold, exchanged or refunded. If you use an account, they are kept in it."
+          ]
+        },
+        {
+          "heading": "Children",
+          "paragraphs": [
+            "Children may play. A parent or guardian is responsible for buying the app and for how a child uses it. The account page, the daily reminder and outside links are for adults."
+          ]
+        },
+        {
+          "heading": "Fair Use",
+          "paragraphs": [
+            "Please do not copy, resell or take apart the app or its puzzles, and do not try to disturb its servers or reach other people’s data. We may close an account that is used this way."
+          ]
+        }
+      ],
+      "supportTopics": [
+        "Confirming your email address or resetting your password",
+        "Installing on a new phone",
+        "Results or bonus puzzles that do not appear on a new phone",
+        "A puzzle or a word that looks wrong",
+        "The daily reminder",
+        "Privacy and account deletion"
+      ],
+      "supportSections": [
+        {
+          "heading": "Buying",
+          "items": [
+            "<strong>New phone:</strong> download Curiozzle again with the same Apple ID or Google account; you do not pay twice.",
+            "<strong>Refunds:</strong> request them from Apple at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a> or from your Google Play order history."
+          ]
+        },
+        {
+          "heading": "Account",
+          "items": [
+            "<strong>No confirmation email:</strong> check your spam folder for a message from noreply@mail.korucuk.com, then ask for it again on the account page. You can keep playing in the meantime.",
+            "<strong>Forgotten password:</strong> open Profile, then Account, choose to sign in and tap the forgotten password button. With Apple or Google there is no separate password.",
+            "<strong>Progress on a new phone:</strong> sign in the same way as before. Without an account, progress stays on the old phone and in its backup."
+          ]
+        },
+        {
+          "heading": "Playing",
+          "items": [
+            "<strong>I am stuck:</strong> tap the light bulb. Each hint gives one step. After three wrong tries the right row is shown, and tomorrow brings a new drawer.",
+            "<strong>I missed a day:</strong> every past puzzle stays open. A week is full with four solved days.",
+            "<strong>Daily reminder:</strong> turn it on and choose the time in Settings. If nothing arrives, check that notifications are allowed for Curiozzle in the settings of your phone.",
+            "<strong>No bonus puzzle:</strong> the ad has to be watched to the end. If no ad is available, try again later.",
+            "<strong>No sound:</strong> check Profile &rarr; Sounds and the silent switch of your phone."
+          ]
+        }
+      ],
+      "accountDeletion": {
+        "inApp": "Open Profile, tap Account and then Delete account. Confirm with your password, or with Apple or Google. Curiozzle then deletes your results, your bonus puzzles and your account from its servers and clears the progress on your phone. For Sign in with Apple, it also revokes its access to your Apple ID.",
+        "notice": "Deleting your account is permanent. It does <strong>not</strong> refund or remove the app.",
+        "dataDeleted": [
+          "Your sign-in account (user ID, email address and, with Google, name and photo address)",
+          "All puzzle results and bonus puzzles stored for it",
+          "The progress on your phone",
+          "The daily reminder is not part of the account. Turn it off in the app to delete the record of your phone as well"
+        ],
+        "retention": "Data held by Apple, Google and other providers follows their own policies."
+      },
+      "kvkkNotice": {
+        "title": "KVKK Aydınlatma Metni",
+        "description": "6698 sayılı Kişisel Verilerin Korunması Kanunu m.10 kapsamında Curiozzle için aydınlatma metni.",
+        "effectiveDate": "2027-01-15",
+        "intro": "Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, Curiozzle uygulamasını kullanırken kişisel verilerinizin nasıl işlendiği konusunda sizi bilgilendirmek amacıyla hazırlanmıştır.",
+        "sections": [
+          {
+            "heading": "1. Veri Sorumlusu",
+            "paragraphs": [
+              "Veri sorumlusu: Ahmet Said Korucuk (Korucuk Apps)<br>İletişim: <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a><br>Adres: Yelki Mahallesi, 2360 Sokak, No:7, Daire No:4, Güzelbahçe / İzmir"
+            ]
+          },
+          {
+            "heading": "2. İşlenen Kişisel Veriler",
+            "items": [
+              "<strong>Hesap (yalnızca giriş yaparsanız):</strong> kullanıcı kimliği ve e-posta adresi. E-postayla kaydolursanız şifreniz Google Firebase'de yalnızca özetlenmiş (hash) hâlde tutulur; biz göremeyiz. Apple ya da Google ile girerseniz onların ilettiği adres alınır. Google ayrıca adınızı ve profil fotoğrafınızın adresini iletir; bunlar gösterilmez ve kullanılmaz.",
+              "<strong>Oyun sonuçları (yalnızca giriş yaptıysanız):</strong> bulmaca, deneme ve ipucu sayısı, çözülüp çözülmediği ve günü; kazandığınız bonus bulmacaların listesi",
+              "<strong>Günlük hatırlatma (yalnızca açarsanız):</strong> bildirim jetonu (Apple, Google ve Expo bildirim hizmetinin telefonunuza ulaşmasını sağlayan kod), saat dilimi, uygulama dili, hatırlatma saati ve o gün yeniden bildirim gönderilmemesi için günün bulmacasını en son çözdüğünüz tarih; ayrıca son kayıt zamanı ve geçici gönderim numarası. Hesap gerekmez ve hesabınızla ilişkilendirilmez.",
+              "<strong>E-posta ve kötüye kullanım koruması:</strong> onay ya da şifre sıfırlama e-postası istediğinizde e-posta adresiniz ve ileti, e-posta hizmet sağlayıcımıza gider. Hesap kimliğinizin, e-posta ve IP adresinizin tek yönlü özetlenmiş (hash) hâlleriyle kısa ömürlü sayaçlar tutulur; hatırlatmayı açarken de IP adresi için böyle bir sayaç kullanılır.",
+              "<strong>Reklam (yalnızca izlemeyi siz seçerseniz, Google tarafından):</strong> IP adresi, cihaz bilgisi ve reklamın izlenme bilgisi. Reklam kimliği kullanılmaz.",
+              "<strong>İşlem güvenliği:</strong> hata ve çökme kayıtları (cihaz modeli, sistem ve uygulama sürümü)",
+              "<strong>İletişim:</strong> destek için bize yazdıklarınız",
+              "Hesapsız oynarken sonuçlarınız yalnızca telefonunuzda kalır. Doğum yılı yalnızca telefonda karşılaştırılır; kaydedilmez ve gönderilmez. Konum, rehber, fotoğraf, kamera ve mikrofon verisi işlenmez."
+            ]
+          },
+          {
+            "heading": "3. Kişisel Verilerin İşlenme Amaçları",
+            "items": [
+              "Telefon değiştirdiğinizde sonuçlarınızın ve bonus bulmacalarınızın korunması",
+              "E-posta adresinizin onaylanması ve şifrenizin sıfırlanması",
+              "Açarsanız günlük hatırlatmanın gönderilmesi",
+              "İzlemeyi seçtiğiniz reklamın gösterilmesi",
+              "Kötüye kullanımın önlenmesi, hata ve çökmelerin bulunup giderilmesi",
+              "Destek ve başvuruların yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi"
+            ]
+          },
+          {
+            "heading": "4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri",
+            "paragraphs": [
+              "Verileriniz elektronik ortamda; hesap açarken verdiğiniz bilgiler, Apple ya da Google ile giriş ve uygulamanın ürettiği teknik kayıtlar yoluyla toplanır. İşleme, KVKK'nın 5. maddesindeki şu hukuki sebeplere dayanır:"
+            ],
+            "items": [
+              "Bir sözleşmenin kurulması veya ifası (m.5/2-c): hesap, sonuçların saklanması, istediğiniz e-postalar ve açtığınız günlük hatırlatma",
+              "Meşru menfaat (m.5/2-f): güvenlik, kötüye kullanımın önlenmesi, hata tespiti, izlemeyi seçtiğiniz reklamın gösterilmesi",
+              "Hukuki yükümlülük (m.5/2-ç) ve bir hakkın korunması (m.5/2-e): uyuşmazlıkların çözümü"
+            ]
+          },
+          {
+            "heading": "5. Kişisel Verilerin Aktarılması",
+            "paragraphs": [
+              "Kişisel verileriniz satılmaz, sizi başka uygulama ve sitelerde izlemek için kullanılmaz. Yalnızca şu hizmet sağlayıcılarla işlenir:"
+            ],
+            "items": [
+              "Google Firebase: isteğe bağlı hesap, sonuçlar ve günlük hatırlatma kaydı (veritabanı ve işlevler Avrupa Birliği'nde; kimlik doğrulama Google'ın başka ülkelerdeki sunucularında işlenebilir)",
+              "Resend, Inc. (ABD): onay ve şifre sıfırlama e-postalarının iletilmesi (e-posta adresiniz ve ileti)",
+              "Expo (650 Industries, Inc., ABD) ile Apple ve Google bildirim hizmetleri: açarsanız günlük hatırlatmanın iletilmesi (bildirim jetonu ve bildirim metni)",
+              "Apple ve Google: giriş, uygulamanın dağıtımı, ödeme ve iade",
+              "Google AdMob: izlemeyi seçtiğiniz, kişiselleştirilmemiş reklamlar",
+              "Sentry (Functional Software, Inc.): hata ve çökme kayıtları (Almanya)",
+              "Yetkili kamu kurum ve kuruluşları: yalnızca yasal bir zorunluluk olması halinde"
+            ],
+            "after": "Bu hizmet sağlayıcıların sunucuları Türkiye dışındaki ülkelerde bulunabilir. Yurt dışına aktarım, KVKK'nın 9. maddesinde öngörülen şartlara (yeterlilik kararı, uygun güvenceler, standart sözleşme vb.) uygun olarak yapılır."
+          },
+          {
+            "heading": "6. Saklama Süresi",
+            "paragraphs": [
+              "Hesabınızdaki sonuçlar ve bonus bulmacalar, hesabı silene kadar saklanır. Hesabı uygulamadan sildiğinizde (Profil → Hesap → Hesabı sil) hesap, bütün sonuçlar ve bonus bulmacalar sunucudan silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre sonra kaybolur. Hatırlatma kaydı, hatırlatmayı kapattığınızda ya da Apple veya Google uygulamanın telefonda olmadığını bildirdiğinde, en geç de uygulama kaydı 180 gün yenilemediğinde silinir. Kötüye kullanım sayaçları birkaç gün içinde kendiliğinden silinir. Hata kayıtları Sentry'de belirlenen sınırlı süre boyunca tutulur."
+            ]
+          },
+          {
+            "heading": "7. İlgili Kişi Olarak Haklarınız (KVKK m.11)",
+            "paragraphs": [
+              "Veri sorumlusuna başvurarak şunları talep edebilirsiniz:"
+            ],
+            "items": [
+              "Kişisel verilerinizin işlenip işlenmediğini öğrenme",
+              "İşlenmişse buna ilişkin bilgi talep etme",
+              "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+              "Yurt içinde veya yurt dışında verilerin aktarıldığı üçüncü kişileri bilme",
+              "Eksik veya yanlış işlenmişse düzeltilmesini isteme",
+              "KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme",
+              "Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+              "İşlenen verilerin münhasıran otomatik sistemler ile analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme",
+              "Kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme"
+            ]
+          },
+          {
+            "heading": "8. Başvuru Yöntemi",
+            "paragraphs": [
+              "Taleplerinizi hesabınızın e-posta adresinden <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine iletebilirsiniz. Başvurunuz, talebin niteliğine göre en geç 30 gün içinde ücretsiz olarak sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulu tarafından belirlenen tarifedeki ücret alınabilir. Başvurunuza verilen cevabı yetersiz bulursanız, cevabı öğrendiğiniz tarihten itibaren 30 gün ve her halde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz."
+            ]
+          },
+          {
+            "heading": "9. Veri Güvenliği",
+            "paragraphs": [
+              "Verilerinizin hukuka aykırı işlenmesini ve erişilmesini önlemek için makul teknik ve idari tedbirler alınır: kullanıcıya özel erişim kuralları, şifrelenmiş iletişim ve hizmet sağlayıcıların güvenlik kontrolleri. Bir veri ihlali olması halinde, ihlalin öğrenilmesinden itibaren en geç 72 saat içinde Kişisel Verileri Koruma Kurulu'na ve gerektiğinde ilgili kişilere bildirim yapılır."
+            ]
+          }
+        ]
+      },
+      "kvkkNoticeEn": {
+        "title": "KVKK Notice (Turkish Law No. 6698)",
+        "description": "Disclosure notice for Curiozzle under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
+        "effectiveDate": "2027-01-15",
+        "intro": "This notice explains how your personal data is processed when you use Curiozzle, as required by Article 10 of Turkish Personal Data Protection Law No. 6698 (\"KVKK\"). The Turkish text is authoritative.",
+        "sections": [
+          {
+            "heading": "1. Data Controller",
+            "paragraphs": [
+              "Data controller: Ahmet Said Korucuk (Korucuk Apps)<br>Contact: <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a><br>Address: Yelki Mahallesi, 2360 Sokak, No:7, Daire No:4, Güzelbahçe / İzmir"
+            ]
+          },
+          {
+            "heading": "2. Personal Data We Process",
+            "items": [
+              "If you choose to create an account: a user ID and your email address. With email sign-up you also choose a password, which Google Firebase keeps only in encrypted (hashed) form; we never see it. With Apple or Google we receive the address they pass on (with Apple you can hide it). Google also passes on your name and the address of your profile photo; we do not show or use them",
+              "If you are signed in: your puzzle results, meaning the puzzle, the number of tries and hints, whether you solved it and the day; and the list of bonus puzzles you earned",
+              "Only if you turn on the daily reminder: a push token (a code that lets Apple, Google and the Expo notification service reach your phone), your time zone, the language of the app, the reminder time and the date on which you last solved the puzzle of the day, so that no reminder is sent that day. We also keep the time of the last registration and a temporary delivery number. This works without an account and is not linked to one",
+              "When you ask for a confirmation or password reset email: your email address and that message go to our email provider. To limit abuse we keep short-lived counters under one-way hashed versions of your account ID, email address and network (IP) address; turning on the reminder uses such a counter for the IP address too",
+              "Only if you choose to watch an ad: data Google needs to show it, such as IP address, device information and how the ad was watched. No advertising identifier is used",
+              "Diagnostics: error and crash reports with device model, system version and app version, without your name, email address or user ID",
+              "What you write to us if you contact support by email",
+              "Without an account your results stay on your phone. The birth year is compared on the phone only; it is neither saved nor sent"
+            ]
+          },
+          {
+            "heading": "3. Purposes",
+            "items": [
+              "To keep your results and bonus puzzles when you change phones, if you sign in",
+              "To confirm your email address and to reset your password",
+              "To send the daily reminder, if you turn it on",
+              "To show an ad you asked for",
+              "To prevent abuse, and to find and fix errors",
+              "To answer support and privacy requests"
+            ]
+          },
+          {
+            "heading": "4. How We Collect Data and Legal Grounds",
+            "paragraphs": [
+              "Data is collected electronically when you create an account or sign in, and through technical records made by the app. We rely on these grounds in Article 5 of the KVKK:"
+            ],
+            "items": [
+              "Performance of a contract (5/2-c): the account, keeping results, the emails you ask for and the daily reminder you turn on",
+              "Legitimate interest (5/2-f): security, preventing abuse, finding errors, showing an ad you chose to watch",
+              "Legal obligation (5/2-ç) and protection of a right (5/2-e): disputes"
+            ]
+          },
+          {
+            "heading": "5. Transfers",
+            "paragraphs": [
+              "We do not sell your data or use it to track you elsewhere. It is processed only by:"
+            ],
+            "items": [
+              "Google Firebase (Authentication, and Cloud Firestore and Cloud Functions in the European Union) for the optional account, its results and the daily reminder",
+              "Resend (Resend, Inc., United States) to deliver confirmation and password reset emails; it receives your email address and that message",
+              "Expo (650 Industries, Inc., United States) with the notification services of Apple and Google, to deliver the daily reminder if you turn it on; they receive the push token and the text of the notification",
+              "Sign in with Apple and Google Sign-In, if you use them",
+              "Google AdMob for the ads you choose to watch",
+              "Sentry (servers in Germany) for error reports",
+              "Apple App Store and Google Play for app distribution, payments and refunds",
+              "Public authorities, only where the law requires it"
+            ],
+            "after": "The servers of these providers may be located outside Türkiye. Transfers abroad are made in line with the conditions in Article 9 of KVKK (adequacy decision, appropriate safeguards, standard contract, etc.)."
+          },
+          {
+            "heading": "6. Retention",
+            "paragraphs": [
+              "Results and bonus puzzles in your account are kept until you delete the account. When you do, the account, its results and its bonus puzzles are deleted from our database at once; copies in the backups of our service providers disappear on their own schedules shortly afterwards. The reminder record of your phone is deleted when you turn the reminder off, or once Apple or Google tells us that the app is no longer on the phone, and at the latest after 180 days without being renewed by the app. Abuse counters are deleted automatically within a few days. Error reports are kept for the limited period set in Sentry."
+            ]
+          },
+          {
+            "heading": "7. Your Rights (KVKK Art. 11)",
+            "paragraphs": [
+              "You may apply to the data controller to:"
+            ],
+            "items": [
+              "Learn whether your personal data is processed",
+              "Request information if it has been processed",
+              "Learn the purpose of processing and whether it is used accordingly",
+              "Know the third parties to whom data is transferred in Türkiye or abroad",
+              "Request correction if it is incomplete or inaccurate",
+              "Request deletion or destruction under Article 7 of KVKK",
+              "Request that correction, deletion and destruction be notified to the third parties the data was transferred to",
+              "Object to an unfavourable result produced solely by automated analysis of your data",
+              "Claim compensation if you suffer damage because of unlawful processing"
+            ]
+          },
+          {
+            "heading": "8. How to Apply",
+            "paragraphs": [
+              "Send your request to <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> from the email address of your account. We answer within 30 days at the latest, free of charge; if the work causes a cost, the fee set by the Personal Data Protection Board may apply. If you find the answer insufficient, you can complain to the Board within 30 days of learning of it and in any case within 60 days of your request."
+            ]
+          },
+          {
+            "heading": "9. Data Security",
+            "paragraphs": [
+              "Reasonable technical and administrative measures are taken to prevent unlawful processing of and access to your data: per-user access rules, encrypted communication and the security controls of service providers. In case of a data breach, the Personal Data Protection Board and, where needed, the persons concerned are notified within 72 hours at the latest after the breach is learned."
+            ]
+          }
+        ]
+      }
     }
   ]
 }
