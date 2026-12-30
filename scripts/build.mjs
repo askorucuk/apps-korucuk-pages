@@ -253,14 +253,14 @@ const siteFooter = (app) => {
   </footer>`;
 };
 
-const headTags = ({ title, description: desc, theme, url, icon, image, jsonLd }) => `<meta charset="utf-8">
+const headTags = ({ title, description: desc, theme, url, icon, image, jsonLd, noindex = false }) => `<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(desc)}">
-    <meta name="robots" content="index,follow">
+    <meta name="robots" content="${noindex ? "noindex" : "index,follow"}">
     <meta name="theme-color" content="${escapeHtml(theme.from)}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="${escapeHtml(theme.dark.bg)}" media="(prefers-color-scheme: dark)">
-    <link rel="canonical" href="${escapeHtml(url)}">
+    ${noindex ? "" : `<link rel="canonical" href="${escapeHtml(url)}">`}
     <link rel="icon" type="image/png" href="${escapeHtml(icon)}">
     <link rel="apple-touch-icon" href="${escapeHtml(icon)}">
     <meta property="og:type" content="website">
@@ -276,7 +276,7 @@ const headTags = ({ title, description: desc, theme, url, icon, image, jsonLd })
     ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ""}
     <script>document.documentElement.className+=" js";try{var t=localStorage.getItem("mk-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}try{if(sessionStorage.getItem("mk-enter")){sessionStorage.removeItem("mk-enter");document.documentElement.classList.add("mk-entering")}}catch(e){}</script>`;
 
-const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, rail = "" }) => {
+const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, rail = "", noindex = false }) => {
   const theme = app ? appTheme(app) : BRAND_THEME;
   const origin = site.owner.website || "https://apps.korucuk.com";
   const url = `${origin}${path}`;
@@ -287,7 +287,7 @@ const shell = ({ title, description, app, active, path, ogImage, jsonLd, main, r
   return `<!doctype html>
 <html lang="en">
   <head>
-    ${headTags({ title, description: desc, theme, url, icon, image, jsonLd })}
+    ${headTags({ title, description: desc, theme, url, icon, image, jsonLd, noindex })}
     ${FONTS}
     <link rel="stylesheet" href="/site.css?v=${assetVersion}">
     <script src="/site.js?v=${assetVersion}" defer></script>
@@ -1062,6 +1062,28 @@ const marketingPage = (owner, app, shots, media) => {
   });
 };
 
+// GitHub Pages answers every unknown address with 404.html and a real 404 status.
+const notFoundPage = (owner, apps) =>
+  shell({
+    title: "Page not found — Korucuk Apps",
+    description: "This address does not exist on apps.korucuk.com.",
+    path: "/",
+    noindex: true,
+    main: `<section class="mk-lost mk-wrap">
+      <p class="mk-lost__code" aria-hidden="true"><span>4</span><img src="/korucuk-logo.svg" alt="" width="150" height="150"><span>4</span></p>
+      <p class="mk-eyebrow">Error 404</p>
+      <h1>This page does not exist</h1>
+      <p class="mk-lede">The address may be mistyped, or the page may have moved.</p>
+      <p class="mk-lost__actions"><a class="mk-btn" href="/">Go to the home page</a><a href="mailto:${escapeHtml(owner.contactEmail)}">Tell us about a broken link</a></p>
+      <h2 id="apps">Looking for one of these?</h2>
+      <ul class="mk-lost__apps">${apps
+        .map(
+          (app) => `<li><a href="/${app.slug}/"><img src="${escapeHtml(iconSrc(app))}" alt="" width="52" height="52"><strong>${escapeHtml(app.name)}</strong></a><span><a href="/${app.slug}/support/" aria-label="${escapeHtml(app.name)} support">Support</a><a href="/${app.slug}/privacy/" aria-label="${escapeHtml(app.name)} privacy policy">Privacy</a></span></li>`
+        )
+        .join("")}</ul>
+    </section>`
+  });
+
 const sitemap = (origin, apps) => {
   const urls = ["/"];
   for (const app of apps) {
@@ -1155,6 +1177,8 @@ const build = async () => {
     await writePage(`${app.slug}/referer`, legacyRedirect(`/${app.slug}/referrer/`));
     await writePage(`${app.slug}/account-deletion`, accountDeletionPage(source.owner, app));
   }
+
+  await writeFile(join(distPath, "404.html"), notFoundPage(source.owner, listed));
 
   const origin = source.owner.website || "https://apps.korucuk.com";
   await writeFile(join(distPath, "sitemap.xml"), sitemap(origin, listed));

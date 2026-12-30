@@ -2556,3 +2556,19 @@ html[data-theme="dark"] .mk-status .is-now { color: #f5b942; }
 
 /* Theme switch: the script reveals the new theme over the old one. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- 404 ---------- */
+.mk-lost { padding: clamp(120px, 16vh, 170px) 0 72px; text-align: center; }
+.mk-lost__code { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 20px); margin: 0 0 20px; color: var(--mk-ink); font-size: clamp(7rem, 26vw, 13rem); font-weight: 800; line-height: 0.9; }
+.mk-lost__code img { width: 0.72em; height: 0.72em; }
+.mk-lost h1 { margin: 6px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+.mk-lost .mk-lede { max-width: none; margin: 0 auto; text-wrap: balance; }
+.mk-lost__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin: 28px 0 64px; }
+.mk-lost h2 { margin: 0 0 20px; font-size: 1.25rem; scroll-margin-top: 110px; }
+.mk-lost__apps { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.mk-lost__apps li { width: 190px; padding: 20px 14px 14px; border: 1px solid var(--mk-line); border-radius: 20px; background: var(--mk-card, transparent); }
+.mk-lost__apps li > a { display: grid; justify-items: center; gap: 10px; color: var(--mk-ink); text-decoration: none; }
+.mk-lost__apps img { border-radius: 13px; }
+.mk-lost__apps span { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+.mk-lost__apps span a { padding: 8px 10px; color: var(--mk-muted); font-size: 0.88rem; }
+@media (max-width: 480px) { .mk-lost__apps li { width: calc(50% - 7px); } }

@@ -99,7 +99,7 @@ In `src/apps.json`, per app:
 - Missing media files are skipped, so an app with an empty folder still renders (hero shows the large icon).
 - `storeStatus`: `"coming-soon"` before the app is sent to the stores, `"in-review"` while it is reviewed. Remove it once both `storeLinks` are filled in; `/get/`, `/share/` and the QR code then appear by themselves.
 - `"listed": false` on an app keeps it off the home page, the menus and the sitemap; its own pages still work.
-- The build also writes `sitemap.xml` and `robots.txt`.
+- The build also writes `sitemap.xml`, `robots.txt` and `404.html` (GitHub Pages shows it, with a 404 status, for every address that does not exist).
 
 ## GitHub Pages Setup
 
