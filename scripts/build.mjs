@@ -357,11 +357,33 @@ const documentHeader = (label, app, title) => `
       <span class="pill">Contact ${escapeHtml(app.supportEmail)}</span>
     </div>`;
 
+const langSwitch = `<nav class="lang-switch" aria-label="Language"><a href="#en" hreflang="en" lang="en" title="English"><span class="lang-switch__flag" aria-hidden="true">🇬🇧</span><span>EN</span></a><a href="#tr" hreflang="tr" lang="tr" title="Türkçe"><span class="lang-switch__flag" aria-hidden="true">🇹🇷</span><span>TR</span></a></nav>`;
+
+// Optional Turkish text of a document page: app.tr.privacy / terms / support = { title, sections: [{ heading, paragraphs?, items?, after? }] } (trusted HTML).
+// The page opens in English; the address with #tr opens it in Turkish.
+const withTurkish = (app, key, english) => {
+  const tr = app.tr?.[key];
+  if (!tr) return english;
+  return `${langSwitch}
+    ${english.replace('<article class="document">', '<article class="document" lang="en" id="en">')}
+    <article class="document" lang="tr" id="tr">
+      <p class="eyebrow">${escapeHtml(tr.title)}</p>
+      <h1>${escapeHtml(app.name)} ${escapeHtml(tr.title)}</h1>
+      <p>${escapeHtml(app.tr.description)}</p>
+      <div class="meta">
+        <span class="pill">Yürürlük ${escapeHtml((key === "terms" && app.termsEffectiveDate) || app.effectiveDate)}</span>
+        <span class="pill">${escapeHtml(app.platforms.join(", "))}</span>
+        <span class="pill">İletişim ${escapeHtml(app.supportEmail)}</span>
+      </div>
+      ${kvkkSections(tr)}
+    </article>`;
+};
+
 const policyPage = (owner, app) =>
   layout({
     title: `${app.name} Privacy Policy`,
     app,
-    content: `${documentHeader("Privacy Policy", app, `${app.name} Privacy Policy`)}
+    content: withTurkish(app, "privacy", `${documentHeader("Privacy Policy", app, `${app.name} Privacy Policy`)}
       <h2>Overview</h2>
       <p>This Privacy Policy explains how ${escapeHtml(owner.company)} handles information in connection with ${escapeHtml(app.name)}. This policy applies only to ${escapeHtml(app.name)} and not to other apps, websites, or services.</p>
       <h2>Developer and Contact</h2>
@@ -390,14 +412,14 @@ const policyPage = (owner, app) =>
       <p>We may update this Privacy Policy from time to time. When we make changes, we will update the effective date on this page.</p>
       <h2>Contact</h2>
       <p>${escapeHtml(owner.name)}<br>${escapeHtml(owner.country)}<br><a href="mailto:${escapeHtml(app.supportEmail)}">${escapeHtml(app.supportEmail)}</a></p>
-    </article>`
+    </article>`)
   });
 
 const termsPage = (owner, app) =>
   layout({
     title: `${app.name} Terms of Use`,
     app,
-    content: `${documentHeader("Terms of Use", app.termsEffectiveDate ? { ...app, effectiveDate: app.termsEffectiveDate } : app, `${app.name} Terms of Use`)}
+    content: withTurkish(app, "terms", `${documentHeader("Terms of Use", app.termsEffectiveDate ? { ...app, effectiveDate: app.termsEffectiveDate } : app, `${app.name} Terms of Use`)}
       ${app.termsFull ? `${app.termsIntro ? `<p>${app.termsIntro}</p>` : ""}${extraSections(app.termsFull)}` : `      <h2>Acceptance</h2>
       <p>By using ${escapeHtml(app.name)}, you agree to these terms. If you do not agree, do not use the app.</p>
       <h2>Use of the App</h2>
@@ -412,7 +434,7 @@ const termsPage = (owner, app) =>
       <p>The app is provided on an as-is and as-available basis to the fullest extent permitted by law.</p>
       <h2>Contact</h2>
       <p>Questions about these terms can be sent to <a href="mailto:${escapeHtml(app.supportEmail)}">${escapeHtml(app.supportEmail)}</a>.</p>`}
-    </article>`
+    </article>`)
   });
 
 // KVKK (Law No. 6698) disclosure notice; Turkish text is authoritative. Content comes from app.kvkkNotice / app.kvkkNoticeEn in src/apps.json (trusted HTML)
@@ -451,7 +473,7 @@ const kvkkPage = (owner, app) => {
     title: `${app.name} ${en ? en.title : tr.title}`,
     app,
     content: en
-      ? `<nav class="lang-switch" aria-label="Language"><a href="#en" hreflang="en" lang="en" title="English"><span class="lang-switch__flag" aria-hidden="true">🇬🇧</span><span>EN</span></a><a href="#tr" hreflang="tr" lang="tr" title="Türkçe"><span class="lang-switch__flag" aria-hidden="true">🇹🇷</span><span>TR</span></a></nav>
+      ? `${langSwitch}
     ${enBlock}${trBlock}`
       : trBlock
   });
@@ -461,7 +483,7 @@ const supportPage = (owner, app) =>
   layout({
     title: `${app.name} Support`,
     app,
-    content: `${documentHeader("Support", app, `${app.name} Support`)}
+    content: withTurkish(app, "support", `${documentHeader("Support", app, `${app.name} Support`)}
       <h2>Contact</h2>
       <p>For help with ${escapeHtml(app.name)}, contact <a href="mailto:${escapeHtml(app.supportEmail)}">${escapeHtml(app.supportEmail)}</a>.</p>
       <h2>Useful Links</h2>
@@ -473,7 +495,7 @@ const supportPage = (owner, app) =>
       </ul>
       ${app.supportTopics ? `<h2>Common Support Topics</h2>${asList(app.supportTopics)}` : ""}
       ${extraSections(app.supportSections)}
-    </article>`
+    </article>`)
   });
 
 const accountDeletionPage = (owner, app) =>

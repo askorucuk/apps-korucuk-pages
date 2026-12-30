@@ -97,6 +97,7 @@ In `src/apps.json`, per app:
 - `inside` (optional) is a featured block right below the ribbon: a phone-framed gameplay video (`video.file`, `video.poster`), a bullet list (`html`), and a large carousel of store-style screens (`screens: [{ file, title }]`, portrait 1290x2796 works well). Files live in `marketingcontents/<slug>/`.
 - `chapters[0]` renders first, then the App Views carousel, then the rest.
 - Missing media files are skipped, so an app with an empty folder still renders (hero shows the large icon).
+- `tr` (optional): Turkish text of the privacy, terms and support pages, `{ "description", "privacy": { "title", "sections" }, "terms": ..., "support": ... }`. The page then gets an EN / TR switch, and `/<slug>/privacy/#tr` opens in Turkish. Change both languages together.
 - `storeStatus`: `"coming-soon"` before the app is sent to the stores, `"in-review"` while it is reviewed. Remove it once both `storeLinks` are filled in; `/get/`, `/share/` and the QR code then appear by themselves.
 - `"listed": false` on an app keeps it off the home page, the menus and the sitemap; its own pages still work.
 - The build also writes `sitemap.xml`, `robots.txt` and `404.html` (GitHub Pages shows it, with a 404 status, for every address that does not exist).

@@ -1758,6 +1758,7 @@ html:not([data-kvkk]) .lang-switch:has(~ #tr:target) a[href="#en"] {
 #tr { display: none; }
 html:not([data-kvkk]) #tr:target { display: block; }
 html:not([data-kvkk]) #en:has(~ #tr:target) { display: none; }
+.mk-doc #en, .mk-doc #tr { scroll-margin-top: 400px; }
 html[data-kvkk="tr"] #tr { display: block; }
 html[data-kvkk="tr"] #en { display: none; }
 html[data-kvkk="en"] #tr { display: none; }

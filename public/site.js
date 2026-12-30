@@ -296,12 +296,15 @@
     });
   }
 
-  // KVKK notice: switch EN / TR in place, without jumping the page
+  // Pages in two languages: switch EN / TR in place, without jumping the page. The other document tabs open in the same language
   each(".lang-switch", function (nav) {
     var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
     var root = document.documentElement;
     var set = function (lang) {
       root.setAttribute("data-kvkk", lang);
+      each(".mk-tabs a", function (tab) {
+        tab.setAttribute("href", tab.getAttribute("href").split("#")[0] + (lang === "tr" ? "#tr" : ""));
+      });
       links.forEach(function (a) {
         var on = a.getAttribute("href") === "#" + lang;
         a.classList.toggle("is-active", on);

@@ -2577,7 +2577,7 @@
       ],
       "effectiveDate": "2027-01-15",
       "supportEmail": "apps-support@korucuk.com",
-      "description": "Curiozzle is a calm daily logic puzzle. Two curios have swapped places; the clues know the right order. A new drawer opens every day.",
+      "description": "Curiozzle is a calm daily logic puzzle. Two curios have swapped places; the clues know the right order. There is a new puzzle every day.",
       "category": "GameApplication",
       "theme": {
         "accent": "#6A35E0",
@@ -2598,7 +2598,7 @@
         "accent": "#6A35E0",
         "slogan": "A new puzzle every day.",
         "lead": "Two things swapped. *Put them back.*",
-        "line": "A calm logic puzzle with a new drawer every day.",
+        "line": "A calm logic puzzle, new every day.",
         "facts": [
           {
             "art": "swipe",
@@ -2608,7 +2608,7 @@
           {
             "art": "calendar",
             "title": "One a day",
-            "text": "Thirteen drawers, a year of puzzles."
+            "text": "Thirteen shelves, a year of puzzles."
           },
           {
             "art": "spark",
@@ -2679,15 +2679,15 @@
           },
           {
             "id": "cabinet",
-            "eyebrow": "The drawers",
-            "heading": "Thirteen drawers and one photograph",
+            "eyebrow": "The shelves",
+            "heading": "Thirteen shelves and one photograph",
             "stage": [
               "screen:4.webp"
             ],
             "cards": [
               {
-                "title": "A drawer a week",
-                "body": "Bakery, harbour, watchmaker, theatre: each drawer has its own curios.",
+                "title": "A shelf a week",
+                "body": "Bakery, harbour, watchmaker, theatre: each shelf has its own curios.",
                 "shot": "screen:4.webp"
               },
               {
@@ -2721,7 +2721,7 @@
               },
               {
                 "title": "Everything included",
-                "body": "Every past drawer, all picture rows and endless extra puzzles are open from the start.",
+                "body": "Every past puzzle, all picture rows and endless extra puzzles are open from the start.",
                 "shot": "screen:5.webp"
               },
               {
@@ -2804,11 +2804,11 @@
         }
       ],
       "retention": "Results and bonus puzzles in your account are kept until you delete the account. When you do, the account, its results and its bonus puzzles are deleted from our database at once; copies in the backups of our service providers disappear on their own schedules shortly afterwards. The reminder record of your phone is deleted when you turn the reminder off, or once Apple or Google tells us that the app is no longer on the phone, and at the latest after 180 days without being renewed by the app. Abuse counters are deleted automatically within a few days. Error reports are kept for the limited period set in Sentry.",
-      "choices": "You can play without an account, sign out, delete your account in the app (Profile > Account > Delete account), clear the progress on your phone, and turn the reminder off. To ask for access, correction or a copy of your data, write to apps-support@korucuk.com from the address of your account.",
+      "choices": "You can play without an account, sign out, delete your account in the app (Profile > Settings > Account > Delete account), clear the progress on your phone, and turn the reminder off. To ask for access, correction or a copy of your data, write to apps-support@korucuk.com from the address of your account.",
       "children": "Curiozzle is made for everyone, and children may play it. A child cannot reach the account page, the daily reminder or outside links without passing the birth year question, and we do not knowingly collect personal information from children. No personalized ads are shown to anyone and no advertising identifier is used. If you believe a child has created an account, contact us and we will delete it.",
       "termsAccountsNote": "An account is optional and is for adults: you must be 18 or older to create one. The app itself belongs to the Apple ID or Google account you bought it with.",
       "termsSpecific": [
-        "Curiozzle is provided for entertainment. Puzzles, drawers and features may change as the app evolves.",
+        "Curiozzle is provided for entertainment. Puzzles, shelves and features may change as the app evolves.",
         "Curiozzle is a paid app: you pay once in the store, for personal use. It has no in-app purchases and no subscription. The price is the one shown in the store of your country when you buy. On Google Play a free trial may be offered; it is shown in the store, and your progress stays if you buy.",
         "The pictures, sounds and puzzles belong to Korucuk Apps. You may share your results and screenshots freely."
       ],
@@ -2858,23 +2858,23 @@
           "heading": "Account",
           "items": [
             "<strong>No confirmation email:</strong> check your spam folder for a message from noreply@mail.korucuk.com, then ask for it again on the account page. You can keep playing in the meantime.",
-            "<strong>Forgotten password:</strong> open Profile, then Account, choose to sign in and tap the forgotten password button. With Apple or Google there is no separate password.",
+            "<strong>Forgotten password:</strong> open Profile, then Settings and Account, choose to sign in and tap the forgotten password button. With Apple or Google there is no separate password.",
             "<strong>Progress on a new phone:</strong> sign in the same way as before. Without an account, progress stays on the old phone and in its backup."
           ]
         },
         {
           "heading": "Playing",
           "items": [
-            "<strong>I am stuck:</strong> tap the light bulb. Each hint gives one step. After three wrong tries the right row is shown, and tomorrow brings a new drawer.",
+            "<strong>I am stuck:</strong> tap the light bulb. Each hint gives one step. After three wrong tries the right row is shown, and there is a new puzzle tomorrow.",
             "<strong>I missed a day:</strong> every past puzzle stays open. A week is full with four solved days.",
             "<strong>Daily reminder:</strong> turn it on and choose the time in Settings. If nothing arrives, check that notifications are allowed for Curiozzle in the settings of your phone.",
             "<strong>No bonus puzzle:</strong> the ad has to be watched to the end. If no ad is available, try again later.",
-            "<strong>No sound:</strong> check Profile &rarr; Sounds and the silent switch of your phone."
+            "<strong>No sound:</strong> check Profile &rarr; Settings &rarr; Sound and vibration, and the silent switch of your phone."
           ]
         }
       ],
       "accountDeletion": {
-        "inApp": "Open Profile, tap Account and then Delete account. Confirm with your password, or with Apple or Google. Curiozzle then deletes your results, your bonus puzzles and your account from its servers and clears the progress on your phone. For Sign in with Apple, it also revokes its access to your Apple ID.",
+        "inApp": "Open Profile, then Settings, tap Account and then Delete account. Confirm with your password, or with Apple or Google. Curiozzle then deletes your results, your bonus puzzles and your account from its servers and clears the progress on your phone. For Sign in with Apple, it also revokes its access to your Apple ID.",
         "notice": "Deleting your account is permanent. It does <strong>not</strong> refund or remove the app.",
         "dataDeleted": [
           "Your sign-in account (user ID, email address and, with Google, name and photo address)",
@@ -2950,7 +2950,7 @@
           {
             "heading": "6. Saklama Süresi",
             "paragraphs": [
-              "Hesabınızdaki sonuçlar ve bonus bulmacalar, hesabı silene kadar saklanır. Hesabı uygulamadan sildiğinizde (Profil → Hesap → Hesabı sil) hesap, bütün sonuçlar ve bonus bulmacalar sunucudan silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre sonra kaybolur. Hatırlatma kaydı, hatırlatmayı kapattığınızda ya da Apple veya Google uygulamanın telefonda olmadığını bildirdiğinde, en geç de uygulama kaydı 180 gün yenilemediğinde silinir. Kötüye kullanım sayaçları birkaç gün içinde kendiliğinden silinir. Hata kayıtları Sentry'de belirlenen sınırlı süre boyunca tutulur."
+              "Hesabınızdaki sonuçlar ve bonus bulmacalar, hesabı silene kadar saklanır. Hesabı uygulamadan sildiğinizde (Profil → Ayarlar → Hesap → Hesabı sil) hesap, bütün sonuçlar ve bonus bulmacalar sunucudan silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre sonra kaybolur. Hatırlatma kaydı, hatırlatmayı kapattığınızda ya da Apple veya Google uygulamanın telefonda olmadığını bildirdiğinde, en geç de uygulama kaydı 180 gün yenilemediğinde silinir. Kötüye kullanım sayaçları birkaç gün içinde kendiliğinden silinir. Hata kayıtları Sentry'de belirlenen sınırlı süre boyunca tutulur."
             ]
           },
           {
@@ -3084,6 +3084,258 @@
             ]
           }
         ]
+      },
+      "tr": {
+        "description": "Curiozzle, her gün yeni bir bulmacası olan sakin bir mantık oyunu. İki eşya yer değiştirmiş; doğru sırayı ipuçları söylüyor.",
+        "privacy": {
+          "title": "Gizlilik Politikası",
+          "sections": [
+            {
+              "heading": "Genel Bakış",
+              "paragraphs": [
+                "Bu Gizlilik Politikası, Korucuk Apps'in Curiozzle ile ilgili bilgileri nasıl işlediğini açıklar. Yalnızca Curiozzle için geçerlidir; diğer uygulama, site ve hizmetleri kapsamaz. Yasal haklarınız ve hukuki sebepler <a href=\"/curiozzle/kvkk-notice/#tr\">KVKK Aydınlatma Metni</a>'ndedir."
+              ]
+            },
+            {
+              "heading": "Geliştirici ve İletişim",
+              "paragraphs": [
+                "Curiozzle'ı Ahmet Said Korucuk geliştirir. Gizlilik soruları ve veri talepleri için <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine yazabilirsiniz."
+              ]
+            },
+            {
+              "heading": "Topladığımız Bilgiler",
+              "items": [
+                "Hesap açmayı seçerseniz: kullanıcı kimliği ve e-posta adresiniz. E-postayla kaydolurken bir şifre de belirlersiniz; Google Firebase şifreyi yalnızca özetlenmiş (hash) hâlde tutar, biz göremeyiz. Apple ya da Google ile girerseniz onların ilettiği adresi alırız (Apple'da adresinizi gizleyebilirsiniz). Google ayrıca adınızı ve profil fotoğrafınızın adresini iletir; bunları göstermeyiz ve kullanmayız",
+                "Giriş yaptıysanız: bulmaca sonuçlarınız, yani bulmaca, deneme ve ipucu sayısı, çözüp çözmediğiniz ve günü; kazandığınız bonus bulmacaların listesi",
+                "Yalnızca günlük hatırlatmayı açarsanız: bildirim jetonu (Apple, Google ve Expo bildirim hizmetinin telefonunuza ulaşmasını sağlayan kod), saat diliminiz, uygulamanın dili, hatırlatma saati ve o gün bildirim gönderilmemesi için günün bulmacasını en son çözdüğünüz tarih. Son kayıt zamanını ve geçici bir gönderim numarasını da tutarız. Bunun için hesap gerekmez ve bilgiler hesabınızla ilişkilendirilmez",
+                "Onay ya da şifre sıfırlama e-postası istediğinizde: e-posta adresiniz ve bu ileti e-posta hizmet sağlayıcımıza gider. Kötüye kullanımı sınırlamak için hesap kimliğinizin, e-posta adresinizin ve ağ (IP) adresinizin tek yönlü özetlenmiş (hash) hâlleriyle kısa ömürlü sayaçlar tutarız; hatırlatmayı açarken de IP adresi için böyle bir sayaç kullanılır",
+                "Yalnızca reklam izlemeyi seçerseniz: Google'ın reklamı göstermek için ihtiyaç duyduğu veriler, örneğin IP adresi, cihaz bilgisi ve reklamın nasıl izlendiği. Reklam kimliği kullanılmaz",
+                "Tanılama: cihaz modeli, sistem sürümü ve uygulama sürümüyle birlikte hata ve çökme kayıtları; adınız, e-posta adresiniz ve kullanıcı kimliğiniz bulunmaz",
+                "Destek için e-postayla bize yazdıklarınız"
+              ]
+            },
+            {
+              "heading": "Toplamadığımız Bilgiler",
+              "items": [
+                "Doğum yılınız: yalnızca telefonunuzda, hesap sayfasının, günlük hatırlatmanın ve dış bağlantıların açılıp açılmayacağına karar vermek için kullanılır",
+                "Telefon numaranız",
+                "Konum, rehber, kamera ve mikrofon",
+                "Reklam kimliği",
+                "Kart ve banka bilgileri (ödemeyi Apple ya da Google alır)"
+              ]
+            },
+            {
+              "heading": "Bilgileri Nasıl Kullanıyoruz",
+              "items": [
+                "Giriş yaptıysanız, telefon değiştirdiğinizde sonuçlarınızı ve bonus bulmacalarınızı korumak için",
+                "E-posta adresinizi onaylamak ve şifrenizi sıfırlamak için",
+                "Açarsanız günlük hatırlatmayı göndermek için",
+                "İstediğiniz reklamı göstermek için",
+                "Kötüye kullanımı önlemek, hataları bulup gidermek için",
+                "Destek ve gizlilik taleplerini yanıtlamak için"
+              ]
+            },
+            {
+              "heading": "Veri Paylaşımı",
+              "paragraphs": [
+                "Kişisel bilgilerinizi satmayız, sizi başka uygulama ve sitelerde izlemeyiz, kişiselleştirilmiş reklam göstermeyiz. Yalnızca burada sayılan hizmet sağlayıcıları kullanırız."
+              ]
+            },
+            {
+              "heading": "Üçüncü Taraf Hizmetler",
+              "items": [
+                "Google Firebase (Authentication ile Avrupa Birliği'ndeki Cloud Firestore ve Cloud Functions): isteğe bağlı hesap, hesabın sonuçları ve günlük hatırlatma",
+                "Resend (Resend, Inc., ABD): onay ve şifre sıfırlama e-postalarının iletilmesi; e-posta adresinizi ve bu iletiyi alır",
+                "Expo (650 Industries, Inc., ABD) ile Apple ve Google bildirim hizmetleri: açarsanız günlük hatırlatmanın iletilmesi; bildirim jetonunu ve bildirim metnini alırlar",
+                "Apple ile Giriş ve Google ile Giriş, kullanırsanız",
+                "Google AdMob: izlemeyi seçtiğiniz reklamlar",
+                "Sentry (sunucuları Almanya'da): hata kayıtları",
+                "Apple App Store ve Google Play: uygulamanın dağıtımı, ödeme ve iade"
+              ]
+            },
+            {
+              "heading": "Uygulama İzinleri",
+              "items": [
+                "Bildirimler, yalnızca günlük hatırlatmayı açarsanız. Seçtiğiniz saatte günde en çok bir kez gönderilir; uygulamadan ya da telefonunuzun ayarlarından kapatabilirsiniz",
+                "Uygulama kamera, mikrofon, konum, rehber ve fotoğraf izni istemez"
+              ]
+            },
+            {
+              "heading": "Hesapsız Oynamak",
+              "paragraphs": [
+                "Her şeyi hesap açmadan oynayabilirsiniz. Bu durumda sonuçlarınız ve ayarlarınız telefonunuzda ve kullanıyorsanız telefonunuzun yedeğinde kalır."
+              ]
+            },
+            {
+              "heading": "Doğum Yılı Sorusu",
+              "paragraphs": [
+                "Oyun her yaşa uygundur; bu yüzden hesap sayfası, günlük hatırlatma ve uygulamadan çıkan bağlantılar önce doğum yılını sorar. Yanıt telefonunuzda denetlenir, kaydedilmez ve gönderilmez. Yanıt 18 yaşın altını gösteriyorsa bu sayfalar o gün boyunca kapalı kalır."
+              ]
+            },
+            {
+              "heading": "E-postalar ve Günlük Hatırlatma",
+              "paragraphs": [
+                "E-posta adresiyle kaydolursanız adresinizi onaylamanız için bir e-posta, şifre sıfırlamak isterseniz bir e-posta daha göndeririz. Bunlar noreply@mail.korucuk.com adresinden gelir ve tek kullanımlık bir bağlantı içerir. Adresinizi onaylamadan da oynamaya devam edebilirsiniz. Bülten göndermeyiz.",
+                "Günlük hatırlatma siz açana kadar kapalıdır. Açarsanız sunucumuz seçtiğiniz saatte günde en çok bir bildirim gönderir; o günün bulmacasını çözdüyseniz göndermez. Kapattığınızda telefonunuzun kaydı silinir."
+              ]
+            },
+            {
+              "heading": "Reklam",
+              "paragraphs": [
+                "Curiozzle kendiliğinden reklam göstermez. Oyunlar sekmesinde, bonus bulmaca eklemek için Google AdMob'dan bir reklam izlemeyi seçebilirsiniz. Yaşınızı bilemediğimiz için her reklam isteği çocuklara yönelik olarak işaretlenir, yalnızca herkese uygun reklamları ister, kişiselleştirilmez ve reklam kimliği kullanmaz."
+              ]
+            },
+            {
+              "heading": "Güvenlik",
+              "paragraphs": [
+                "Curiozzle'ın işlediği bilgileri korumak için makul teknik ve idari önlemler alırız. Hiçbir iletim ya da saklama yöntemi tamamen güvenli değildir; bilgilerinizi platformların ve hizmet sağlayıcıların güvenlik denetimleriyle korumaya çalışırız."
+              ]
+            },
+            {
+              "heading": "Saklama Süresi",
+              "paragraphs": [
+                "Hesabınızdaki sonuçlar ve bonus bulmacalar, hesabı silene kadar saklanır. Hesabı sildiğinizde hesap, sonuçlar ve bonus bulmacalar veritabanımızdan hemen silinir; hizmet sağlayıcıların yedeklerindeki kopyalar kendi döngülerinde kısa süre sonra kaybolur. Telefonunuzun hatırlatma kaydı, hatırlatmayı kapattığınızda ya da Apple veya Google uygulamanın telefonda olmadığını bildirdiğinde, en geç de uygulama kaydı 180 gün yenilemediğinde silinir. Kötüye kullanım sayaçları birkaç gün içinde kendiliğinden silinir. Hata kayıtları Sentry'de belirlenen sınırlı süre boyunca tutulur."
+              ]
+            },
+            {
+              "heading": "Seçenekleriniz",
+              "paragraphs": [
+                "Hesapsız oynayabilir, çıkış yapabilir, hesabınızı uygulamadan silebilir (Profil &gt; Ayarlar &gt; Hesap &gt; Hesabı sil), telefonunuzdaki ilerlemeyi temizleyebilir ve hatırlatmayı kapatabilirsiniz. Verilerinize erişmek, düzeltilmesini istemek ya da bir kopyasını almak için hesabınızın e-posta adresinden <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine yazın."
+              ]
+            },
+            {
+              "heading": "Çocuklar",
+              "paragraphs": [
+                "Curiozzle herkes için yapıldı, çocuklar da oynayabilir. Bir çocuk doğum yılı sorusunu geçmeden hesap sayfasına, günlük hatırlatmaya ve dış bağlantılara ulaşamaz; çocuklardan bilerek kişisel bilgi toplamayız. Kimseye kişiselleştirilmiş reklam gösterilmez ve reklam kimliği kullanılmaz. Bir çocuğun hesap açtığını düşünüyorsanız bize yazın, hesabı sileriz."
+              ]
+            },
+            {
+              "heading": "Bu Politikadaki Değişiklikler",
+              "paragraphs": [
+                "Bu Gizlilik Politikası'nı zaman zaman güncelleyebiliriz. Değişiklik yaptığımızda bu sayfadaki yürürlük tarihini yenileriz."
+              ]
+            }
+          ]
+        },
+        "terms": {
+          "title": "Kullanım Koşulları",
+          "sections": [
+            {
+              "heading": "Kabul",
+              "paragraphs": [
+                "Curiozzle'ı kullanarak bu koşulları kabul edersiniz. Kabul etmiyorsanız uygulamayı kullanmayın."
+              ]
+            },
+            {
+              "heading": "Uygulamanın Kullanımı",
+              "paragraphs": [
+                "Uygulamayı nasıl kullandığınızdan, yürürlükteki yasalara ve mağaza kurallarına uymaktan siz sorumlusunuz."
+              ]
+            },
+            {
+              "heading": "Hesap ve İçerik",
+              "paragraphs": [
+                "Verdiğiniz bilgilerden ve hesap bilgilerinizi güvende tutmaktan siz sorumlusunuz. Hesap isteğe bağlıdır ve yetişkinler içindir: hesap açmak için en az 18 yaşında olmalısınız. Uygulamanın kendisi, satın aldığınız Apple hesabına ya da Google hesabına aittir."
+              ]
+            },
+            {
+              "heading": "Curiozzle'a Özel Koşullar",
+              "items": [
+                "Curiozzle eğlence amacıyla sunulur. Bulmacalar, raflar ve özellikler uygulama geliştikçe değişebilir.",
+                "Curiozzle ücretli bir uygulamadır: mağazada bir kez ödersiniz, kişisel kullanım içindir. Uygulama içi satın alma ve abonelik yoktur. Fiyat, satın alırken ülkenizin mağazasında gördüğünüz fiyattır. Google Play'de ücretsiz deneme sunulabilir; bu mağazada gösterilir ve satın alırsanız ilerlemeniz kalır.",
+                "Resimler, sesler ve bulmacalar Korucuk Apps'e aittir. Sonuçlarınızı ve ekran görüntülerini serbestçe paylaşabilirsiniz."
+              ]
+            },
+            {
+              "heading": "İade",
+              "paragraphs": [
+                "Ödemeyi Apple ya da Google alır ve iadeleri kendi kurallarına göre yürütür. Bu koşullardaki hiçbir şey, ülkenizdeki tüketici hukukunun size tanıdığı hakları sınırlamaz."
+              ]
+            },
+            {
+              "heading": "Bonus Bulmacalar ve Reklamlar",
+              "paragraphs": [
+                "Satın aldığınız her şey reklamsız açıktır. Oyunlar sekmesinde, havuzunuza bir bulmaca daha eklemek için reklam izlemeyi seçebilirsiniz. Bulmaca, reklam sonuna kadar izlenince eklenir. Her zaman reklam bulunmayabilir. Bonus bulmacaların parasal değeri yoktur; satılamaz, değiştirilemez ve iade edilemez. Hesap kullanıyorsanız hesabınızda saklanırlar."
+              ]
+            },
+            {
+              "heading": "Çocuklar",
+              "paragraphs": [
+                "Çocuklar oynayabilir. Uygulamanın satın alınmasından ve çocuğun uygulamayı nasıl kullandığından ebeveyn ya da vasi sorumludur. Hesap sayfası, günlük hatırlatma ve dış bağlantılar yetişkinler içindir."
+              ]
+            },
+            {
+              "heading": "Adil Kullanım",
+              "paragraphs": [
+                "Lütfen uygulamayı ya da bulmacalarını kopyalamayın, yeniden satmayın, kaynak koduna ulaşmaya çalışmayın; sunucularını aksatmaya ya da başkalarının verilerine erişmeye çalışmayın. Bu şekilde kullanılan bir hesabı kapatabiliriz."
+              ]
+            },
+            {
+              "heading": "Hizmet Değişiklikleri",
+              "paragraphs": [
+                "Hizmeti iyileştirmek ya da sürdürmek için gerektiğinde uygulamanın bölümlerini güncelleyebilir, askıya alabilir ya da sonlandırabiliriz."
+              ]
+            },
+            {
+              "heading": "Sorumluluk Reddi",
+              "paragraphs": [
+                "Uygulama, yasaların izin verdiği en geniş ölçüde \"olduğu gibi\" ve \"mevcut olduğu ölçüde\" sunulur."
+              ]
+            },
+            {
+              "heading": "İletişim",
+              "paragraphs": [
+                "Bu koşullarla ilgili sorularınızı <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine gönderebilirsiniz."
+              ]
+            }
+          ]
+        },
+        "support": {
+          "title": "Yardım",
+          "sections": [
+            {
+              "heading": "İletişim",
+              "paragraphs": [
+                "Curiozzle ile ilgili yardım için <a href=\"mailto:apps-support@korucuk.com\">apps-support@korucuk.com</a> adresine yazın."
+              ]
+            },
+            {
+              "heading": "Yararlı Bağlantılar",
+              "items": [
+                "<a href=\"/curiozzle/privacy/#tr\">Gizlilik Politikası</a>",
+                "<a href=\"/curiozzle/terms/#tr\">Kullanım Koşulları</a>",
+                "<a href=\"/curiozzle/kvkk-notice/#tr\">KVKK Aydınlatma Metni</a>",
+                "<a href=\"/curiozzle/account-deletion/\">Hesap silme (İngilizce)</a>"
+              ]
+            },
+            {
+              "heading": "Satın Alma",
+              "items": [
+                "<strong>Yeni telefon:</strong> Curiozzle'ı aynı Apple hesabı ya da Google hesabıyla yeniden indirin; ikinci kez ödemezsiniz.",
+                "<strong>İade:</strong> Apple için <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a> adresinden, Google için Google Play sipariş geçmişinizden isteyin."
+              ]
+            },
+            {
+              "heading": "Hesap",
+              "items": [
+                "<strong>Onay e-postası gelmedi:</strong> istenmeyen klasöründe noreply@mail.korucuk.com adresinden gelen iletiye bakın, sonra hesap sayfasından yeniden isteyin. Bu arada oynamaya devam edebilirsiniz.",
+                "<strong>Şifremi unuttum:</strong> Profil, Ayarlar, Hesap yolunu izleyin, giriş yapmayı seçin ve \"Şifreni mi unuttun?\" düğmesine dokunun. Apple ya da Google ile girişte ayrı bir şifre yoktur.",
+                "<strong>Yeni telefonda ilerleme:</strong> önceki yöntemle giriş yapın. Hesabınız yoksa ilerleme eski telefonda ve yedeğinde kalır.",
+                "<strong>Hesabı silmek:</strong> Profil, Ayarlar, Hesap yolunu izleyin, \"Hesabı sil\" satırına dokunun ve onaylayın. Hesap, sonuçlar ve bonus bulmacalar kalıcı olarak silinir; uygulama silinmez ve ücreti iade edilmez."
+              ]
+            },
+            {
+              "heading": "Oyun",
+              "items": [
+                "<strong>Takıldım:</strong> ampule dokunun. Her yardım bir adım gösterir. Üç yanlış denemeden sonra doğru sıra gösterilir; yarın yeni bir bulmaca var.",
+                "<strong>Bir günü kaçırdım:</strong> geçmiş bulmacaların hepsi açık kalır. Dört çözülen gün haftayı tamamlar.",
+                "<strong>Günlük hatırlatma:</strong> Ayarlar'dan açıp saatini seçin. Bildirim gelmiyorsa telefonunuzun ayarlarında Curiozzle bildirimlerine izin verildiğine bakın.",
+                "<strong>Bonus bulmaca gelmedi:</strong> reklamın sonuna kadar izlenmesi gerekir. Reklam yoksa sonra yeniden deneyin.",
+                "<strong>Ses yok:</strong> Profil &rarr; Ayarlar &rarr; Ses ve titreşim bölümüne ve telefonunuzun sessiz anahtarına bakın."
+              ]
+            }
+          ]
+        }
       }
     }
   ]
